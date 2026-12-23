@@ -7,7 +7,7 @@ import { CLEAR_SHAPES } from "./clear-shapes.js";
 
 const DISTANCE = RADIUS * 2 + 2;
 const COLUMNS = 3;
-const WATER = { label: "本物の水" };
+const WATER = { label: "Real water" };
 /** What stands in the places, from the west to the east and then to the south. */
 const SETS = [
   { name: "clear", description: "Puts the translucent samples beside real water", places: [WATER, ...SAMPLES] },
@@ -61,13 +61,13 @@ function putSign(dimension, center, text) {
 function findProblem(dimension, area, size) {
   try {
     if (dimension.containsBlock(area, { excludeTypes: ["minecraft:air"] }, false)) {
-      return `周りに何もない場所が要ります(東西${size.x}、南北${size.z}、高さ${size.y})。`;
+      return `This needs an empty area: ${size.x} blocks east-west, ${size.z} north-south, ${size.y} high.`;
     }
   } catch (error) {
     if (!(error instanceof UnloadedChunksError)) {
       throw error;
     }
-    return "周りのチャンクがまだ読み込まれていません。少し待ってからもう一度試してください。";
+    return "The chunks around here are not loaded yet. Wait a moment and try again.";
   }
 }
 
@@ -92,7 +92,7 @@ function buildSamples(dimension, first, { places, hasGlassFloor }) {
       dimension.setBlockPermutation(add(center, ...cell), getClearPermutation(block, cell));
     }
   }
-  world.sendMessage(`[shear] 見本を${places.length}種類置きました。名前は手前の看板にあります。`);
+  world.sendMessage(`[shear] Placed ${places.length} samples. Their names are on the signs in front.`);
 }
 
 system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {

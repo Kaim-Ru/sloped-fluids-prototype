@@ -4,19 +4,19 @@ import { FALLING_STEPS, SOURCE_STEPS } from "./heights.js";
 
 /** The ways to make the top (see TOPS in tools/clear-sample.mjs), in the order they are placed. */
 export const SAMPLES = [
-  { way: "layers", block: "shear:clear_sample", label: "今の見本\n2枚重ね・同じ色" },
-  { way: "upright", block: "shear:clear_upright", label: "案1\n回さず斜めに動かす" },
-  { way: "turned", block: "shear:clear_turned", label: "案2\n45度・ふちはドット" },
-  { way: "strips", block: "shear:clear_strips", label: "短冊\n45度・44枚に分ける" },
-  { way: "filled", block: "shear:clear_filled", label: "案3\n45度・ふちは別の絵" },
-  { way: "drawn32", block: "shear:clear_drawn32", label: "案4\n45度を描いた1枚・32" },
-  { way: "drawn64", block: "shear:clear_drawn64", label: "案5\n45度を描いた1枚・64" },
+  { way: "layers", block: "shear:clear_sample", label: "Current sample\n2 layers, 1 color" },
+  { way: "upright", block: "shear:clear_upright", label: "Option 1\nMoves diagonally,\nnot rotated" },
+  { way: "turned", block: "shear:clear_turned", label: "Option 2\n45°, pixel edges" },
+  { way: "strips", block: "shear:clear_strips", label: "Strips\n45°, 44 pieces" },
+  { way: "filled", block: "shear:clear_filled", label: "Option 3\n45°, separate\nedge texture" },
+  { way: "drawn32", block: "shear:clear_drawn32", label: "Option 4\n45° drawn on\n1 face, 32 px" },
+  { way: "drawn64", block: "shear:clear_drawn64", label: "Option 5\n45° drawn on\n1 face, 64 px" },
 ];
 
 /** Shapes that share their models (see tools/share-sample.mjs), beside those that each have their own. */
 export const SHARE_SAMPLES = [
-  { way: "drawn64", block: "shear:clear_drawn64", label: "基準(案5)\n使い回しなし" },
-  { way: "share_height", block: "shear:share_height", label: "高さを使い回す\n側面は見せ分け", isShared: true },
+  { way: "drawn64", block: "shear:clear_drawn64", label: "Base (option 5)\nNothing shared" },
+  { way: "share_height", block: "shear:share_height", label: "Shared heights\nSides switched", isShared: true },
 ];
 
 /** From the pillar to the rim. */

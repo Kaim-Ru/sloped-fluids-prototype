@@ -1,30 +1,24 @@
 import { system, world } from "@minecraft/server";
 import "./clear-sample.js";
 import "./demo.js";
-import { checkCell, forgetBlock, reportChange } from "./engine.js";
-import { FLUID } from "./surface.js";
-
-const OFFSETS = { Up: [0, 1, 0], Down: [0, -1, 0], North: [0, 0, -1], South: [0, 0, 1], East: [1, 0, 0], West: [-1, 0, 0] };
+import "./race.js";
+import { checkNowAndThen, forgetBlock, reportChange, reportNeighborChanges } from "./engine.js";
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
   blockComponentRegistry.registerCustomComponent("shear:flow", {
-    onPlace({ block, dimension, previousBlock }) {
-      if (previousBlock.type.id !== FLUID) {
-        reportChange(dimension, block.location, block.permutation);
-      }
+    onPlace({ block, dimension }) {
+      reportChange(dimension, block.location, true);
     },
     onBreak({ block, dimension }) {
-      reportChange(dimension, block.location, block.permutation);
+      reportChange(dimension, block.location, false);
     },
     onNeighborChanged(event) {
-      const { x, y, z } = event.block.location;
-      for (const { direction, blockPermutation } of event.getChanges()) {
-        const [dx, dy, dz] = OFFSETS[direction];
-        reportChange(event.dimension, { x: x + dx, y: y + dy, z: z + dz }, blockPermutation);
-      }
+      reportNeighborChanges(event);
     },
-    onTick({ block, dimension }) {
-      checkCell(dimension, block.location);
+    // Only for what nobody reported. "minecraft:tick" would be more regular, but it makes
+    // every change of a block three times as slow
+    onRandomTick({ block, dimension }) {
+      checkNowAndThen(dimension, block.location);
     },
   });
 });

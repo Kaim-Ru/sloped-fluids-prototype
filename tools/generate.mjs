@@ -12,7 +12,6 @@ import { COVERED, FALLING_STEPS, SOURCE_STEPS, getCornerSteps } from "../behavio
 const ROOT = join(import.meta.dirname, "..");
 const VALUES_PER_STATE = 16;
 const LEVELS = 9;
-const HEARTBEAT_TICKS = [600, 1200];
 const QUARTER_TURNS = [0, 1, 2, 3];
 const BLOCK = "shear:fluid";
 const CLEAR_CULLING = "shear:clear";
@@ -149,8 +148,6 @@ function makeBlock(shapes, lookCount, geometries, textures) {
         "minecraft:movable": { movement_type: "popped" },
         "minecraft:precipitation_interactions": { precipitation_behavior: "obstruct_rain" },
         "minecraft:liquid_detection": { detection_rules: [{ liquid_type: "water", can_contain_liquid: false, on_liquid_touches: "blocking" }] },
-        // Only picks up what was still flowing when the world was closed, and changes that nobody reported
-        "minecraft:tick": { interval_range: HEARTBEAT_TICKS, looping: true },
         "shear:flow": {},
         ...placeAt(shapes[0].lowest, 0),
       },

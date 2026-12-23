@@ -15,7 +15,7 @@ function getWeight(steps) {
   return steps >= HIGH_CELL ? HIGH_CELL_WEIGHT : 1;
 }
 
-function getCorner(own, sideA, sideB, getDiagonal) {
+export function getCorner(own, sideA, sideB, getDiagonal) {
   if (sideA >= FALLING_STEPS || sideB >= FALLING_STEPS) {
     return FALLING_STEPS;
   }
