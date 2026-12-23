@@ -1,7 +1,7 @@
 // Chooses the block state for a level and four corner heights. A "look" is the number of a
 // pair of shape and level, a "placement" is "look * 4 + turn".
 import { BlockPermutation } from "@minecraft/server";
-import { COVERED, SOURCE_STEPS, getCorner } from "./heights.js";
+import { COVERED, SOURCE_STEPS, getCorner, toSteadyPixels } from "./heights.js";
 import { SHAPES } from "./shapes.js";
 
 export const FLUID = "shear:fluid";
@@ -15,9 +15,11 @@ const CORNER_VALUES = COVERED + 1;
 const placements = new Int16Array(LEVELS * CORNER_VALUES ** 4);
 const toIndex = (level, nw, ne, se, sw) => (((level * CORNER_VALUES + nw) * CORNER_VALUES + ne) * CORNER_VALUES + se) * CORNER_VALUES + sw;
 const levelOfLook = [];
+const cornersOfLook = [];
 for (const [corners, levels, firstLook] of SHAPES) {
   levels.forEach((level, index) => {
     levelOfLook[firstLook + index] = level;
+    cornersOfLook[firstLook + index] = corners;
   });
   for (let turn = TURNS - 1; turn >= 0; turn--) {
     const turned = corners.map((_, index) => corners[(index + turn) % TURNS]);
@@ -97,3 +99,27 @@ export function readPlacement(permutation) {
  */
 export const getLevel = (placement) => levelOfLook[Math.floor(placement / TURNS)] ?? 0;
 export const readLevel = (permutation) => getLevel(readPlacement(permutation));
+
+const PIXELS = 16;
+const surfaces = [];
+
+/** The corner heights in blocks, and the direction of the way down with a length of 1, or 0 if level. */
+function makeSurface(placement) {
+  const turn = placement % TURNS;
+  const corners = cornersOfLook[Math.floor(placement / TURNS)] ?? Array(TURNS).fill(SOURCE_STEPS);
+  const [nw, ne, se, sw] = corners.map((_, index) => corners[(index + turn) % TURNS]);
+  const [x, z] = [nw + sw - ne - se, nw + ne - sw - se];
+  const length = Math.hypot(x, z) || 1;
+  return { heights: [nw, ne, se, sw].map((corner) => toSteadyPixels(corner) / PIXELS), flow: { x: x / length, z: z / length } };
+}
+
+export function readSurface(permutation) {
+  const placement = readPlacement(permutation);
+  return (surfaces[placement] ??= makeSurface(placement));
+}
+
+/** How high a surface is at a point of its cell, in blocks. */
+export function getHeight({ heights: [nw, ne, se, sw] }, x, z) {
+  const [north, south] = [nw + (ne - nw) * x, sw + (se - sw) * x];
+  return north + (south - north) * z;
+}

@@ -40,6 +40,17 @@
           -16
          ],
          "material_instance": "drawn64_to_west_sw"
+        },
+        "down": {
+         "uv": [
+          16,
+          0
+         ],
+         "uv_size": [
+          -16,
+          16
+         ],
+         "material_instance": "drawn64_to_west_sw"
         }
        },
        "pivot": [
@@ -73,6 +84,17 @@
          "uv_size": [
           -16,
           -16
+         ],
+         "material_instance": "drawn64_to_west_ne"
+        },
+        "down": {
+         "uv": [
+          16,
+          0
+         ],
+         "uv_size": [
+          -16,
+          16
          ],
          "material_instance": "drawn64_to_west_ne"
         }
@@ -388,6 +410,17 @@
          "uv_size": [
           -16,
           -16
+         ],
+         "material_instance": "one_flow"
+        },
+        "down": {
+         "uv": [
+          16,
+          0
+         ],
+         "uv_size": [
+          -16,
+          16
          ],
          "material_instance": "one_flow"
         }
@@ -1482,6 +1515,17 @@
           -16
          ],
          "material_instance": "one_still"
+        },
+        "down": {
+         "uv": [
+          16,
+          0
+         ],
+         "uv_size": [
+          -16,
+          16
+         ],
+         "material_instance": "one_still"
         }
        },
        "pivot": [
@@ -1914,6 +1958,17 @@
          "uv_size": [
           -16,
           -16
+         ],
+         "material_instance": "drawn64_to_west"
+        },
+        "down": {
+         "uv": [
+          16,
+          0
+         ],
+         "uv_size": [
+          -16,
+          16
          ],
          "material_instance": "drawn64_to_west"
         }
@@ -2959,6 +3014,17 @@
           -16
          ],
          "material_instance": "drawn64_to_west_se"
+        },
+        "down": {
+         "uv": [
+          16,
+          0
+         ],
+         "uv_size": [
+          -16,
+          16
+         ],
+         "material_instance": "drawn64_to_west_se"
         }
        },
        "pivot": [
@@ -2992,6 +3058,17 @@
          "uv_size": [
           -16,
           -16
+         ],
+         "material_instance": "drawn64_to_west_nw"
+        },
+        "down": {
+         "uv": [
+          16,
+          0
+         ],
+         "uv_size": [
+          -16,
+          16
          ],
          "material_instance": "drawn64_to_west_nw"
         }
@@ -3379,6 +3456,17 @@
           -16
          ],
          "material_instance": "one_flow"
+        },
+        "down": {
+         "uv": [
+          16,
+          0
+         ],
+         "uv_size": [
+          -16,
+          16
+         ],
+         "material_instance": "one_flow"
         }
        },
        "pivot": [
@@ -3694,6 +3782,17 @@
           -16
          ],
          "material_instance": "drawn64_to_west_sw"
+        },
+        "down": {
+         "uv": [
+          16,
+          0
+         ],
+         "uv_size": [
+          -16,
+          16
+         ],
+         "material_instance": "drawn64_to_west_sw"
         }
        },
        "pivot": [
@@ -3727,6 +3826,17 @@
          "uv_size": [
           -16,
           -16
+         ],
+         "material_instance": "drawn64_to_west_ne"
+        },
+        "down": {
+         "uv": [
+          16,
+          0
+         ],
+         "uv_size": [
+          -16,
+          16
          ],
          "material_instance": "drawn64_to_west_ne"
         }
@@ -4247,6 +4357,17 @@
          "uv_size": [
           -16,
           -16
+         ],
+         "material_instance": "one_flow"
+        },
+        "down": {
+         "uv": [
+          16,
+          0
+         ],
+         "uv_size": [
+          -16,
+          16
          ],
          "material_instance": "one_flow"
         }

@@ -62,127 +62,127 @@
      "texture": "shear_clear_one_still",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_still": {
      "texture": "shear_clear_one_still",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_still_sw": {
      "texture": "shear_clear_one_still_sw",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_still_ne": {
      "texture": "shear_clear_one_still_ne",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_still_se": {
      "texture": "shear_clear_one_still_se",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_still_nw": {
      "texture": "shear_clear_one_still_nw",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_flow": {
      "texture": "shear_clear_one_flow",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_flow_sw": {
      "texture": "shear_clear_one_flow_sw",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_flow_ne": {
      "texture": "shear_clear_one_flow_ne",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_flow_se": {
      "texture": "shear_clear_one_flow_se",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_flow_nw": {
      "texture": "shear_clear_one_flow_nw",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_east": {
      "texture": "shear_clear_drawn64_to_east",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_east_sw": {
      "texture": "shear_clear_drawn64_to_east_sw",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_east_ne": {
      "texture": "shear_clear_drawn64_to_east_ne",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_east_se": {
      "texture": "shear_clear_drawn64_to_east_se",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_east_nw": {
      "texture": "shear_clear_drawn64_to_east_nw",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_west": {
      "texture": "shear_clear_drawn64_to_west",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_west_sw": {
      "texture": "shear_clear_drawn64_to_west_sw",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_west_ne": {
      "texture": "shear_clear_drawn64_to_west_ne",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_west_se": {
      "texture": "shear_clear_drawn64_to_west_se",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_west_nw": {
      "texture": "shear_clear_drawn64_to_west_nw",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "side_north_south": {
      "texture": "shear_clear_one_side_light",
@@ -2541,127 +2541,127 @@
        "texture": "shear_clear_one_still",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_still": {
        "texture": "shear_clear_one_still",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_still_sw": {
        "texture": "shear_clear_one_still_sw",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_still_ne": {
        "texture": "shear_clear_one_still_ne",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_still_se": {
        "texture": "shear_clear_one_still_se",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_still_nw": {
        "texture": "shear_clear_one_still_nw",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_flow": {
        "texture": "shear_clear_one_flow",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_flow_sw": {
        "texture": "shear_clear_one_flow_sw",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_flow_ne": {
        "texture": "shear_clear_one_flow_ne",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_flow_se": {
        "texture": "shear_clear_one_flow_se",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_flow_nw": {
        "texture": "shear_clear_one_flow_nw",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_east": {
        "texture": "shear_clear_drawn64_to_east",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_east_sw": {
        "texture": "shear_clear_drawn64_to_east_sw",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_east_ne": {
        "texture": "shear_clear_drawn64_to_east_ne",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_east_se": {
        "texture": "shear_clear_drawn64_to_east_se",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_east_nw": {
        "texture": "shear_clear_drawn64_to_east_nw",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_west": {
        "texture": "shear_clear_drawn64_to_west",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_west_sw": {
        "texture": "shear_clear_drawn64_to_west_sw",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_west_ne": {
        "texture": "shear_clear_drawn64_to_west_ne",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_west_se": {
        "texture": "shear_clear_drawn64_to_west_se",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_west_nw": {
        "texture": "shear_clear_drawn64_to_west_nw",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "side_north_south": {
        "texture": "shear_clear_one_side_dark",

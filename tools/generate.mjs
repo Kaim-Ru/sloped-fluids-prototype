@@ -120,6 +120,12 @@ function makeManifest(name, uuid, modules, dependencies) {
   };
 }
 
+/** Nobody can aim at the fluid, like at water, so it needs no box to select it at any height. */
+function placeFluidAt(lowest, turn) {
+  const { "minecraft:selection_box": _, ...components } = placeAt(lowest, turn);
+  return components;
+}
+
 function makeBlock(shapes, lookCount, geometries, textures) {
   const materials = makeSharedMaterials(textures);
   const countTo = (length) => Array.from({ length }, (_, index) => index);
@@ -141,7 +147,8 @@ function makeBlock(shapes, lookCount, geometries, textures) {
         "minecraft:material_instances": materials(false),
         "minecraft:collision_box": false,
         "minecraft:light_dampening": 0,
-        "minecraft:destructible_by_mining": { seconds_to_destroy: 0 },
+        "minecraft:selection_box": false,
+        "minecraft:destructible_by_mining": false,
         "minecraft:destructible_by_explosion": { explosion_resistance: 100 },
         "minecraft:loot": "loot_tables/empty.json",
         "minecraft:replaceable": {},
@@ -149,7 +156,7 @@ function makeBlock(shapes, lookCount, geometries, textures) {
         "minecraft:precipitation_interactions": { precipitation_behavior: "obstruct_rain" },
         "minecraft:liquid_detection": { detection_rules: [{ liquid_type: "water", can_contain_liquid: false, on_liquid_touches: "blocking" }] },
         "shear:flow": {},
-        ...placeAt(shapes[0].lowest, 0),
+        ...placeFluidAt(shapes[0].lowest, 0),
       },
       permutations: [
         ...shapes.map(({ firstLook, levels }, index) => ({
@@ -162,7 +169,7 @@ function makeBlock(shapes, lookCount, geometries, textures) {
         })),
         ...findHeights(shapes).flatMap(({ lowest, start, end }) => QUARTER_TURNS.map((turn) => ({
           condition: [`q.block_state('shear:turn') == ${turn}`, isLookFrom(start), ...(end ? [`!${isLookFrom(end)}`] : [])].join(" && "),
-          components: placeAt(lowest, turn),
+          components: placeFluidAt(lowest, turn),
         }))),
         turnMaterials(materials),
       ],
@@ -228,6 +235,14 @@ write("resource_pack/block_culling/clear_sample.json", makeCulling(CLEAR_CULLING
 for (const { identifier, rules } of makeSharedCullings()) {
   write(`resource_pack/block_culling/${identifier.replace("shear:", "")}.json`, makeCulling(identifier, rules));
 }
+// Vanilla's fog in the water of plains. The block counts as air, so it is the fog of air
+write("resource_pack/fogs/inside_fluid.json", {
+  format_version: "1.16.100",
+  "minecraft:fog_settings": {
+    description: { identifier: "shear:inside_fluid" },
+    distance: { air: { fog_start: 0, fog_end: 60, fog_color: "#44AFF5", render_distance_type: "fixed" } },
+  },
+});
 write("resource_pack/textures/terrain_texture.json", { resource_pack_name: "shear", texture_name: "atlas.terrain", texture_data: Object.fromEntries(textures.map(({ file }) => [file, { textures: `textures/blocks/${file}` }])) });
 write("resource_pack/textures/flipbook_textures.json", textures.filter(({ frames }) => frames > 1).map(({ file }) => ({ flipbook_texture: `textures/blocks/${file}`, atlas_tile: file, ticks_per_frame: TICKS_PER_FRAME })));
 write("resource_pack/texts/en_US.lang", `tile.${BLOCK}.name=Sheared Fluid\n`);

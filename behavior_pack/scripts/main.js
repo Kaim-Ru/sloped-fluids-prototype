@@ -2,6 +2,9 @@ import { system, world } from "@minecraft/server";
 import "./clear-sample.js";
 import "./demo.js";
 import "./race.js";
+import "./drift.js";
+import "./swim.js";
+import "./swim-test.js";
 import { checkNowAndThen, forgetBlock, reportChange, reportNeighborChanges } from "./engine.js";
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {

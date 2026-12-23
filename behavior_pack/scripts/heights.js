@@ -4,6 +4,12 @@
 export const SOURCE_STEPS = 8;
 /** A cell with the same fluid above it fills the whole block. */
 export const FALLING_STEPS = 9;
+/**
+ * How high a corner is shown, in pixels: at most 0.25 pixels from its ninths of a block. The game seems to
+ * round positions to as much as 1/8 pixel. Two blocks reach the same corner with a tiny
+ * difference, so away from such a step they could be rounded apart, which leaves a gap.
+ */
+export const toSteadyPixels = (step) => 0.25 + 1.75 * Math.min(step, FALLING_STEPS);
 /** In place of the corners of such a cell: just as high, but its top is out of sight. */
 export const COVERED = 10;
 

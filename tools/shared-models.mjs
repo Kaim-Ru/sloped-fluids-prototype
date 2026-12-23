@@ -7,8 +7,8 @@
 // - Mirrored models (a scale of -1): they show their back, so the water is gone from above.
 // - Steepness from more stretching: the game allows 30 pixels after that and also counts
 //   what is hidden, which leaves 354 instead of 362 models.
-import { COVERED, FALLING_STEPS } from "../behavior_pack/scripts/heights.js";
-import { makeBlock, makeGeometry, makeMaterials, sideAboveWater, topFaces, toRotation, toShapeCondition, toSteadyPixels } from "./clear-sample.mjs";
+import { COVERED, FALLING_STEPS, toSteadyPixels } from "../behavior_pack/scripts/heights.js";
+import { makeBlock, makeGeometry, makeMaterials, sideAboveWater, topFaces, toRotation, toShapeCondition } from "./clear-sample.mjs";
 import { cube, STRETCH } from "./shape.mjs";
 
 /** The way of the samples that the top is made in. */
@@ -54,6 +54,15 @@ function groupByForm(looks) {
   return forms;
 }
 
+/**
+ * Shows the surface from inside the fluid as well: faces are only seen from their front. The
+ * face below has its picture upside down compared to the one above, so both lie the same way.
+ */
+function addUnderside(top) {
+  const { uv: [u, v], uv_size: [width, height], ...material } = top.uv.up;
+  return { ...top, uv: { ...top.uv, down: { uv: [u, v + height], uv_size: [width, -height], ...material } } };
+}
+
 const getEnds = ([nw, ne, se, sw]) => ({ north: [nw, ne], south: [sw, se], west: [nw, sw], east: [ne, se] });
 /** The lowest corner is in the middle of the model, where scaling does not move it. */
 const toModelHeight = (height, lowest) => 8 + (height - toSteadyPixels(lowest)) / STRETCH;
@@ -69,7 +78,7 @@ function makeBones({ form, isCovered, heights }) {
       { name: toBone("bottom", lowest), cubes: [cube([0, y, 0], [16, y, 16], "down", { uv: [0, 0], uv_size: [16, 16] })] },
     ];
   });
-  return [...(isCovered ? [] : [{ name: "top", cubes: topFaces(TOP, form, topHeights) }]), ...lowerParts];
+  return [...(isCovered ? [] : [{ name: "top", cubes: topFaces(TOP, form, topHeights).map(addUnderside) }]), ...lowerParts];
 }
 
 /** The models for some shapes, and the component that shows each of them. */
@@ -102,7 +111,9 @@ export const placeAt = (lowest, turn) => ({
   "minecraft:selection_box": { origin: [-8, toModelHeight(0, lowest), -8], size: [16, SELECTION_HEIGHT / STRETCH, 16] },
 });
 
-export const makeSharedMaterials = (textures) => makeMaterials(TOP, textures);
+/** The top has full brightness from both sides; the game would dim the one below. */
+export const makeSharedMaterials = (textures) => (isTurnedSideways) =>
+  Object.fromEntries(Object.entries(makeMaterials(TOP, textures)(isTurnedSideways)).map(([name, material]) => [name, { ...material, face_dimming: false }]));
 
 export const turnMaterials = (materials) => ({
   condition: "q.block_state('shear:turn') == 1 || q.block_state('shear:turn') == 3",

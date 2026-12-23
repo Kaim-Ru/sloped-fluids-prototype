@@ -2,17 +2,11 @@
 // No two faces may cover each other, or the water would look darker there. Where sheared faces
 // cannot help but overlap, the picture cuts them. Moving pictures that are finer than the
 // others stop a few blocks away, so only still ones can cut in fine pixels.
-import { COVERED, FALLING_STEPS, getCornerSteps } from "../behavior_pack/scripts/heights.js";
+import { COVERED, getCornerSteps, toSteadyPixels } from "../behavior_pack/scripts/heights.js";
 import { CELLS, getSteps, isAboveWater } from "../behavior_pack/scripts/clear-scene.js";
 import { cross, cube, DIAGONAL_PICTURE_SIZE, DIAGONAL_PIXELS, findFlowDirection, findPlanes, flatten, getPatternPart, normalize, planePart, sideFaces, STRETCH, toAngles, toDegrees, topUv } from "./shape.mjs";
 
 const VALUES_PER_STATE = 16;
-/**
- * How high a corner is, at most 0.25 pixels from its ninths of a block. The game seems to
- * round positions to as much as 1/8 pixel. Two blocks reach the same corner with a tiny
- * difference, so away from such a step they could be rounded apart, which leaves a gap.
- */
-export const toSteadyPixels = (step) => 0.25 + 1.75 * Math.min(step, FALLING_STEPS);
 // The game sorts faces by their middle, rounded to half a pixel, and not at all by height
 // when they are in a chunk further away. So nobody knows whether a pattern that lies on the
 // water is drawn first. With one colour for both, the result is the same: it is just denser.

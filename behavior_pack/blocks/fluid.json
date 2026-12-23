@@ -118,127 +118,127 @@
      "texture": "shear_clear_one_still",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_still": {
      "texture": "shear_clear_one_still",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_still_sw": {
      "texture": "shear_clear_one_still_sw",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_still_ne": {
      "texture": "shear_clear_one_still_ne",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_still_se": {
      "texture": "shear_clear_one_still_se",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_still_nw": {
      "texture": "shear_clear_one_still_nw",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_flow": {
      "texture": "shear_clear_one_flow",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_flow_sw": {
      "texture": "shear_clear_one_flow_sw",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_flow_ne": {
      "texture": "shear_clear_one_flow_ne",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_flow_se": {
      "texture": "shear_clear_one_flow_se",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "one_flow_nw": {
      "texture": "shear_clear_one_flow_nw",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_east": {
      "texture": "shear_clear_drawn64_to_east",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_east_sw": {
      "texture": "shear_clear_drawn64_to_east_sw",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_east_ne": {
      "texture": "shear_clear_drawn64_to_east_ne",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_east_se": {
      "texture": "shear_clear_drawn64_to_east_se",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_east_nw": {
      "texture": "shear_clear_drawn64_to_east_nw",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_west": {
      "texture": "shear_clear_drawn64_to_west",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_west_sw": {
      "texture": "shear_clear_drawn64_to_west_sw",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_west_ne": {
      "texture": "shear_clear_drawn64_to_west_ne",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_west_se": {
      "texture": "shear_clear_drawn64_to_west_se",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "drawn64_to_west_nw": {
      "texture": "shear_clear_drawn64_to_west_nw",
      "render_method": "blend",
      "ambient_occlusion": 0,
-     "face_dimming": true
+     "face_dimming": false
     },
     "side_north_south": {
      "texture": "shear_clear_one_side_light",
@@ -279,9 +279,8 @@
    },
    "minecraft:collision_box": false,
    "minecraft:light_dampening": 0,
-   "minecraft:destructible_by_mining": {
-    "seconds_to_destroy": 0
-   },
+   "minecraft:selection_box": false,
+   "minecraft:destructible_by_mining": false,
    "minecraft:destructible_by_explosion": {
     "explosion_resistance": 100
    },
@@ -318,18 +317,6 @@
      1,
      8,
      1
-    ]
-   },
-   "minecraft:selection_box": {
-    "origin": [
-     -8,
-     6.21875,
-     -8
-    ],
-    "size": [
-     16,
-     1,
-     16
     ]
    }
   },
@@ -21742,18 +21729,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6.21875,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -21775,18 +21750,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6.21875,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -21810,18 +21773,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6.21875,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -21843,18 +21794,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6.21875,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -21878,18 +21817,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -21911,18 +21838,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -21946,18 +21861,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -21979,18 +21882,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -22014,18 +21905,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6.4375,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -22047,18 +21926,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6.4375,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -22082,18 +21949,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6.4375,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -22115,18 +21970,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6.4375,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -22150,18 +21993,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6.65625,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -22183,18 +22014,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6.65625,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -22218,18 +22037,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6.65625,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -22251,18 +22058,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6.65625,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -22286,18 +22081,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6.875,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -22319,18 +22102,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6.875,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -22354,18 +22125,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6.875,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -22387,18 +22146,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       6.875,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -22422,18 +22169,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.09375,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -22455,18 +22190,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.09375,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -22490,18 +22213,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.09375,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -22523,18 +22234,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.09375,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -22558,18 +22257,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.3125,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -22591,18 +22278,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.3125,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -22626,18 +22301,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.3125,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -22659,18 +22322,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.3125,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -22694,18 +22345,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.53125,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -22727,18 +22366,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.53125,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -22762,18 +22389,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.53125,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -22795,18 +22410,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.53125,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -22830,18 +22433,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.75,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -22863,18 +22454,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.75,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -22898,18 +22477,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.75,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -22931,18 +22498,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.75,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -22966,18 +22521,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.96875,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -22999,18 +22542,6 @@
        1,
        8,
        1
-      ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.96875,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
       ]
      }
     }
@@ -23034,18 +22565,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.96875,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -23068,18 +22587,6 @@
        8,
        1
       ]
-     },
-     "minecraft:selection_box": {
-      "origin": [
-       -8,
-       7.96875,
-       -8
-      ],
-      "size": [
-       16,
-       1,
-       16
-      ]
      }
     }
    },
@@ -23091,127 +22598,127 @@
        "texture": "shear_clear_one_still",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_still": {
        "texture": "shear_clear_one_still",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_still_sw": {
        "texture": "shear_clear_one_still_sw",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_still_ne": {
        "texture": "shear_clear_one_still_ne",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_still_se": {
        "texture": "shear_clear_one_still_se",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_still_nw": {
        "texture": "shear_clear_one_still_nw",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_flow": {
        "texture": "shear_clear_one_flow",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_flow_sw": {
        "texture": "shear_clear_one_flow_sw",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_flow_ne": {
        "texture": "shear_clear_one_flow_ne",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_flow_se": {
        "texture": "shear_clear_one_flow_se",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "one_flow_nw": {
        "texture": "shear_clear_one_flow_nw",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_east": {
        "texture": "shear_clear_drawn64_to_east",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_east_sw": {
        "texture": "shear_clear_drawn64_to_east_sw",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_east_ne": {
        "texture": "shear_clear_drawn64_to_east_ne",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_east_se": {
        "texture": "shear_clear_drawn64_to_east_se",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_east_nw": {
        "texture": "shear_clear_drawn64_to_east_nw",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_west": {
        "texture": "shear_clear_drawn64_to_west",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_west_sw": {
        "texture": "shear_clear_drawn64_to_west_sw",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_west_ne": {
        "texture": "shear_clear_drawn64_to_west_ne",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_west_se": {
        "texture": "shear_clear_drawn64_to_west_se",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "drawn64_to_west_nw": {
        "texture": "shear_clear_drawn64_to_west_nw",
        "render_method": "blend",
        "ambient_occlusion": 0,
-       "face_dimming": true
+       "face_dimming": false
       },
       "side_north_south": {
        "texture": "shear_clear_one_side_dark",
