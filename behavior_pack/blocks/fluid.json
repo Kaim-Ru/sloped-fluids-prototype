@@ -1,0 +1,1640 @@
+{
+ "format_version": "1.26.60",
+ "minecraft:block": {
+  "description": {
+   "identifier": "shear:fluid",
+   "menu_category": {
+    "category": "none"
+   },
+   "states": {
+    "shear:shape_high": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "shear:shape_low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "shear:turn": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "components": {
+   "minecraft:geometry": {
+    "identifier": "geometry.shear_fluid_0",
+    "culling": "shear:fluid"
+   },
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "shear_fluid",
+     "render_method": "opaque",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    }
+   },
+   "minecraft:collision_box": false,
+   "minecraft:selection_box": {
+    "origin": [
+     -8,
+     7,
+     -8
+    ],
+    "size": [
+     16,
+     1,
+     16
+    ]
+   },
+   "minecraft:light_dampening": 0,
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 0
+   },
+   "minecraft:transformation": {
+    "scale": [
+     1,
+     8,
+     1
+    ]
+   }
+  },
+  "permutations": [
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 0",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_0",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 1",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_1",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 2",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_2",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 3",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_3",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 4",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_4",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 5",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_5",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 6",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_6",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 7",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_7",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 8",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_8",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 9",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_9",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 10",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_10",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 11",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_11",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 12",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_12",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 13",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_13",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 14",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_14",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 15",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_15",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 1 && q.block_state('shear:shape_low') == 0",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_16",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 1 && q.block_state('shear:shape_low') == 1",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_17",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 1 && q.block_state('shear:shape_low') == 2",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_18",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 1 && q.block_state('shear:shape_low') == 3",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_19",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 1 && q.block_state('shear:shape_low') == 4",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_20",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 1 && q.block_state('shear:shape_low') == 5",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_21",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 1 && q.block_state('shear:shape_low') == 6",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_22",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 1 && q.block_state('shear:shape_low') == 7",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_23",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 1 && q.block_state('shear:shape_low') == 8",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_24",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 1 && q.block_state('shear:shape_low') == 9",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_25",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 1 && q.block_state('shear:shape_low') == 10",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_26",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 1 && q.block_state('shear:shape_low') == 11",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_27",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 1 && q.block_state('shear:shape_low') == 12",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_28",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 1 && q.block_state('shear:shape_low') == 13",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_29",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 1 && q.block_state('shear:shape_low') == 14",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_30",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 1 && q.block_state('shear:shape_low') == 15",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_31",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 2 && q.block_state('shear:shape_low') == 0",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_32",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 2 && q.block_state('shear:shape_low') == 1",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_33",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 2 && q.block_state('shear:shape_low') == 2",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_34",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 2 && q.block_state('shear:shape_low') == 3",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_35",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 2 && q.block_state('shear:shape_low') == 4",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_36",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 2 && q.block_state('shear:shape_low') == 5",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_37",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 2 && q.block_state('shear:shape_low') == 6",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_38",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 2 && q.block_state('shear:shape_low') == 7",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_39",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 2 && q.block_state('shear:shape_low') == 8",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_40",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 2 && q.block_state('shear:shape_low') == 9",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_41",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 2 && q.block_state('shear:shape_low') == 10",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_42",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 2 && q.block_state('shear:shape_low') == 11",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_43",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 2 && q.block_state('shear:shape_low') == 12",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_44",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 2 && q.block_state('shear:shape_low') == 13",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_45",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 2 && q.block_state('shear:shape_low') == 14",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_46",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 2 && q.block_state('shear:shape_low') == 15",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_47",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 3 && q.block_state('shear:shape_low') == 0",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_48",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 3 && q.block_state('shear:shape_low') == 1",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_49",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 3 && q.block_state('shear:shape_low') == 2",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_50",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 3 && q.block_state('shear:shape_low') == 3",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_51",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 3 && q.block_state('shear:shape_low') == 4",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_52",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 3 && q.block_state('shear:shape_low') == 5",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_53",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 3 && q.block_state('shear:shape_low') == 6",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_54",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 3 && q.block_state('shear:shape_low') == 7",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_55",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 3 && q.block_state('shear:shape_low') == 8",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_56",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 3 && q.block_state('shear:shape_low') == 9",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_57",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 3 && q.block_state('shear:shape_low') == 10",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_58",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 3 && q.block_state('shear:shape_low') == 11",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_59",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 3 && q.block_state('shear:shape_low') == 12",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_60",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 3 && q.block_state('shear:shape_low') == 13",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_61",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 3 && q.block_state('shear:shape_low') == 14",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_62",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 3 && q.block_state('shear:shape_low') == 15",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_63",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 4 && q.block_state('shear:shape_low') == 0",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_64",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 4 && q.block_state('shear:shape_low') == 1",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_65",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 4 && q.block_state('shear:shape_low') == 2",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_66",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 4 && q.block_state('shear:shape_low') == 3",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_67",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 4 && q.block_state('shear:shape_low') == 4",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_68",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 4 && q.block_state('shear:shape_low') == 5",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_69",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 4 && q.block_state('shear:shape_low') == 6",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_70",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 4 && q.block_state('shear:shape_low') == 7",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_71",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 4 && q.block_state('shear:shape_low') == 8",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_72",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 4 && q.block_state('shear:shape_low') == 9",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_73",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 4 && q.block_state('shear:shape_low') == 10",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_74",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 4 && q.block_state('shear:shape_low') == 11",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_75",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 4 && q.block_state('shear:shape_low') == 12",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_76",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 4 && q.block_state('shear:shape_low') == 13",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_77",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 4 && q.block_state('shear:shape_low') == 14",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_78",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 4 && q.block_state('shear:shape_low') == 15",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_79",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 5 && q.block_state('shear:shape_low') == 0",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_80",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 5 && q.block_state('shear:shape_low') == 1",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_81",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 5 && q.block_state('shear:shape_low') == 2",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_82",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 5 && q.block_state('shear:shape_low') == 3",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_83",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 5 && q.block_state('shear:shape_low') == 4",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_84",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 5 && q.block_state('shear:shape_low') == 5",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_85",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 5 && q.block_state('shear:shape_low') == 6",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_86",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 5 && q.block_state('shear:shape_low') == 7",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_87",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 5 && q.block_state('shear:shape_low') == 8",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_88",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 5 && q.block_state('shear:shape_low') == 9",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_89",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 5 && q.block_state('shear:shape_low') == 10",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_90",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 5 && q.block_state('shear:shape_low') == 11",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_91",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 5 && q.block_state('shear:shape_low') == 12",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_92",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 5 && q.block_state('shear:shape_low') == 13",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_93",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 5 && q.block_state('shear:shape_low') == 14",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_94",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 5 && q.block_state('shear:shape_low') == 15",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_95",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 6 && q.block_state('shear:shape_low') == 0",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_96",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 6 && q.block_state('shear:shape_low') == 1",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_97",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 6 && q.block_state('shear:shape_low') == 2",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_98",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 6 && q.block_state('shear:shape_low') == 3",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_99",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 6 && q.block_state('shear:shape_low') == 4",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_100",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 6 && q.block_state('shear:shape_low') == 5",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_101",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 6 && q.block_state('shear:shape_low') == 6",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_102",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 6 && q.block_state('shear:shape_low') == 7",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_103",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 6 && q.block_state('shear:shape_low') == 8",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_104",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 6 && q.block_state('shear:shape_low') == 9",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_105",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 6 && q.block_state('shear:shape_low') == 10",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_106",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 6 && q.block_state('shear:shape_low') == 11",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_107",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 6 && q.block_state('shear:shape_low') == 12",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_108",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 6 && q.block_state('shear:shape_low') == 13",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_109",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 6 && q.block_state('shear:shape_low') == 14",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_110",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 6 && q.block_state('shear:shape_low') == 15",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_111",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 7 && q.block_state('shear:shape_low') == 0",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_112",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 7 && q.block_state('shear:shape_low') == 1",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_113",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 7 && q.block_state('shear:shape_low') == 2",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_114",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 7 && q.block_state('shear:shape_low') == 3",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_115",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 7 && q.block_state('shear:shape_low') == 4",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_116",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 7 && q.block_state('shear:shape_low') == 5",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_117",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 7 && q.block_state('shear:shape_low') == 6",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_118",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 7 && q.block_state('shear:shape_low') == 7",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_119",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 7 && q.block_state('shear:shape_low') == 8",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_120",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 7 && q.block_state('shear:shape_low') == 9",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_121",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 7 && q.block_state('shear:shape_low') == 10",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_122",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 7 && q.block_state('shear:shape_low') == 11",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_123",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 7 && q.block_state('shear:shape_low') == 12",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_124",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 7 && q.block_state('shear:shape_low') == 13",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_125",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 7 && q.block_state('shear:shape_low') == 14",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_126",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 7 && q.block_state('shear:shape_low') == 15",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_127",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 8 && q.block_state('shear:shape_low') == 0",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_128",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 8 && q.block_state('shear:shape_low') == 1",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_129",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 8 && q.block_state('shear:shape_low') == 2",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_130",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 8 && q.block_state('shear:shape_low') == 3",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_131",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 8 && q.block_state('shear:shape_low') == 4",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_132",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 8 && q.block_state('shear:shape_low') == 5",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_133",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 8 && q.block_state('shear:shape_low') == 6",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_134",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 8 && q.block_state('shear:shape_low') == 7",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_135",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 8 && q.block_state('shear:shape_low') == 8",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_136",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 8 && q.block_state('shear:shape_low') == 9",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_137",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 8 && q.block_state('shear:shape_low') == 10",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_138",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 8 && q.block_state('shear:shape_low') == 11",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_139",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 8 && q.block_state('shear:shape_low') == 12",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_140",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 8 && q.block_state('shear:shape_low') == 13",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_141",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 8 && q.block_state('shear:shape_low') == 14",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_142",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 8 && q.block_state('shear:shape_low') == 15",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_143",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 9 && q.block_state('shear:shape_low') == 0",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_144",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 9 && q.block_state('shear:shape_low') == 1",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_145",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 9 && q.block_state('shear:shape_low') == 2",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_146",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 9 && q.block_state('shear:shape_low') == 3",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_147",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 9 && q.block_state('shear:shape_low') == 4",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_148",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 9 && q.block_state('shear:shape_low') == 5",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_149",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 9 && q.block_state('shear:shape_low') == 6",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_150",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 9 && q.block_state('shear:shape_low') == 7",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_151",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 9 && q.block_state('shear:shape_low') == 8",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_152",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 9 && q.block_state('shear:shape_low') == 9",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_153",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 9 && q.block_state('shear:shape_low') == 10",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_154",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 9 && q.block_state('shear:shape_low') == 11",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_155",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 9 && q.block_state('shear:shape_low') == 12",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_156",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 9 && q.block_state('shear:shape_low') == 13",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_157",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 9 && q.block_state('shear:shape_low') == 14",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_158",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 9 && q.block_state('shear:shape_low') == 15",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_159",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 10 && q.block_state('shear:shape_low') == 0",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_160",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 10 && q.block_state('shear:shape_low') == 1",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_161",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 10 && q.block_state('shear:shape_low') == 2",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_162",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 10 && q.block_state('shear:shape_low') == 3",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_163",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 10 && q.block_state('shear:shape_low') == 4",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_164",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 10 && q.block_state('shear:shape_low') == 5",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_fluid_165",
+      "culling": "shear:fluid"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:turn') == 1",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:turn') == 2",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       180,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       -90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

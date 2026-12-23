@@ -1,0 +1,29 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Sheared Fluid Test Resources",
+  "description": "Water surface made by shearing cubes",
+  "uuid": "5d1c3a5e-0f0b-4f55-9a51-6c1f0f5e7a02",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   60
+  ]
+ },
+ "modules": [
+  {
+   "type": "resources",
+   "uuid": "5d1c3a5e-0f0b-4f55-9a51-6c1f0f5e7a05",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ]
+}

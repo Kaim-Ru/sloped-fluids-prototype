@@ -1,0 +1,9 @@
+{
+ "resource_pack_name": "shear",
+ "texture_name": "atlas.terrain",
+ "texture_data": {
+  "shear_fluid": {
+   "textures": "textures/blocks/shear_fluid"
+  }
+ }
+}
