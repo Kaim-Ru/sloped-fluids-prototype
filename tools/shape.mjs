@@ -47,14 +47,14 @@ const STRIP_WIDTH = 16 / EDGE_PIXELS;
 // At the edge just below the pattern, and at the other side down on the surface
 const STRIP_LIFT = 0.13;
 
-const toDegrees = (radians) => (radians * 180) / Math.PI;
+export const toDegrees = (radians) => (radians * 180) / Math.PI;
 export const toPixels = (step) => Math.max(Math.min(step, FALLING_STEPS) * PIXELS_PER_STEP, THINNEST);
 
 /** Scaling happens around the centre of the block, 8 pixels up. */
-const flatten = (y) => 8 + (y - 8) / STRETCH;
+export const flatten = (y) => 8 + (y - 8) / STRETCH;
 
 /** Model files count x to the west, so a world box is mirrored when it is written. */
-function cube([x0, y0, z0], [x1, y1, z1], face, uv, turn) {
+export function cube([x0, y0, z0], [x1, y1, z1], face, uv, turn) {
   const result = { origin: [8 - x1, y0, z0 - 8], size: [x1 - x0, y1 - y0, z1 - z0], uv: { [face]: uv } };
   if (turn) {
     result.pivot = [8 - turn.pivot[0], turn.pivot[1], turn.pivot[2] - 8];
@@ -64,13 +64,13 @@ function cube([x0, y0, z0], [x1, y1, z1], face, uv, turn) {
 }
 
 /** The turn that makes the model rise by `east` and `south` pixels across the block. */
-function getTilt(east, south) {
+export function getTilt(east, south) {
   const z = Math.atan(east / STRETCH / 16);
   return { x: Math.atan((-south / STRETCH / 16) * Math.cos(z)), z };
 }
 
 /** The part of a plane between two corners, seen from above. */
-function planePart({ middle, east, south }, [west, north, eastEnd, southEnd], uv) {
+export function planePart({ middle, east, south }, [west, north, eastEnd, southEnd], uv) {
   const { x, z } = getTilt(east, south);
   const [lengthX, lengthZ] = [1 / Math.cos(z), 1 / Math.cos(x)];
   const y = flatten(middle);
@@ -123,22 +123,27 @@ const edgeStrips = (planes, material) =>
 const EDGE_PICTURE_PART = EDGE_PIXELS / 16;
 const PICTURE_PARTS = { top_edge_to_east: EDGE_PICTURE_PART, top_edge_to_west: EDGE_PICTURE_PART };
 
-const topUv = (x0, z0, x1, z1, material) => ({ uv: [x1, z1], uv_size: [x0 - x1, z0 - z1], material_instance: material });
+export const topUv = (x0, z0, x1, z1, material) => ({ uv: [x1, z1], uv_size: [x0 - x1, z0 - z1], material_instance: material });
 
 /** For a face that lies in line with the block. */
 const blockUv = (x0, z0, x1, z1, material) => topUv(...[x0, z0, x1, z1].map((position) => position * (PICTURE_PARTS[material] ?? 1)), material);
 
 /** Turning by `yaw` first and by the tilt after that, as the three angles of a model file. */
-function combineTurns(yaw, { x, z }) {
+export function combineTurns(yaw, { x, z }) {
   const [sinX, cosX, sinY, cosY, sinZ, cosZ] = [x, yaw, z].flatMap((angle) => [Math.sin(angle), Math.cos(angle)]);
   // The first column and the last row of the product of the three rotations
   const [right, up, back] = [cosZ * cosY - sinZ * sinX * sinY, sinZ * cosY + cosZ * sinX * sinY, -cosX * sinY];
-  return {
-    x: toDegrees(Math.atan2(sinX, cosX * cosY)),
-    y: toDegrees(Math.asin(-back)),
-    z: toDegrees(Math.atan2(up, right)),
-  };
+  return toAngles([right, up, back], [0, 0, sinX], [0, 0, cosX * cosY]);
 }
+
+/** The three angles of a model file, from where the turn takes the directions x, y and z. */
+export const toAngles = ([right, up, back], [, , upBack], [, , southBack]) => ({
+  x: toDegrees(Math.atan2(upBack, southBack)),
+  y: toDegrees(Math.asin(-back)),
+  z: toDegrees(Math.atan2(up, right)),
+});
+export const cross = ([ax, ay, az], [bx, by, bz]) => [ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx];
+export const normalize = (vector) => vector.map((value) => value / Math.hypot(...vector));
 
 /**
  * The moving pattern on a face that is itself turned by 45 degrees. A model can turn a
@@ -160,7 +165,7 @@ function diagonalPattern({ middle, east, south, hidden = "" }, isToEast) {
 }
 
 /** The part of the turned face, from -1 to 1, that lies on the visible half of a folded plane. */
-function getPatternPart(hidden, isToEast) {
+export function getPatternPart(hidden, isToEast) {
   const halves = isToEast
     ? { SW: [-1, 1, -1, 0], NE: [-1, 1, 0, 1], SE: [-1, 0, -1, 1], NW: [0, 1, -1, 1] }
     : { SW: [0, 1, -1, 1], NE: [-1, 0, -1, 1], SE: [-1, 1, -1, 0], NW: [-1, 1, 0, 1] };
@@ -180,7 +185,7 @@ function foldEnd(x, z, height, material) {
  * valley, and the higher of two overlapping planes is exactly that valley. The lower one
  * would stick out below the edge, in front of a slanted side, so it is trimmed there.
  */
-function findPlanes([nw, ne, se, sw]) {
+export function findPlanes([nw, ne, se, sw]) {
   if (Math.abs(nw + se - ne - sw) < 1e-6) {
     return { planes: [{ middle: (nw + se) / 2, east: ne - nw, south: sw - nw }], foldEnds: [] };
   }
@@ -198,22 +203,31 @@ function findPlanes([nw, ne, se, sw]) {
   };
 }
 
+/**
+ * Which way the picture has to move. Turns are chosen so that the way down leads to the
+ * north, give or take 45 degrees.
+ */
+export function findFlowDirection([nw, ne, se, sw]) {
+  // Whole steps, so that level is exactly 0
+  const [north, east] = [se + sw - nw - ne, nw + sw - ne - se];
+  if (north === 0 && east === 0) return "none";
+  if (Math.abs(east) <= north * Math.tan(Math.PI / 8)) return "straight";
+  return east > 0 ? "east" : "west";
+}
+
 /** The surface with a picture that moves downhill, to the nearest of eight directions. */
 function topFaces(corners) {
   const { planes, foldEnds } = findPlanes(corners.map(toPixels));
   const cover = (material) => [...planes.map((plane) => topPlane(plane, material)), ...foldEnds.map((end) => foldEnd(...end, material))];
-  // Turns are chosen so that the way down leads to the north, give or take 45 degrees.
-  // Whole steps are used here, so that level is exactly 0.
-  const [nw, ne, se, sw] = corners;
-  const [north, east] = [se + sw - nw - ne, nw + sw - ne - se];
-  if (north === 0 && east === 0) return cover("*");
-  if (Math.abs(east) <= north * Math.tan(Math.PI / 8)) return cover("top_flow");
-  const edge = east > 0 ? "top_edge_to_east" : "top_edge_to_west";
-  return [...cover(edge), ...edgeStrips(planes, edge), ...planes.map((plane) => diagonalPattern(plane, east > 0))];
+  const direction = findFlowDirection(corners);
+  if (direction === "none") return cover("*");
+  if (direction === "straight") return cover("top_flow");
+  const edge = `top_edge_to_${direction}`;
+  return [...cover(edge), ...edgeStrips(planes, edge), ...planes.map((plane) => diagonalPattern(plane, direction === "east"))];
 }
 
 /** One side. Its picture is slanted like the surface, so a single face can end at both. */
-function sideFaces(face, low, high) {
+export function sideFaces(face, low, high) {
   const alongX = face === "north" || face === "south";
   const isFarSide = face === "south" || face === "east";
   const at = (inset) => (isFarSide ? 16 - inset : inset);

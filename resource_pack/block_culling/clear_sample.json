@@ -1,0 +1,38 @@
+{
+ "format_version": "1.21.80",
+ "minecraft:block_culling_rules": {
+  "description": {
+   "identifier": "shear:clear"
+  },
+  "rules": [
+   {
+    "direction": "north",
+    "condition": "same_block",
+    "geometry_part": {
+     "bone": "north"
+    }
+   },
+   {
+    "direction": "south",
+    "condition": "same_block",
+    "geometry_part": {
+     "bone": "south"
+    }
+   },
+   {
+    "direction": "west",
+    "condition": "same_block",
+    "geometry_part": {
+     "bone": "west"
+    }
+   },
+   {
+    "direction": "east",
+    "condition": "same_block",
+    "geometry_part": {
+     "bone": "east"
+    }
+   }
+  ]
+ }
+}

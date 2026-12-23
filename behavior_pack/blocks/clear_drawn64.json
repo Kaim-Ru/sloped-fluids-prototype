@@ -1,0 +1,677 @@
+{
+ "format_version": "1.26.60",
+ "minecraft:block": {
+  "description": {
+   "identifier": "shear:clear_drawn64",
+   "states": {
+    "shear:shape_high": [
+     0,
+     1
+    ],
+    "shear:shape_low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "shear:turn": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "components": {
+   "minecraft:collision_box": false,
+   "minecraft:selection_box": {
+    "origin": [
+     -8,
+     7,
+     -8
+    ],
+    "size": [
+     16,
+     1,
+     16
+    ]
+   },
+   "minecraft:light_dampening": 0,
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 0
+   },
+   "minecraft:loot": "loot_tables/empty.json",
+   "minecraft:geometry": {
+    "identifier": "geometry.shear_clear_drawn64_0",
+    "culling": "shear:clear"
+   },
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "shear_clear_one_still",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "one_still": {
+     "texture": "shear_clear_one_still",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "one_flow": {
+     "texture": "shear_clear_one_flow",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "one_flow_sw": {
+     "texture": "shear_clear_one_flow_sw",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "one_flow_ne": {
+     "texture": "shear_clear_one_flow_ne",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "one_flow_se": {
+     "texture": "shear_clear_one_flow_se",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "one_flow_nw": {
+     "texture": "shear_clear_one_flow_nw",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_east": {
+     "texture": "shear_clear_drawn64_to_east",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_east_sw": {
+     "texture": "shear_clear_drawn64_to_east_sw",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_east_ne": {
+     "texture": "shear_clear_drawn64_to_east_ne",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_east_se": {
+     "texture": "shear_clear_drawn64_to_east_se",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_east_nw": {
+     "texture": "shear_clear_drawn64_to_east_nw",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_west": {
+     "texture": "shear_clear_drawn64_to_west",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_west_sw": {
+     "texture": "shear_clear_drawn64_to_west_sw",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_west_ne": {
+     "texture": "shear_clear_drawn64_to_west_ne",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_west_se": {
+     "texture": "shear_clear_drawn64_to_west_se",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_west_nw": {
+     "texture": "shear_clear_drawn64_to_west_nw",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "side_north_south": {
+     "texture": "shear_clear_one_side_light",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": false
+    },
+    "wedge_right_north_south": {
+     "texture": "shear_clear_one_wedge_right_light",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": false
+    },
+    "wedge_left_north_south": {
+     "texture": "shear_clear_one_wedge_left_light",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": false
+    },
+    "side_west_east": {
+     "texture": "shear_clear_one_side_dark",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": false
+    },
+    "wedge_right_west_east": {
+     "texture": "shear_clear_one_wedge_right_dark",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": false
+    },
+    "wedge_left_west_east": {
+     "texture": "shear_clear_one_wedge_left_dark",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": false
+    }
+   },
+   "minecraft:transformation": {
+    "scale": [
+     1,
+     8,
+     1
+    ]
+   }
+  },
+  "permutations": [
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 0",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_clear_drawn64_0",
+      "culling": "shear:clear"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 1",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_clear_drawn64_1",
+      "culling": "shear:clear"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 2",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_clear_drawn64_2",
+      "culling": "shear:clear"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 3",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_clear_drawn64_3",
+      "culling": "shear:clear"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 4",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_clear_drawn64_4",
+      "culling": "shear:clear"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 5",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_clear_drawn64_5",
+      "culling": "shear:clear"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 6",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_clear_drawn64_6",
+      "culling": "shear:clear"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 7",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_clear_drawn64_7",
+      "culling": "shear:clear"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 8",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_clear_drawn64_8",
+      "culling": "shear:clear"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 9",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_clear_drawn64_9",
+      "culling": "shear:clear"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 10",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_clear_drawn64_10",
+      "culling": "shear:clear"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 11",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_clear_drawn64_11",
+      "culling": "shear:clear"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 12",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_clear_drawn64_12",
+      "culling": "shear:clear"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 13",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_clear_drawn64_13",
+      "culling": "shear:clear"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 14",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_clear_drawn64_14",
+      "culling": "shear:clear"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:turn') == 1",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     },
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "shear_clear_one_still",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_still": {
+       "texture": "shear_clear_one_still",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_flow": {
+       "texture": "shear_clear_one_flow",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_flow_sw": {
+       "texture": "shear_clear_one_flow_sw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_flow_ne": {
+       "texture": "shear_clear_one_flow_ne",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_flow_se": {
+       "texture": "shear_clear_one_flow_se",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_flow_nw": {
+       "texture": "shear_clear_one_flow_nw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_east": {
+       "texture": "shear_clear_drawn64_to_east",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_east_sw": {
+       "texture": "shear_clear_drawn64_to_east_sw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_east_ne": {
+       "texture": "shear_clear_drawn64_to_east_ne",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_east_se": {
+       "texture": "shear_clear_drawn64_to_east_se",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_east_nw": {
+       "texture": "shear_clear_drawn64_to_east_nw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_west": {
+       "texture": "shear_clear_drawn64_to_west",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_west_sw": {
+       "texture": "shear_clear_drawn64_to_west_sw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_west_ne": {
+       "texture": "shear_clear_drawn64_to_west_ne",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_west_se": {
+       "texture": "shear_clear_drawn64_to_west_se",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_west_nw": {
+       "texture": "shear_clear_drawn64_to_west_nw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "side_north_south": {
+       "texture": "shear_clear_one_side_dark",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
+      "wedge_right_north_south": {
+       "texture": "shear_clear_one_wedge_right_dark",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
+      "wedge_left_north_south": {
+       "texture": "shear_clear_one_wedge_left_dark",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
+      "side_west_east": {
+       "texture": "shear_clear_one_side_light",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
+      "wedge_right_west_east": {
+       "texture": "shear_clear_one_wedge_right_light",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
+      "wedge_left_west_east": {
+       "texture": "shear_clear_one_wedge_left_light",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:turn') == 2",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       180,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       -90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     },
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "shear_clear_one_still",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_still": {
+       "texture": "shear_clear_one_still",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_flow": {
+       "texture": "shear_clear_one_flow",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_flow_sw": {
+       "texture": "shear_clear_one_flow_sw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_flow_ne": {
+       "texture": "shear_clear_one_flow_ne",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_flow_se": {
+       "texture": "shear_clear_one_flow_se",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_flow_nw": {
+       "texture": "shear_clear_one_flow_nw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_east": {
+       "texture": "shear_clear_drawn64_to_east",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_east_sw": {
+       "texture": "shear_clear_drawn64_to_east_sw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_east_ne": {
+       "texture": "shear_clear_drawn64_to_east_ne",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_east_se": {
+       "texture": "shear_clear_drawn64_to_east_se",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_east_nw": {
+       "texture": "shear_clear_drawn64_to_east_nw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_west": {
+       "texture": "shear_clear_drawn64_to_west",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_west_sw": {
+       "texture": "shear_clear_drawn64_to_west_sw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_west_ne": {
+       "texture": "shear_clear_drawn64_to_west_ne",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_west_se": {
+       "texture": "shear_clear_drawn64_to_west_se",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_west_nw": {
+       "texture": "shear_clear_drawn64_to_west_nw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "side_north_south": {
+       "texture": "shear_clear_one_side_dark",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
+      "wedge_right_north_south": {
+       "texture": "shear_clear_one_wedge_right_dark",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
+      "wedge_left_north_south": {
+       "texture": "shear_clear_one_wedge_left_dark",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
+      "side_west_east": {
+       "texture": "shear_clear_one_side_light",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
+      "wedge_right_west_east": {
+       "texture": "shear_clear_one_wedge_right_light",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
+      "wedge_left_west_east": {
+       "texture": "shear_clear_one_wedge_left_light",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      }
+     }
+    }
+   }
+  ]
+ }
+}

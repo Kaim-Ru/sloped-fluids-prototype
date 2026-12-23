@@ -1,4 +1,5 @@
 import { system, world } from "@minecraft/server";
+import "./clear-sample.js";
 import "./demo.js";
 import { checkCell, forgetBlock, reportChange } from "./engine.js";
 import { FLUID } from "./surface.js";

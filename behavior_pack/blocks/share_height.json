@@ -1,0 +1,1919 @@
+{
+ "format_version": "1.26.60",
+ "minecraft:block": {
+  "description": {
+   "identifier": "shear:share_height",
+   "states": {
+    "shear:shape_high": [
+     0,
+     1
+    ],
+    "shear:shape_low": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "shear:turn": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  "components": {
+   "minecraft:collision_box": false,
+   "minecraft:selection_box": {
+    "origin": [
+     -8,
+     7,
+     -8
+    ],
+    "size": [
+     16,
+     1,
+     16
+    ]
+   },
+   "minecraft:light_dampening": 0,
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 0
+   },
+   "minecraft:loot": "loot_tables/empty.json",
+   "minecraft:geometry": {
+    "identifier": "geometry.shear_share_height_0",
+    "culling": "shear:share_1"
+   },
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "shear_clear_one_still",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "one_still": {
+     "texture": "shear_clear_one_still",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "one_flow": {
+     "texture": "shear_clear_one_flow",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "one_flow_sw": {
+     "texture": "shear_clear_one_flow_sw",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "one_flow_ne": {
+     "texture": "shear_clear_one_flow_ne",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "one_flow_se": {
+     "texture": "shear_clear_one_flow_se",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "one_flow_nw": {
+     "texture": "shear_clear_one_flow_nw",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_east": {
+     "texture": "shear_clear_drawn64_to_east",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_east_sw": {
+     "texture": "shear_clear_drawn64_to_east_sw",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_east_ne": {
+     "texture": "shear_clear_drawn64_to_east_ne",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_east_se": {
+     "texture": "shear_clear_drawn64_to_east_se",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_east_nw": {
+     "texture": "shear_clear_drawn64_to_east_nw",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_west": {
+     "texture": "shear_clear_drawn64_to_west",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_west_sw": {
+     "texture": "shear_clear_drawn64_to_west_sw",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_west_ne": {
+     "texture": "shear_clear_drawn64_to_west_ne",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_west_se": {
+     "texture": "shear_clear_drawn64_to_west_se",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "drawn64_to_west_nw": {
+     "texture": "shear_clear_drawn64_to_west_nw",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "side_north_south": {
+     "texture": "shear_clear_one_side_light",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": false
+    },
+    "wedge_right_north_south": {
+     "texture": "shear_clear_one_wedge_right_light",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": false
+    },
+    "wedge_left_north_south": {
+     "texture": "shear_clear_one_wedge_left_light",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": false
+    },
+    "side_west_east": {
+     "texture": "shear_clear_one_side_dark",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": false
+    },
+    "wedge_right_west_east": {
+     "texture": "shear_clear_one_wedge_right_dark",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": false
+    },
+    "wedge_left_west_east": {
+     "texture": "shear_clear_one_wedge_left_dark",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": false
+    }
+   },
+   "minecraft:transformation": {
+    "translation": [
+     0,
+     -0.375,
+     0
+    ],
+    "rotation": [
+     0,
+     0,
+     0
+    ],
+    "scale": [
+     1,
+     8,
+     1
+    ]
+   }
+  },
+  "permutations": [
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 0",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_share_height_0",
+      "culling": "shear:share_1"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 1",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_share_height_1",
+      "culling": "shear:share_2",
+      "bone_visibility": {
+       "north_3": false,
+       "south_3": false,
+       "west_3": false,
+       "east_3": false,
+       "north_4": false,
+       "south_4": false,
+       "west_4": false,
+       "east_4": false,
+       "north_5": false,
+       "south_5": false,
+       "west_5": false,
+       "east_5": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 2",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_share_height_1",
+      "culling": "shear:share_3",
+      "bone_visibility": {
+       "north_2": false,
+       "south_2": false,
+       "west_2": false,
+       "east_2": false,
+       "north_4": false,
+       "south_4": false,
+       "west_4": false,
+       "east_4": false,
+       "north_5": false,
+       "south_5": false,
+       "west_5": false,
+       "east_5": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 3",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_share_height_1",
+      "culling": "shear:share_4",
+      "bone_visibility": {
+       "north_2": false,
+       "south_2": false,
+       "west_2": false,
+       "east_2": false,
+       "north_3": false,
+       "south_3": false,
+       "west_3": false,
+       "east_3": false,
+       "north_5": false,
+       "south_5": false,
+       "west_5": false,
+       "east_5": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 4",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_share_height_2",
+      "culling": "shear:share_5",
+      "bone_visibility": {
+       "north_7": false,
+       "south_7": false,
+       "west_7": false,
+       "east_7": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 5",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_share_height_3",
+      "culling": "shear:share_2",
+      "bone_visibility": {
+       "north_3": false,
+       "south_3": false,
+       "west_3": false,
+       "east_3": false,
+       "north_4": false,
+       "south_4": false,
+       "west_4": false,
+       "east_4": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 6",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_share_height_3",
+      "culling": "shear:share_3",
+      "bone_visibility": {
+       "north_2": false,
+       "south_2": false,
+       "west_2": false,
+       "east_2": false,
+       "north_4": false,
+       "south_4": false,
+       "west_4": false,
+       "east_4": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 7",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_share_height_3",
+      "culling": "shear:share_4",
+      "bone_visibility": {
+       "north_2": false,
+       "south_2": false,
+       "west_2": false,
+       "east_2": false,
+       "north_3": false,
+       "south_3": false,
+       "west_3": false,
+       "east_3": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 8",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_share_height_1",
+      "culling": "shear:share_5",
+      "bone_visibility": {
+       "north_2": false,
+       "south_2": false,
+       "west_2": false,
+       "east_2": false,
+       "north_3": false,
+       "south_3": false,
+       "west_3": false,
+       "east_3": false,
+       "north_4": false,
+       "south_4": false,
+       "west_4": false,
+       "east_4": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 9",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_share_height_4",
+      "culling": "shear:share_5"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 10",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_share_height_5",
+      "culling": "shear:share_6"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 11",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_share_height_6",
+      "culling": "shear:share_6"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 12",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_share_height_7",
+      "culling": "shear:share_9"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 13",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_share_height_8",
+      "culling": "shear:share_2"
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 14",
+    "components": {
+     "minecraft:geometry": {
+      "identifier": "geometry.shear_share_height_2",
+      "culling": "shear:share_7",
+      "bone_visibility": {
+       "north_5": false,
+       "south_5": false,
+       "west_5": false,
+       "east_5": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 0 && q.block_state('shear:turn') == 0",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.375,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 0 && q.block_state('shear:turn') == 1",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.375,
+       0
+      ],
+      "rotation": [
+       0,
+       90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 0 && q.block_state('shear:turn') == 2",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.375,
+       0
+      ],
+      "rotation": [
+       0,
+       180,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 0 && q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.375,
+       0
+      ],
+      "rotation": [
+       0,
+       -90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 1 && q.block_state('shear:turn') == 0",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.265625,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 1 && q.block_state('shear:turn') == 1",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.265625,
+       0
+      ],
+      "rotation": [
+       0,
+       90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 1 && q.block_state('shear:turn') == 2",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.265625,
+       0
+      ],
+      "rotation": [
+       0,
+       180,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 1 && q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.265625,
+       0
+      ],
+      "rotation": [
+       0,
+       -90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 2 && q.block_state('shear:turn') == 0",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.15625,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 2 && q.block_state('shear:turn') == 1",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.15625,
+       0
+      ],
+      "rotation": [
+       0,
+       90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 2 && q.block_state('shear:turn') == 2",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.15625,
+       0
+      ],
+      "rotation": [
+       0,
+       180,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 2 && q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.15625,
+       0
+      ],
+      "rotation": [
+       0,
+       -90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 3 && q.block_state('shear:turn') == 0",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.046875,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 3 && q.block_state('shear:turn') == 1",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.046875,
+       0
+      ],
+      "rotation": [
+       0,
+       90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 3 && q.block_state('shear:turn') == 2",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.046875,
+       0
+      ],
+      "rotation": [
+       0,
+       180,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 3 && q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.046875,
+       0
+      ],
+      "rotation": [
+       0,
+       -90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 4 && q.block_state('shear:turn') == 0",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.0625,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 4 && q.block_state('shear:turn') == 1",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.0625,
+       0
+      ],
+      "rotation": [
+       0,
+       90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 4 && q.block_state('shear:turn') == 2",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.0625,
+       0
+      ],
+      "rotation": [
+       0,
+       180,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 4 && q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.0625,
+       0
+      ],
+      "rotation": [
+       0,
+       -90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 5 && q.block_state('shear:turn') == 0",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.265625,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 5 && q.block_state('shear:turn') == 1",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.265625,
+       0
+      ],
+      "rotation": [
+       0,
+       90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 5 && q.block_state('shear:turn') == 2",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.265625,
+       0
+      ],
+      "rotation": [
+       0,
+       180,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 5 && q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.265625,
+       0
+      ],
+      "rotation": [
+       0,
+       -90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 6 && q.block_state('shear:turn') == 0",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.15625,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 6 && q.block_state('shear:turn') == 1",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.15625,
+       0
+      ],
+      "rotation": [
+       0,
+       90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 6 && q.block_state('shear:turn') == 2",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.15625,
+       0
+      ],
+      "rotation": [
+       0,
+       180,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 6 && q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.15625,
+       0
+      ],
+      "rotation": [
+       0,
+       -90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 7 && q.block_state('shear:turn') == 0",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.046875,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 7 && q.block_state('shear:turn') == 1",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.046875,
+       0
+      ],
+      "rotation": [
+       0,
+       90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 7 && q.block_state('shear:turn') == 2",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.046875,
+       0
+      ],
+      "rotation": [
+       0,
+       180,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 7 && q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.046875,
+       0
+      ],
+      "rotation": [
+       0,
+       -90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 8 && q.block_state('shear:turn') == 0",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.0625,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 8 && q.block_state('shear:turn') == 1",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.0625,
+       0
+      ],
+      "rotation": [
+       0,
+       90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 8 && q.block_state('shear:turn') == 2",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.0625,
+       0
+      ],
+      "rotation": [
+       0,
+       180,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 8 && q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.0625,
+       0
+      ],
+      "rotation": [
+       0,
+       -90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 9 && q.block_state('shear:turn') == 0",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.0625,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 9 && q.block_state('shear:turn') == 1",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.0625,
+       0
+      ],
+      "rotation": [
+       0,
+       90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 9 && q.block_state('shear:turn') == 2",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.0625,
+       0
+      ],
+      "rotation": [
+       0,
+       180,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 9 && q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.0625,
+       0
+      ],
+      "rotation": [
+       0,
+       -90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 10 && q.block_state('shear:turn') == 0",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.171875,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 10 && q.block_state('shear:turn') == 1",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.171875,
+       0
+      ],
+      "rotation": [
+       0,
+       90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 10 && q.block_state('shear:turn') == 2",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.171875,
+       0
+      ],
+      "rotation": [
+       0,
+       180,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 10 && q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.171875,
+       0
+      ],
+      "rotation": [
+       0,
+       -90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 11 && q.block_state('shear:turn') == 0",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.171875,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 11 && q.block_state('shear:turn') == 1",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.171875,
+       0
+      ],
+      "rotation": [
+       0,
+       90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 11 && q.block_state('shear:turn') == 2",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.171875,
+       0
+      ],
+      "rotation": [
+       0,
+       180,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 11 && q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.171875,
+       0
+      ],
+      "rotation": [
+       0,
+       -90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 12 && q.block_state('shear:turn') == 0",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.5,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 12 && q.block_state('shear:turn') == 1",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.5,
+       0
+      ],
+      "rotation": [
+       0,
+       90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 12 && q.block_state('shear:turn') == 2",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.5,
+       0
+      ],
+      "rotation": [
+       0,
+       180,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 12 && q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.5,
+       0
+      ],
+      "rotation": [
+       0,
+       -90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 13 && q.block_state('shear:turn') == 0",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.265625,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 13 && q.block_state('shear:turn') == 1",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.265625,
+       0
+      ],
+      "rotation": [
+       0,
+       90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 13 && q.block_state('shear:turn') == 2",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.265625,
+       0
+      ],
+      "rotation": [
+       0,
+       180,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 13 && q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       -0.265625,
+       0
+      ],
+      "rotation": [
+       0,
+       -90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 14 && q.block_state('shear:turn') == 0",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.28125,
+       0
+      ],
+      "rotation": [
+       0,
+       0,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 14 && q.block_state('shear:turn') == 1",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.28125,
+       0
+      ],
+      "rotation": [
+       0,
+       90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 14 && q.block_state('shear:turn') == 2",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.28125,
+       0
+      ],
+      "rotation": [
+       0,
+       180,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:shape_high') == 0 && q.block_state('shear:shape_low') == 14 && q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:transformation": {
+      "translation": [
+       0,
+       0.28125,
+       0
+      ],
+      "rotation": [
+       0,
+       -90,
+       0
+      ],
+      "scale": [
+       1,
+       8,
+       1
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('shear:turn') == 1 || q.block_state('shear:turn') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "shear_clear_one_still",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_still": {
+       "texture": "shear_clear_one_still",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_flow": {
+       "texture": "shear_clear_one_flow",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_flow_sw": {
+       "texture": "shear_clear_one_flow_sw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_flow_ne": {
+       "texture": "shear_clear_one_flow_ne",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_flow_se": {
+       "texture": "shear_clear_one_flow_se",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_flow_nw": {
+       "texture": "shear_clear_one_flow_nw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_east": {
+       "texture": "shear_clear_drawn64_to_east",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_east_sw": {
+       "texture": "shear_clear_drawn64_to_east_sw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_east_ne": {
+       "texture": "shear_clear_drawn64_to_east_ne",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_east_se": {
+       "texture": "shear_clear_drawn64_to_east_se",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_east_nw": {
+       "texture": "shear_clear_drawn64_to_east_nw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_west": {
+       "texture": "shear_clear_drawn64_to_west",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_west_sw": {
+       "texture": "shear_clear_drawn64_to_west_sw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_west_ne": {
+       "texture": "shear_clear_drawn64_to_west_ne",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_west_se": {
+       "texture": "shear_clear_drawn64_to_west_se",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "drawn64_to_west_nw": {
+       "texture": "shear_clear_drawn64_to_west_nw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "side_north_south": {
+       "texture": "shear_clear_one_side_dark",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
+      "wedge_right_north_south": {
+       "texture": "shear_clear_one_wedge_right_dark",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
+      "wedge_left_north_south": {
+       "texture": "shear_clear_one_wedge_left_dark",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
+      "side_west_east": {
+       "texture": "shear_clear_one_side_light",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
+      "wedge_right_west_east": {
+       "texture": "shear_clear_one_wedge_right_light",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
+      "wedge_left_west_east": {
+       "texture": "shear_clear_one_wedge_left_light",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      }
+     }
+    }
+   }
+  ]
+ }
+}

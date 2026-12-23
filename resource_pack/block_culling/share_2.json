@@ -1,0 +1,38 @@
+{
+ "format_version": "1.21.80",
+ "minecraft:block_culling_rules": {
+  "description": {
+   "identifier": "shear:share_2"
+  },
+  "rules": [
+   {
+    "direction": "north",
+    "condition": "same_block",
+    "geometry_part": {
+     "bone": "north_2"
+    }
+   },
+   {
+    "direction": "south",
+    "condition": "same_block",
+    "geometry_part": {
+     "bone": "south_2"
+    }
+   },
+   {
+    "direction": "west",
+    "condition": "same_block",
+    "geometry_part": {
+     "bone": "west_2"
+    }
+   },
+   {
+    "direction": "east",
+    "condition": "same_block",
+    "geometry_part": {
+     "bone": "east_2"
+    }
+   }
+  ]
+ }
+}

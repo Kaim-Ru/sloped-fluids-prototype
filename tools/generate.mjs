@@ -3,7 +3,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { deflateSync, crc32 } from "node:zlib";
+import { findClearShapes, getClearTextures, makeClearBlock, makeClearGeometry, toShapeKey } from "./clear-sample.mjs";
 import { buildBones, DIAGONAL_PICTURE_SIZE, DIAGONAL_PIXELS, EDGE_PIXELS, EDGE_STRIPS, STRETCH } from "./shape.mjs";
+import { SAMPLES, SHARE_SAMPLES } from "../behavior_pack/scripts/clear-scene.js";
+import { makeShareCullings, makeShareSample } from "./share-sample.mjs";
 import { COVERED, FALLING_STEPS, SOURCE_STEPS, getCornerSteps } from "../behavior_pack/scripts/heights.js";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -13,6 +16,7 @@ const HEARTBEAT_TICKS = [600, 1200];
 const QUARTER_TURNS = [0, 1, 2, 3];
 const BLOCK = "shear:fluid";
 const CULLING = "shear:fluid";
+const CLEAR_CULLING = "shear:clear";
 
 const turnCorners = (corners, turns) => corners.map((_, index) => corners[(index + turns) % 4]);
 
@@ -173,16 +177,12 @@ function makeBlock(shapes, lookCount) {
  * The top has no rule: every rule also hides a face below a full opaque block, which would
  * leave a hole under everything that is built on the fluid.
  */
-const culling = {
+const makeCulling = (identifier, rules) => ({
   format_version: "1.21.80",
-  "minecraft:block_culling_rules": {
-    description: { identifier: CULLING },
-    rules: [
-      ...["north", "south", "west", "east"].map((side) => ({ direction: side, condition: "same_block", geometry_part: { bone: side } })),
-      { direction: "down", condition: "same_block", geometry_part: { bone: "bottom" } },
-    ],
-  },
-};
+  "minecraft:block_culling_rules": { description: { identifier }, rules },
+});
+const hideSides = ["north", "south", "west", "east"].map((side) => ({ direction: side, condition: "same_block", geometry_part: { bone: side } }));
+const hideBottom = { direction: "down", condition: "same_block", geometry_part: { bone: "bottom" } };
 
 const isWave = (x, y, length) => (y + Math.round(2 * Math.sin((x * Math.PI) / 8)) + 32) % 8 < length;
 const paintStill = (x, y) => (isWave(x, y, 1) ? [70, 146, 210] : [48, 118, 190]);
@@ -263,6 +263,9 @@ function makeTexture(frames, paint, size = 16) {
   ]);
 }
 
+const clearTextures = getClearTextures(paintFlow, paintStill).map((texture) => ({ ...texture, file: `shear_clear_${texture.name}` }));
+for (const { file } of clearTextures.filter(({ frames }) => frames > 1)) FLOW_TICKS_PER_FRAME[file] = 2;
+
 const shapes = findShapes();
 const lookCount = numberLooks(shapes);
 console.log(`${shapes.length} shapes, ${lookCount} looks`);
@@ -284,8 +287,13 @@ write("resource_pack/models/blocks/fluid.geo.json", {
     bones: buildBones(corners),
   })),
 }, 0);
-write("resource_pack/block_culling/fluid.json", culling);
-write("resource_pack/textures/terrain_texture.json", { resource_pack_name: "shear", texture_name: "atlas.terrain", texture_data: Object.fromEntries(["shear_fluid_still", ...Object.keys(FLOW_TICKS_PER_FRAME)].map((name) => [name, { textures: `textures/blocks/${name}` }])) });
+write("resource_pack/block_culling/fluid.json", makeCulling(CULLING, [...hideSides, hideBottom]));
+// The game reports bones that a model does not have, and the samples have no bottom
+write("resource_pack/block_culling/clear_sample.json", makeCulling(CLEAR_CULLING, hideSides));
+for (const { identifier, rules } of makeShareCullings()) {
+  write(`resource_pack/block_culling/${identifier.replace("shear:", "")}.json`, makeCulling(identifier, rules));
+}
+write("resource_pack/textures/terrain_texture.json", { resource_pack_name: "shear", texture_name: "atlas.terrain", texture_data: Object.fromEntries(["shear_fluid_still", ...Object.keys(FLOW_TICKS_PER_FRAME), ...clearTextures.map(({ file }) => file)].map((name) => [name, { textures: `textures/blocks/${name}` }])) });
 write("resource_pack/textures/flipbook_textures.json", Object.entries(FLOW_TICKS_PER_FRAME).map(([name, ticks]) => ({ flipbook_texture: `textures/blocks/${name}`, atlas_tile: name, ticks_per_frame: ticks })));
 write("resource_pack/textures/blocks/shear_fluid_still.png", makeTexture(1, paintStill));
 write("resource_pack/textures/blocks/shear_fluid_flow.png", makeTexture(16, paintFlow));
@@ -299,3 +307,21 @@ for (const [name, brightness] of Object.entries(SIDE_BRIGHTNESS)) {
 write("resource_pack/texts/en_US.lang", `tile.${BLOCK}.name=Sheared Fluid\n`);
 write("resource_pack/texts/ja_JP.lang", `tile.${BLOCK}.name=斜めの液体(試作)\n`);
 write("resource_pack/texts/languages.json", ["en_US", "ja_JP"]);
+
+const clearShapes = findClearShapes(toCanonical);
+console.log(`${clearShapes.length} shapes in the translucent sample`);
+for (const sample of SAMPLES) {
+  write(`behavior_pack/blocks/clear_${sample.way}.json`, makeClearBlock(sample, clearShapes, clearTextures, { culling: CLEAR_CULLING, stretch: STRETCH }));
+}
+write("behavior_pack/scripts/clear-shapes.js", `// Written by tools/generate.mjs: the corners of every model, and whether it is above more water, of the translucent sample\nexport const CLEAR_SHAPES = ${JSON.stringify(clearShapes.map(toShapeKey), null, 2)};\n`);
+write("resource_pack/models/blocks/clear_sample.geo.json", { format_version: "1.21.0", "minecraft:geometry": SAMPLES.flatMap(({ way }) => makeClearGeometry(way, clearShapes)) });
+const shareSamples = SHARE_SAMPLES.filter(({ isShared }) => isShared).map((sample) => {
+  const [result, whole] = [clearShapes, shapes].map((some) => makeShareSample(sample, some, { stretch: STRETCH, textures: clearTextures }));
+  console.log(`${sample.way}: ${result.geometries.length} models in the sample, ${whole.geometries.length} for all shapes`);
+  write(`behavior_pack/blocks/${sample.way}.json`, result.block);
+  return result;
+});
+write("resource_pack/models/blocks/share_sample.geo.json", { format_version: "1.21.0", "minecraft:geometry": shareSamples.flatMap(({ geometries }) => geometries) });
+for (const { file, paint, frames, size } of clearTextures) {
+  write(`resource_pack/textures/blocks/${file}.png`, makeTexture(frames, paint, size));
+}
