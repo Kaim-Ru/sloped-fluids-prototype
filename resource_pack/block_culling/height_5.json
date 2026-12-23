@@ -2,35 +2,42 @@
  "format_version": "1.21.80",
  "minecraft:block_culling_rules": {
   "description": {
-   "identifier": "shear:share_2"
+   "identifier": "shear:height_5"
   },
   "rules": [
    {
     "direction": "north",
     "condition": "same_block",
     "geometry_part": {
-     "bone": "north_2"
+     "bone": "north_5"
     }
    },
    {
     "direction": "south",
     "condition": "same_block",
     "geometry_part": {
-     "bone": "south_2"
+     "bone": "south_5"
     }
    },
    {
     "direction": "west",
     "condition": "same_block",
     "geometry_part": {
-     "bone": "west_2"
+     "bone": "west_5"
     }
    },
    {
     "direction": "east",
     "condition": "same_block",
     "geometry_part": {
-     "bone": "east_2"
+     "bone": "east_5"
+    }
+   },
+   {
+    "direction": "down",
+    "condition": "same_block",
+    "geometry_part": {
+     "bone": "bottom_5"
     }
    }
   ]

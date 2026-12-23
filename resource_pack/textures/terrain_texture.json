@@ -2,26 +2,23 @@
  "resource_pack_name": "shear",
  "texture_name": "atlas.terrain",
  "texture_data": {
-  "shear_fluid_still": {
-   "textures": "textures/blocks/shear_fluid_still"
+  "shear_clear_still": {
+   "textures": "textures/blocks/shear_clear_still"
   },
-  "shear_fluid_flow": {
-   "textures": "textures/blocks/shear_fluid_flow"
+  "shear_clear_plain": {
+   "textures": "textures/blocks/shear_clear_plain"
   },
-  "shear_fluid_flow_diagonal": {
-   "textures": "textures/blocks/shear_fluid_flow_diagonal"
+  "shear_clear_plain_sw": {
+   "textures": "textures/blocks/shear_clear_plain_sw"
   },
-  "shear_fluid_edge_to_east": {
-   "textures": "textures/blocks/shear_fluid_edge_to_east"
+  "shear_clear_plain_ne": {
+   "textures": "textures/blocks/shear_clear_plain_ne"
   },
-  "shear_fluid_edge_to_west": {
-   "textures": "textures/blocks/shear_fluid_edge_to_west"
+  "shear_clear_plain_se": {
+   "textures": "textures/blocks/shear_clear_plain_se"
   },
-  "shear_fluid_side_light": {
-   "textures": "textures/blocks/shear_fluid_side_light"
-  },
-  "shear_fluid_side_dark": {
-   "textures": "textures/blocks/shear_fluid_side_dark"
+  "shear_clear_plain_nw": {
+   "textures": "textures/blocks/shear_clear_plain_nw"
   },
   "shear_clear_stream": {
    "textures": "textures/blocks/shear_clear_stream"
@@ -44,8 +41,35 @@
   "shear_clear_side_light": {
    "textures": "textures/blocks/shear_clear_side_light"
   },
+  "shear_clear_wedge_right_light": {
+   "textures": "textures/blocks/shear_clear_wedge_right_light"
+  },
+  "shear_clear_wedge_left_light": {
+   "textures": "textures/blocks/shear_clear_wedge_left_light"
+  },
   "shear_clear_side_dark": {
    "textures": "textures/blocks/shear_clear_side_dark"
+  },
+  "shear_clear_wedge_right_dark": {
+   "textures": "textures/blocks/shear_clear_wedge_right_dark"
+  },
+  "shear_clear_wedge_left_dark": {
+   "textures": "textures/blocks/shear_clear_wedge_left_dark"
+  },
+  "shear_clear_one_still": {
+   "textures": "textures/blocks/shear_clear_one_still"
+  },
+  "shear_clear_one_still_sw": {
+   "textures": "textures/blocks/shear_clear_one_still_sw"
+  },
+  "shear_clear_one_still_ne": {
+   "textures": "textures/blocks/shear_clear_one_still_ne"
+  },
+  "shear_clear_one_still_se": {
+   "textures": "textures/blocks/shear_clear_one_still_se"
+  },
+  "shear_clear_one_still_nw": {
+   "textures": "textures/blocks/shear_clear_one_still_nw"
   },
   "shear_clear_one_flow": {
    "textures": "textures/blocks/shear_clear_one_flow"
@@ -65,8 +89,20 @@
   "shear_clear_one_side_light": {
    "textures": "textures/blocks/shear_clear_one_side_light"
   },
+  "shear_clear_one_wedge_right_light": {
+   "textures": "textures/blocks/shear_clear_one_wedge_right_light"
+  },
+  "shear_clear_one_wedge_left_light": {
+   "textures": "textures/blocks/shear_clear_one_wedge_left_light"
+  },
   "shear_clear_one_side_dark": {
    "textures": "textures/blocks/shear_clear_one_side_dark"
+  },
+  "shear_clear_one_wedge_right_dark": {
+   "textures": "textures/blocks/shear_clear_one_wedge_right_dark"
+  },
+  "shear_clear_one_wedge_left_dark": {
+   "textures": "textures/blocks/shear_clear_one_wedge_left_dark"
   },
   "shear_clear_flecks": {
    "textures": "textures/blocks/shear_clear_flecks"
@@ -119,8 +155,41 @@
   "shear_clear_core": {
    "textures": "textures/blocks/shear_clear_core"
   },
+  "shear_clear_rim": {
+   "textures": "textures/blocks/shear_clear_rim"
+  },
   "shear_clear_strips": {
    "textures": "textures/blocks/shear_clear_strips"
+  },
+  "shear_clear_fill_to_east": {
+   "textures": "textures/blocks/shear_clear_fill_to_east"
+  },
+  "shear_clear_fill_to_east_sw": {
+   "textures": "textures/blocks/shear_clear_fill_to_east_sw"
+  },
+  "shear_clear_fill_to_east_ne": {
+   "textures": "textures/blocks/shear_clear_fill_to_east_ne"
+  },
+  "shear_clear_fill_to_east_se": {
+   "textures": "textures/blocks/shear_clear_fill_to_east_se"
+  },
+  "shear_clear_fill_to_east_nw": {
+   "textures": "textures/blocks/shear_clear_fill_to_east_nw"
+  },
+  "shear_clear_fill_to_west": {
+   "textures": "textures/blocks/shear_clear_fill_to_west"
+  },
+  "shear_clear_fill_to_west_sw": {
+   "textures": "textures/blocks/shear_clear_fill_to_west_sw"
+  },
+  "shear_clear_fill_to_west_ne": {
+   "textures": "textures/blocks/shear_clear_fill_to_west_ne"
+  },
+  "shear_clear_fill_to_west_se": {
+   "textures": "textures/blocks/shear_clear_fill_to_west_se"
+  },
+  "shear_clear_fill_to_west_nw": {
+   "textures": "textures/blocks/shear_clear_fill_to_west_nw"
   },
   "shear_clear_drawn32_to_east": {
    "textures": "textures/blocks/shear_clear_drawn32_to_east"
@@ -181,84 +250,6 @@
   },
   "shear_clear_drawn64_to_west_nw": {
    "textures": "textures/blocks/shear_clear_drawn64_to_west_nw"
-  },
-  "shear_clear_still": {
-   "textures": "textures/blocks/shear_clear_still"
-  },
-  "shear_clear_plain": {
-   "textures": "textures/blocks/shear_clear_plain"
-  },
-  "shear_clear_plain_sw": {
-   "textures": "textures/blocks/shear_clear_plain_sw"
-  },
-  "shear_clear_plain_ne": {
-   "textures": "textures/blocks/shear_clear_plain_ne"
-  },
-  "shear_clear_plain_se": {
-   "textures": "textures/blocks/shear_clear_plain_se"
-  },
-  "shear_clear_plain_nw": {
-   "textures": "textures/blocks/shear_clear_plain_nw"
-  },
-  "shear_clear_wedge_right_light": {
-   "textures": "textures/blocks/shear_clear_wedge_right_light"
-  },
-  "shear_clear_wedge_left_light": {
-   "textures": "textures/blocks/shear_clear_wedge_left_light"
-  },
-  "shear_clear_wedge_right_dark": {
-   "textures": "textures/blocks/shear_clear_wedge_right_dark"
-  },
-  "shear_clear_wedge_left_dark": {
-   "textures": "textures/blocks/shear_clear_wedge_left_dark"
-  },
-  "shear_clear_one_still": {
-   "textures": "textures/blocks/shear_clear_one_still"
-  },
-  "shear_clear_one_wedge_right_light": {
-   "textures": "textures/blocks/shear_clear_one_wedge_right_light"
-  },
-  "shear_clear_one_wedge_left_light": {
-   "textures": "textures/blocks/shear_clear_one_wedge_left_light"
-  },
-  "shear_clear_one_wedge_right_dark": {
-   "textures": "textures/blocks/shear_clear_one_wedge_right_dark"
-  },
-  "shear_clear_one_wedge_left_dark": {
-   "textures": "textures/blocks/shear_clear_one_wedge_left_dark"
-  },
-  "shear_clear_rim": {
-   "textures": "textures/blocks/shear_clear_rim"
-  },
-  "shear_clear_fill_to_east": {
-   "textures": "textures/blocks/shear_clear_fill_to_east"
-  },
-  "shear_clear_fill_to_east_sw": {
-   "textures": "textures/blocks/shear_clear_fill_to_east_sw"
-  },
-  "shear_clear_fill_to_east_ne": {
-   "textures": "textures/blocks/shear_clear_fill_to_east_ne"
-  },
-  "shear_clear_fill_to_east_se": {
-   "textures": "textures/blocks/shear_clear_fill_to_east_se"
-  },
-  "shear_clear_fill_to_east_nw": {
-   "textures": "textures/blocks/shear_clear_fill_to_east_nw"
-  },
-  "shear_clear_fill_to_west": {
-   "textures": "textures/blocks/shear_clear_fill_to_west"
-  },
-  "shear_clear_fill_to_west_sw": {
-   "textures": "textures/blocks/shear_clear_fill_to_west_sw"
-  },
-  "shear_clear_fill_to_west_ne": {
-   "textures": "textures/blocks/shear_clear_fill_to_west_ne"
-  },
-  "shear_clear_fill_to_west_se": {
-   "textures": "textures/blocks/shear_clear_fill_to_west_se"
-  },
-  "shear_clear_fill_to_west_nw": {
-   "textures": "textures/blocks/shear_clear_fill_to_west_nw"
   }
  }
 }

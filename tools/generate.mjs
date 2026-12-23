@@ -4,9 +4,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { deflateSync, crc32 } from "node:zlib";
 import { findClearShapes, getClearTextures, makeClearBlock, makeClearGeometry, toShapeKey } from "./clear-sample.mjs";
-import { buildBones, DIAGONAL_PICTURE_SIZE, DIAGONAL_PIXELS, EDGE_PIXELS, EDGE_STRIPS, STRETCH } from "./shape.mjs";
+import { STRETCH } from "./shape.mjs";
 import { SAMPLES, SHARE_SAMPLES } from "../behavior_pack/scripts/clear-scene.js";
-import { makeShareCullings, makeShareSample } from "./share-sample.mjs";
+import { getLowest, makeSharedCullings, makeSharedMaterials, makeShareSample, placeAt, shareModels, turnMaterials } from "./shared-models.mjs";
 import { COVERED, FALLING_STEPS, SOURCE_STEPS, getCornerSteps } from "../behavior_pack/scripts/heights.js";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -15,7 +15,6 @@ const LEVELS = 9;
 const HEARTBEAT_TICKS = [600, 1200];
 const QUARTER_TURNS = [0, 1, 2, 3];
 const BLOCK = "shear:fluid";
-const CULLING = "shear:fluid";
 const CLEAR_CULLING = "shear:clear";
 
 const turnCorners = (corners, turns) => corners.map((_, index) => corners[(index + turns) % 4]);
@@ -70,20 +69,39 @@ function findShapes() {
       }
     }
   }
-  return [...shapes].map(([key, levels]) => ({ corners: key.split(",").map(Number), levels: [...levels].sort((a, b) => a - b) }));
+  const found = [...shapes].map(([key, levels]) => {
+    const corners = key.split(",").map(Number);
+    return { corners, lowest: getLowest(corners), levels: [...levels].sort((a, b) => a - b) };
+  });
+  // Together by height, those of a source first, as the block starts with the first look
+  return found.sort((a, b) => b.lowest === a.lowest ? 0 : (b.lowest === SOURCE_STEPS) - (a.lowest === SOURCE_STEPS) || b.lowest - a.lowest);
 }
 
-/** Numbers the pairs of shape and level. Those of one shape share all but the lowest state. */
+/** Numbers the pairs of shape and level. Those of one shape share all but the lowest state, as do those of one height. */
 function numberLooks(shapes) {
   let next = 0;
-  for (const shape of shapes) {
-    if ((next % VALUES_PER_STATE) + shape.levels.length > VALUES_PER_STATE) {
+  for (const [index, shape] of shapes.entries()) {
+    const isNewHeight = shape.lowest !== shapes[index - 1]?.lowest;
+    if (isNewHeight || (next % VALUES_PER_STATE) + shape.levels.length > VALUES_PER_STATE) {
       next = Math.ceil(next / VALUES_PER_STATE) * VALUES_PER_STATE;
     }
     shape.firstLook = next;
     next += shape.levels.length;
   }
   return next;
+}
+
+/** The two higher states of a look. */
+const splitLook = (look) => [Math.floor(look / VALUES_PER_STATE ** 2), Math.floor(look / VALUES_PER_STATE) % VALUES_PER_STATE];
+const isLookFrom = (look) => {
+  const [high, middle] = splitLook(look);
+  return `(q.block_state('shear:look_high') > ${high} || (q.block_state('shear:look_high') == ${high} && q.block_state('shear:look_middle') >= ${middle}))`;
+};
+
+/** Where the looks of every height start and end; the last ones have no end. */
+function findHeights(shapes) {
+  const starts = shapes.filter(({ lowest }, index) => lowest !== shapes[index - 1]?.lowest);
+  return starts.map(({ lowest, firstLook }, index) => ({ lowest, start: firstLook, end: starts[index + 1]?.firstLook }));
 }
 
 const round = (value) => (typeof value === "number" ? Number(value.toFixed(6)) : value);
@@ -103,20 +121,8 @@ function makeManifest(name, uuid, modules, dependencies) {
   };
 }
 
-function makeBlock(shapes, lookCount) {
-  // The diagonal pattern has holes, and all materials of a block have to be drawn the same way
-  const material = (texture, isDimmedByGame) => ({ texture, render_method: "alpha_test_single_sided", ambient_occlusion: 0, face_dimming: isDimmedByGame });
-  /** Sides have their brightness in the picture, so it has to change places when the block is turned. */
-  const materials = (isTurnedSideways) => ({
-    "*": material("shear_fluid_still", true),
-    top_flow: material("shear_fluid_flow", true),
-    top_edge_to_east: material("shear_fluid_edge_to_east", true),
-    top_edge_to_west: material("shear_fluid_edge_to_west", true),
-    top_flow_diagonal: material("shear_fluid_flow_diagonal", true),
-    side_north_south: material(isTurnedSideways ? "shear_fluid_side_dark" : "shear_fluid_side_light", false),
-    side_west_east: material(isTurnedSideways ? "shear_fluid_side_light" : "shear_fluid_side_dark", false),
-  });
-  const geometry = (index) => ({ identifier: `geometry.shear_fluid_${index}`, culling: CULLING });
+function makeBlock(shapes, lookCount, geometries, textures) {
+  const materials = makeSharedMaterials(textures);
   const countTo = (length) => Array.from({ length }, (_, index) => index);
   return {
     format_version: "1.26.60",
@@ -132,11 +138,9 @@ function makeBlock(shapes, lookCount) {
         },
       },
       components: {
-        "minecraft:geometry": geometry(0),
+        "minecraft:geometry": geometries[0],
         "minecraft:material_instances": materials(false),
         "minecraft:collision_box": false,
-        // Stretched along with the model
-        "minecraft:selection_box": { origin: [-8, 7, -8], size: [16, 1, 16] },
         "minecraft:light_dampening": 0,
         "minecraft:destructible_by_mining": { seconds_to_destroy: 0 },
         "minecraft:destructible_by_explosion": { explosion_resistance: 100 },
@@ -148,41 +152,32 @@ function makeBlock(shapes, lookCount) {
         // Only picks up what was still flowing when the world was closed, and changes that nobody reported
         "minecraft:tick": { interval_range: HEARTBEAT_TICKS, looping: true },
         "shear:flow": {},
-        "minecraft:transformation": { scale: [1, STRETCH, 1] },
+        ...placeAt(shapes[0].lowest, 0),
       },
       permutations: [
         ...shapes.map(({ firstLook, levels }, index) => ({
           condition: [
-            `q.block_state('shear:look_high') == ${Math.floor(firstLook / VALUES_PER_STATE ** 2)}`,
-            `q.block_state('shear:look_middle') == ${Math.floor(firstLook / VALUES_PER_STATE) % VALUES_PER_STATE}`,
+            ...splitLook(firstLook).map((value, place) => `q.block_state('shear:look_${["high", "middle"][place]}') == ${value}`),
             `q.block_state('shear:look_low') >= ${firstLook % VALUES_PER_STATE}`,
             `q.block_state('shear:look_low') < ${(firstLook % VALUES_PER_STATE) + levels.length}`,
           ].join(" && "),
-          components: { "minecraft:geometry": geometry(index) },
+          components: { "minecraft:geometry": geometries[index] },
         })),
-        ...QUARTER_TURNS.slice(1).map((turns) => ({
-          condition: `q.block_state('shear:turn') == ${turns}`,
-          components: {
-            "minecraft:transformation": { rotation: [0, turns === 3 ? -90 : turns * 90, 0], scale: [1, STRETCH, 1] },
-            ...(turns % 2 === 1 && { "minecraft:material_instances": materials(true) }),
-          },
-        })),
+        ...findHeights(shapes).flatMap(({ lowest, start, end }) => QUARTER_TURNS.map((turn) => ({
+          condition: [`q.block_state('shear:turn') == ${turn}`, isLookFrom(start), ...(end ? [`!${isLookFrom(end)}`] : [])].join(" && "),
+          components: placeAt(lowest, turn),
+        }))),
+        turnMaterials(materials),
       ],
     },
   };
 }
 
-/**
- * Neighbours share their corner heights, so any side between two of these blocks is hidden.
- * The top has no rule: every rule also hides a face below a full opaque block, which would
- * leave a hole under everything that is built on the fluid.
- */
 const makeCulling = (identifier, rules) => ({
   format_version: "1.21.80",
   "minecraft:block_culling_rules": { description: { identifier }, rules },
 });
 const hideSides = ["north", "south", "west", "east"].map((side) => ({ direction: side, condition: "same_block", geometry_part: { bone: side } }));
-const hideBottom = { direction: "down", condition: "same_block", geometry_part: { bone: "bottom" } };
 
 const isWave = (x, y, length) => (y + Math.round(2 * Math.sin((x * Math.PI) / 8)) + 32) % 8 < length;
 const paintStill = (x, y) => (isWave(x, y, 1) ? [70, 146, 210] : [48, 118, 190]);
@@ -191,56 +186,6 @@ const paintFlow = (x, y, frame) => {
   const row = (y + frame) % 16;
   if ((x * 5 + Math.floor(x / 3) * 7) % 16 === row || (x * 5 + Math.floor(x / 3) * 7 + 1) % 16 === row) return [120, 190, 232];
   return x % 5 === 0 ? [58, 130, 200] : [48, 118, 190];
-};
-
-/** The same in lanes for a face that is turned by 45 degrees, repeated every 11 pixels. */
-const paintDiagonalLanes = (x, y, frame) => {
-  const [lane, row] = [x % EDGE_PIXELS, (y + frame) % EDGE_PIXELS];
-  const start = (lane * 4) % EDGE_PIXELS;
-  const isEmpty = lane === 3 || lane === 7;
-  if (!isEmpty && (row === start || row === (start + 1) % EDGE_PIXELS)) return [120, 190, 232];
-  return lane === 0 || lane === 5 ? [58, 130, 200] : [48, 118, 190];
-};
-
-/**
- * Pixels that are not wholly inside the block are transparent. All others are opaque, also
- * where there is no pattern: the game fades one frame into the next, and between opaque and
- * transparent that would be a jump.
- */
-const paintDiagonalFlow = (x, y, frame) => {
-  const half = DIAGONAL_PIXELS / 2;
-  const isInBlock = Math.abs(x + 0.5 - half) + Math.abs(y + 0.5 - half) < half;
-  return [...paintDiagonalLanes(x, y, frame), isInBlock ? 255 : 0];
-};
-
-/**
- * For the surface below the turned face. All that shows of it are the halves of the pixels
- * that the edge of the block cuts. Every side has its own strip of them beside the plain
- * part, because at the corners two sides would need different colours in one pixel.
- */
-const paintEdge = (isToEast) => (x, y, frame) => {
-  const isInStrip = (position, side) => position >= EDGE_STRIPS[side] && position < EDGE_STRIPS[side] + 2;
-  // From the middle of the block to the middle of the pixel, from -1 to 1
-  const toMiddle = (position) => (Math.min(position, EDGE_PIXELS - 1) * 2 + 1) / EDGE_PIXELS - 1;
-  const places = { N: [toMiddle(x), -1], S: [toMiddle(x), 1], W: [-1, toMiddle(y)], E: [1, toMiddle(y)] };
-  const side = ["N", "S"].find((name) => isInStrip(y, name)) ?? ["W", "E"].find((name) => isInStrip(x, name));
-  if (!side) return [48, 118, 190];
-  const [east, south] = places[side];
-  // The same place on the turned face
-  const turn = isToEast ? 1 : -1;
-  const toPixel = (position) => Math.round((position / 2 + 1) * EDGE_PIXELS - 0.5);
-  return paintDiagonalLanes(toPixel(east + turn * south), toPixel(south - turn * east), frame);
-};
-
-/** How bright the game shows the sides of a block. */
-const SIDE_BRIGHTNESS = { light: 0.8, dark: 0.6 };
-const FLOW_TICKS_PER_FRAME = {
-  shear_fluid_flow: 2,
-  shear_fluid_flow_diagonal: 2,
-  shear_fluid_edge_to_east: 2,
-  shear_fluid_edge_to_west: 2,
-  shear_fluid_side_light: 2,
-  shear_fluid_side_dark: 2,
 };
 
 /** Square frames below each other. */
@@ -263,12 +208,13 @@ function makeTexture(frames, paint, size = 16) {
   ]);
 }
 
-const clearTextures = getClearTextures(paintFlow, paintStill).map((texture) => ({ ...texture, file: `shear_clear_${texture.name}` }));
-for (const { file } of clearTextures.filter(({ frames }) => frames > 1)) FLOW_TICKS_PER_FRAME[file] = 2;
+const TICKS_PER_FRAME = 2;
+const textures = getClearTextures(paintFlow, paintStill).map((texture) => ({ ...texture, file: `shear_clear_${texture.name}` }));
 
 const shapes = findShapes();
 const lookCount = numberLooks(shapes);
-console.log(`${shapes.length} shapes, ${lookCount} looks`);
+const { geometries, components: geometryComponents } = shareModels("fluid", shapes);
+console.log(`${shapes.length} shapes, ${lookCount} looks, ${geometries.length} models`);
 const RESOURCE_UUID = "5d1c3a5e-0f0b-4f55-9a51-6c1f0f5e7a02";
 write("behavior_pack/manifest.json", makeManifest("Sheared Fluid Test", "5d1c3a5e-0f0b-4f55-9a51-6c1f0f5e7a01", [
   { type: "data", uuid: "5d1c3a5e-0f0b-4f55-9a51-6c1f0f5e7a03" },
@@ -277,33 +223,16 @@ write("behavior_pack/manifest.json", makeManifest("Sheared Fluid Test", "5d1c3a5
 write("resource_pack/manifest.json", makeManifest("Sheared Fluid Test Resources", RESOURCE_UUID, [
   { type: "resources", uuid: "5d1c3a5e-0f0b-4f55-9a51-6c1f0f5e7a05" },
 ], undefined));
-write("behavior_pack/blocks/fluid.json", makeBlock(shapes, lookCount));
+write("behavior_pack/blocks/fluid.json", makeBlock(shapes, lookCount, geometryComponents, textures));
 write("behavior_pack/loot_tables/empty.json", { pools: [] });
 write("behavior_pack/scripts/shapes.js", `// Written by tools/generate.mjs: the corners, the levels and the number of the first of them\nexport const SHAPES = [\n${shapes.map((shape) => JSON.stringify([shape.corners, shape.levels, shape.firstLook])).join(",\n")}\n];\n`);
-write("resource_pack/models/blocks/fluid.geo.json", {
-  format_version: "1.21.0",
-  "minecraft:geometry": shapes.map(({ corners }, index) => ({
-    description: { identifier: `geometry.shear_fluid_${index}`, texture_width: 16, texture_height: 16, visible_bounds_width: 2, visible_bounds_height: 2, visible_bounds_offset: [0, 0.5, 0] },
-    bones: buildBones(corners),
-  })),
-}, 0);
-write("resource_pack/block_culling/fluid.json", makeCulling(CULLING, [...hideSides, hideBottom]));
-// The game reports bones that a model does not have, and the samples have no bottom
+write("resource_pack/models/blocks/fluid.geo.json", { format_version: "1.21.0", "minecraft:geometry": geometries }, 0);
 write("resource_pack/block_culling/clear_sample.json", makeCulling(CLEAR_CULLING, hideSides));
-for (const { identifier, rules } of makeShareCullings()) {
+for (const { identifier, rules } of makeSharedCullings()) {
   write(`resource_pack/block_culling/${identifier.replace("shear:", "")}.json`, makeCulling(identifier, rules));
 }
-write("resource_pack/textures/terrain_texture.json", { resource_pack_name: "shear", texture_name: "atlas.terrain", texture_data: Object.fromEntries(["shear_fluid_still", ...Object.keys(FLOW_TICKS_PER_FRAME), ...clearTextures.map(({ file }) => file)].map((name) => [name, { textures: `textures/blocks/${name}` }])) });
-write("resource_pack/textures/flipbook_textures.json", Object.entries(FLOW_TICKS_PER_FRAME).map(([name, ticks]) => ({ flipbook_texture: `textures/blocks/${name}`, atlas_tile: name, ticks_per_frame: ticks })));
-write("resource_pack/textures/blocks/shear_fluid_still.png", makeTexture(1, paintStill));
-write("resource_pack/textures/blocks/shear_fluid_flow.png", makeTexture(16, paintFlow));
-write("resource_pack/textures/blocks/shear_fluid_flow_diagonal.png", makeTexture(EDGE_PIXELS, paintDiagonalFlow, DIAGONAL_PICTURE_SIZE));
-write("resource_pack/textures/blocks/shear_fluid_edge_to_east.png", makeTexture(EDGE_PIXELS, paintEdge(true)));
-write("resource_pack/textures/blocks/shear_fluid_edge_to_west.png", makeTexture(EDGE_PIXELS, paintEdge(false)));
-for (const [name, brightness] of Object.entries(SIDE_BRIGHTNESS)) {
-  const paint = (...position) => paintFlow(...position).map((value) => Math.round(value * brightness));
-  write(`resource_pack/textures/blocks/shear_fluid_side_${name}.png`, makeTexture(16, paint));
-}
+write("resource_pack/textures/terrain_texture.json", { resource_pack_name: "shear", texture_name: "atlas.terrain", texture_data: Object.fromEntries(textures.map(({ file }) => [file, { textures: `textures/blocks/${file}` }])) });
+write("resource_pack/textures/flipbook_textures.json", textures.filter(({ frames }) => frames > 1).map(({ file }) => ({ flipbook_texture: `textures/blocks/${file}`, atlas_tile: file, ticks_per_frame: TICKS_PER_FRAME })));
 write("resource_pack/texts/en_US.lang", `tile.${BLOCK}.name=Sheared Fluid\n`);
 write("resource_pack/texts/ja_JP.lang", `tile.${BLOCK}.name=斜めの液体(試作)\n`);
 write("resource_pack/texts/languages.json", ["en_US", "ja_JP"]);
@@ -311,17 +240,16 @@ write("resource_pack/texts/languages.json", ["en_US", "ja_JP"]);
 const clearShapes = findClearShapes(toCanonical);
 console.log(`${clearShapes.length} shapes in the translucent sample`);
 for (const sample of SAMPLES) {
-  write(`behavior_pack/blocks/clear_${sample.way}.json`, makeClearBlock(sample, clearShapes, clearTextures, { culling: CLEAR_CULLING, stretch: STRETCH }));
+  write(`behavior_pack/blocks/clear_${sample.way}.json`, makeClearBlock(sample, clearShapes, textures, { culling: CLEAR_CULLING, stretch: STRETCH }));
 }
 write("behavior_pack/scripts/clear-shapes.js", `// Written by tools/generate.mjs: the corners of every model, and whether it is above more water, of the translucent sample\nexport const CLEAR_SHAPES = ${JSON.stringify(clearShapes.map(toShapeKey), null, 2)};\n`);
 write("resource_pack/models/blocks/clear_sample.geo.json", { format_version: "1.21.0", "minecraft:geometry": SAMPLES.flatMap(({ way }) => makeClearGeometry(way, clearShapes)) });
 const shareSamples = SHARE_SAMPLES.filter(({ isShared }) => isShared).map((sample) => {
-  const [result, whole] = [clearShapes, shapes].map((some) => makeShareSample(sample, some, { stretch: STRETCH, textures: clearTextures }));
-  console.log(`${sample.way}: ${result.geometries.length} models in the sample, ${whole.geometries.length} for all shapes`);
+  const result = makeShareSample(sample, clearShapes, textures);
   write(`behavior_pack/blocks/${sample.way}.json`, result.block);
   return result;
 });
 write("resource_pack/models/blocks/share_sample.geo.json", { format_version: "1.21.0", "minecraft:geometry": shareSamples.flatMap(({ geometries }) => geometries) });
-for (const { file, paint, frames, size } of clearTextures) {
+for (const { file, paint, frames, size } of textures) {
   write(`resource_pack/textures/blocks/${file}.png`, makeTexture(frames, paint, size));
 }

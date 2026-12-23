@@ -73,10 +73,13 @@ const paintStream = (paintFlow, keeps = () => true) => (x, y, frame) =>
 
 /** One picture with the colours as they are. */
 const addAlpha = ([red, green, blue], brightness = 1) => [...dim([red, green, blue], brightness), red >= FREE_PATTERN[0] ? FREE_PATTERN_ALPHA : FREE_WATER_ALPHA];
-const paintOne = (paint, keeps = () => true) => (x, y, frame) => {
-  const color = addAlpha(paint(x, y, frame));
-  return keeps(x, y, 16) ? color : [...color.slice(0, 3), 0];
+const paintOne = (paint, hidden) => (x, y, frame) => {
+  const [red, green, blue, alpha] = addAlpha(paint(x, y, frame));
+  const part = hidden ? getFoldPart(hidden, x + 0.5 - 8, y + 0.5 - 8, COARSE_FOLD_FADE) : 1;
+  return [red, green, blue, fadeAlpha(alpha, part)];
 };
+/** In pixels of the block. Any less, and the two halves only meet along the stairs of the pixels. */
+const COARSE_FOLD_FADE = 2;
 
 const wrap = (value, length) => ((value % length) + length) % length;
 
@@ -140,7 +143,8 @@ function getRimPart(across, along) {
   return Math.min(Math.max(Math.min(...parts), 0), 1);
 }
 /** Two faces on top of each other let through as much light as one if their parts add up to 1. */
-const getFadedAlpha = (part) => Math.round((1 - (1 - FREE_WATER_ALPHA / 255) ** part) * 255);
+const fadeAlpha = (alpha, part) => Math.round((1 - (1 - alpha / 255) ** part) * 255);
+const getFadedAlpha = (part) => fadeAlpha(FREE_WATER_ALPHA, part);
 /** In pixels of the block. */
 const FOLD_FADE = 0.4;
 const getStillLane = (across) => (isLine(getLane(across)) ? FREE_LINE : FREE_WATER);
@@ -189,7 +193,7 @@ const paintDrawn = (isToEast, size, hidden) => (x, y, frame) => {
   const [red, green, blue, alpha] = [0, 1, 2, 3].map((channel) => samples.reduce((sum, sample) => sum + sample[channel], 0) / samples.length);
   // Wide enough for a few steps in the coarse picture
   const part = hidden ? getFoldPart(hidden, toBlock(x + 0.5), toBlock(y + 0.5), (DRAWN_FOLD_PIXELS * 16) / size) : 1;
-  return [...[red, green, blue].map(Math.round), Math.round((1 - (1 - alpha / 255) ** part) * 255)];
+  return [...[red, green, blue].map(Math.round), fadeAlpha(alpha, part)];
 };
 /** Edges between two colours are smoothed by looking at this many places in each direction. */
 const SAMPLE_PLACES = Array.from({ length: 6 }, (_, index) => (index + 0.5) / 6);
@@ -228,11 +232,11 @@ export function getClearTextures(paintFlow, paintStill) {
     { name: "pattern", paint: paintPattern, ...turned },
     ...sides("", (brightness) => makeClear(paintFlow, brightness), WATER, WATER_ALPHA),
 
-    { name: "one_still", paint: paintOne(paintStill), frames: 1 },
-    ...withFolds("one_flow", (keeps) => paintOne(paintFlow, keeps), { frames: 16 }),
+    ...withFolds("one_still", (_, hidden) => paintOne(paintStill, hidden), { frames: 1 }),
+    ...withFolds("one_flow", (_, hidden) => paintOne(paintFlow, hidden), { frames: 16 }),
     ...sides("one_", (brightness) => (...position) => addAlpha(paintFlow(...position), brightness), FREE_WATER, FREE_WATER_ALPHA),
     ...Object.entries({ flecks: 0, flecks_to_east: 1, flecks_to_west: -1 }).flatMap(([name, east]) =>
-      withFolds(name, (keeps) => paintOne(paintFlecks(east), keeps), { frames: 16 })),
+      withFolds(name, (_, hidden) => paintOne(paintFlecks(east), hidden), { frames: 16 })),
     { name: "turned", paint: toLane(paintLanes(isMiddleInBlock)), ...turned },
     { name: "core", paint: toMiddleOfPicture(paintLanes(isWhollyInBlock)), ...turned },
     { name: "rim", paint: paintRim, frames: 1, size: DIAGONAL_PICTURE_SIZE * RIM_DETAIL },

@@ -2,42 +2,42 @@
  "format_version": "1.21.80",
  "minecraft:block_culling_rules": {
   "description": {
-   "identifier": "shear:fluid"
+   "identifier": "shear:height_6"
   },
   "rules": [
    {
     "direction": "north",
     "condition": "same_block",
     "geometry_part": {
-     "bone": "north"
+     "bone": "north_6"
     }
    },
    {
     "direction": "south",
     "condition": "same_block",
     "geometry_part": {
-     "bone": "south"
+     "bone": "south_6"
     }
    },
    {
     "direction": "west",
     "condition": "same_block",
     "geometry_part": {
-     "bone": "west"
+     "bone": "west_6"
     }
    },
    {
     "direction": "east",
     "condition": "same_block",
     "geometry_part": {
-     "bone": "east"
+     "bone": "east_6"
     }
    },
    {
     "direction": "down",
     "condition": "same_block",
     "geometry_part": {
-     "bone": "bottom"
+     "bone": "bottom_6"
     }
    }
   ]

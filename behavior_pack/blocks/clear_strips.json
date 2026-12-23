@@ -70,6 +70,30 @@
      "ambient_occlusion": 0,
      "face_dimming": true
     },
+    "one_still_sw": {
+     "texture": "shear_clear_one_still_sw",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "one_still_ne": {
+     "texture": "shear_clear_one_still_ne",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "one_still_se": {
+     "texture": "shear_clear_one_still_se",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "one_still_nw": {
+     "texture": "shear_clear_one_still_nw",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
     "one_flow": {
      "texture": "shear_clear_one_flow",
      "render_method": "blend",
@@ -315,6 +339,30 @@
        "ambient_occlusion": 0,
        "face_dimming": true
       },
+      "one_still_sw": {
+       "texture": "shear_clear_one_still_sw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_still_ne": {
+       "texture": "shear_clear_one_still_ne",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_still_se": {
+       "texture": "shear_clear_one_still_se",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_still_nw": {
+       "texture": "shear_clear_one_still_nw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
       "one_flow": {
        "texture": "shear_clear_one_flow",
        "render_method": "blend",
@@ -431,6 +479,30 @@
       },
       "one_still": {
        "texture": "shear_clear_one_still",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_still_sw": {
+       "texture": "shear_clear_one_still_sw",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_still_ne": {
+       "texture": "shear_clear_one_still_ne",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_still_se": {
+       "texture": "shear_clear_one_still_se",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "one_still_nw": {
+       "texture": "shear_clear_one_still_nw",
        "render_method": "blend",
        "ambient_occlusion": 0,
        "face_dimming": true
