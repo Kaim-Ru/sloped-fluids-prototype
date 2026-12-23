@@ -1,0 +1,17 @@
+[
+ {
+  "flipbook_texture": "textures/blocks/shear_fluid_flow",
+  "atlas_tile": "shear_fluid_flow",
+  "ticks_per_frame": 2
+ },
+ {
+  "flipbook_texture": "textures/blocks/shear_fluid_side_light",
+  "atlas_tile": "shear_fluid_side_light",
+  "ticks_per_frame": 2
+ },
+ {
+  "flipbook_texture": "textures/blocks/shear_fluid_side_dark",
+  "atlas_tile": "shear_fluid_side_dark",
+  "ticks_per_frame": 2
+ }
+]

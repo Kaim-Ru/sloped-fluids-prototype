@@ -2,8 +2,17 @@
  "resource_pack_name": "shear",
  "texture_name": "atlas.terrain",
  "texture_data": {
-  "shear_fluid": {
-   "textures": "textures/blocks/shear_fluid"
+  "shear_fluid_still": {
+   "textures": "textures/blocks/shear_fluid_still"
+  },
+  "shear_fluid_flow": {
+   "textures": "textures/blocks/shear_fluid_flow"
+  },
+  "shear_fluid_side_light": {
+   "textures": "textures/blocks/shear_fluid_side_light"
+  },
+  "shear_fluid_side_dark": {
+   "textures": "textures/blocks/shear_fluid_side_dark"
   }
  }
 }

@@ -34,13 +34,6 @@
     }
    },
    {
-    "direction": "up",
-    "condition": "same_block",
-    "geometry_part": {
-     "bone": "top"
-    }
-   },
-   {
     "direction": "down",
     "condition": "same_block",
     "geometry_part": {
