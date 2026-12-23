@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { deflateSync, crc32 } from "node:zlib";
-import { buildBones, STRETCH } from "./shape.mjs";
+import { buildBones, DIAGONAL_PICTURE_SIZE, DIAGONAL_PIXELS, EDGE_PIXELS, EDGE_STRIPS, STRETCH } from "./shape.mjs";
 import { COVERED, FALLING_STEPS, SOURCE_STEPS, getCornerSteps } from "../behavior_pack/scripts/heights.js";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -100,11 +100,15 @@ function makeManifest(name, uuid, modules, dependencies) {
 }
 
 function makeBlock(shapes, lookCount) {
-  const material = (texture, isDimmedByGame) => ({ texture, render_method: "opaque", ambient_occlusion: 0, face_dimming: isDimmedByGame });
+  // The diagonal pattern has holes, and all materials of a block have to be drawn the same way
+  const material = (texture, isDimmedByGame) => ({ texture, render_method: "alpha_test_single_sided", ambient_occlusion: 0, face_dimming: isDimmedByGame });
   /** Sides have their brightness in the picture, so it has to change places when the block is turned. */
   const materials = (isTurnedSideways) => ({
     "*": material("shear_fluid_still", true),
     top_flow: material("shear_fluid_flow", true),
+    top_edge_to_east: material("shear_fluid_edge_to_east", true),
+    top_edge_to_west: material("shear_fluid_edge_to_west", true),
+    top_flow_diagonal: material("shear_fluid_flow_diagonal", true),
     side_north_south: material(isTurnedSideways ? "shear_fluid_side_dark" : "shear_fluid_side_light", false),
     side_west_east: material(isTurnedSideways ? "shear_fluid_side_light" : "shear_fluid_side_dark", false),
   });
@@ -189,12 +193,59 @@ const paintFlow = (x, y, frame) => {
   return x % 5 === 0 ? [58, 130, 200] : [48, 118, 190];
 };
 
+/** The same in lanes for a face that is turned by 45 degrees, repeated every 11 pixels. */
+const paintDiagonalLanes = (x, y, frame) => {
+  const [lane, row] = [x % EDGE_PIXELS, (y + frame) % EDGE_PIXELS];
+  const start = (lane * 4) % EDGE_PIXELS;
+  const isEmpty = lane === 3 || lane === 7;
+  if (!isEmpty && (row === start || row === (start + 1) % EDGE_PIXELS)) return [120, 190, 232];
+  return lane === 0 || lane === 5 ? [58, 130, 200] : [48, 118, 190];
+};
+
+/**
+ * Pixels that are not wholly inside the block are transparent. All others are opaque, also
+ * where there is no pattern: the game fades one frame into the next, and between opaque and
+ * transparent that would be a jump.
+ */
+const paintDiagonalFlow = (x, y, frame) => {
+  const half = DIAGONAL_PIXELS / 2;
+  const isInBlock = Math.abs(x + 0.5 - half) + Math.abs(y + 0.5 - half) < half;
+  return [...paintDiagonalLanes(x, y, frame), isInBlock ? 255 : 0];
+};
+
+/**
+ * For the surface below the turned face. All that shows of it are the halves of the pixels
+ * that the edge of the block cuts. Every side has its own strip of them beside the plain
+ * part, because at the corners two sides would need different colours in one pixel.
+ */
+const paintEdge = (isToEast) => (x, y, frame) => {
+  const isInStrip = (position, side) => position >= EDGE_STRIPS[side] && position < EDGE_STRIPS[side] + 2;
+  // From the middle of the block to the middle of the pixel, from -1 to 1
+  const toMiddle = (position) => (Math.min(position, EDGE_PIXELS - 1) * 2 + 1) / EDGE_PIXELS - 1;
+  const places = { N: [toMiddle(x), -1], S: [toMiddle(x), 1], W: [-1, toMiddle(y)], E: [1, toMiddle(y)] };
+  const side = ["N", "S"].find((name) => isInStrip(y, name)) ?? ["W", "E"].find((name) => isInStrip(x, name));
+  if (!side) return [48, 118, 190];
+  const [east, south] = places[side];
+  // The same place on the turned face
+  const turn = isToEast ? 1 : -1;
+  const toPixel = (position) => Math.round((position / 2 + 1) * EDGE_PIXELS - 0.5);
+  return paintDiagonalLanes(toPixel(east + turn * south), toPixel(south - turn * east), frame);
+};
+
 /** How bright the game shows the sides of a block. */
 const SIDE_BRIGHTNESS = { light: 0.8, dark: 0.6 };
-const FLOW_TEXTURES = ["shear_fluid_flow", "shear_fluid_side_light", "shear_fluid_side_dark"];
+const FLOW_TICKS_PER_FRAME = {
+  shear_fluid_flow: 2,
+  shear_fluid_flow_diagonal: 2,
+  shear_fluid_edge_to_east: 2,
+  shear_fluid_edge_to_west: 2,
+  shear_fluid_side_light: 2,
+  shear_fluid_side_dark: 2,
+};
 
-/** Frames of 16x16 pixels below each other. */
-function makeTexture(frames, paint) {
+/** Square frames below each other. */
+function makeTexture(frames, paint, size = 16) {
+  const hasAlpha = paint(0, 0, 0).length === 4;
   const chunk = (type, data) => {
     const body = Buffer.concat([Buffer.from(type), data]);
     const [length, sum] = [Buffer.alloc(4), Buffer.alloc(4)];
@@ -202,9 +253,10 @@ function makeTexture(frames, paint) {
     sum.writeUInt32BE(crc32(body));
     return Buffer.concat([length, body, sum]);
   };
-  const header = Buffer.from([0, 0, 0, 16, 0, 0, frames, 0, 8, 2, 0, 0, 0]);
-  header.writeUInt32BE(16 * frames, 4);
-  const rows = Array.from({ length: 16 * frames }, (_, y) => [0, ...Array.from({ length: 16 }, (_, x) => paint(x, y % 16, Math.floor(y / 16))).flat()]);
+  const header = Buffer.from([0, 0, 0, 0, 0, 0, 0, 0, 8, hasAlpha ? 6 : 2, 0, 0, 0]);
+  header.writeUInt32BE(size, 0);
+  header.writeUInt32BE(size * frames, 4);
+  const rows = Array.from({ length: size * frames }, (_, y) => [0, ...Array.from({ length: size }, (_, x) => paint(x, y % size, Math.floor(y / size))).flat()]);
   return Buffer.concat([
     Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
     chunk("IHDR", header), chunk("IDAT", deflateSync(Buffer.from(rows.flat()))), chunk("IEND", Buffer.alloc(0)),
@@ -233,10 +285,13 @@ write("resource_pack/models/blocks/fluid.geo.json", {
   })),
 }, 0);
 write("resource_pack/block_culling/fluid.json", culling);
-write("resource_pack/textures/terrain_texture.json", { resource_pack_name: "shear", texture_name: "atlas.terrain", texture_data: Object.fromEntries(["shear_fluid_still", ...FLOW_TEXTURES].map((name) => [name, { textures: `textures/blocks/${name}` }])) });
-write("resource_pack/textures/flipbook_textures.json", FLOW_TEXTURES.map((name) => ({ flipbook_texture: `textures/blocks/${name}`, atlas_tile: name, ticks_per_frame: 2 })));
+write("resource_pack/textures/terrain_texture.json", { resource_pack_name: "shear", texture_name: "atlas.terrain", texture_data: Object.fromEntries(["shear_fluid_still", ...Object.keys(FLOW_TICKS_PER_FRAME)].map((name) => [name, { textures: `textures/blocks/${name}` }])) });
+write("resource_pack/textures/flipbook_textures.json", Object.entries(FLOW_TICKS_PER_FRAME).map(([name, ticks]) => ({ flipbook_texture: `textures/blocks/${name}`, atlas_tile: name, ticks_per_frame: ticks })));
 write("resource_pack/textures/blocks/shear_fluid_still.png", makeTexture(1, paintStill));
 write("resource_pack/textures/blocks/shear_fluid_flow.png", makeTexture(16, paintFlow));
+write("resource_pack/textures/blocks/shear_fluid_flow_diagonal.png", makeTexture(EDGE_PIXELS, paintDiagonalFlow, DIAGONAL_PICTURE_SIZE));
+write("resource_pack/textures/blocks/shear_fluid_edge_to_east.png", makeTexture(EDGE_PIXELS, paintEdge(true)));
+write("resource_pack/textures/blocks/shear_fluid_edge_to_west.png", makeTexture(EDGE_PIXELS, paintEdge(false)));
 for (const [name, brightness] of Object.entries(SIDE_BRIGHTNESS)) {
   const paint = (...position) => paintFlow(...position).map((value) => Math.round(value * brightness));
   write(`resource_pack/textures/blocks/shear_fluid_side_${name}.png`, makeTexture(16, paint));

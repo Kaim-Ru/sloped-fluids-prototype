@@ -5,6 +5,21 @@
   "ticks_per_frame": 2
  },
  {
+  "flipbook_texture": "textures/blocks/shear_fluid_flow_diagonal",
+  "atlas_tile": "shear_fluid_flow_diagonal",
+  "ticks_per_frame": 2
+ },
+ {
+  "flipbook_texture": "textures/blocks/shear_fluid_edge_to_east",
+  "atlas_tile": "shear_fluid_edge_to_east",
+  "ticks_per_frame": 2
+ },
+ {
+  "flipbook_texture": "textures/blocks/shear_fluid_edge_to_west",
+  "atlas_tile": "shear_fluid_edge_to_west",
+  "ticks_per_frame": 2
+ },
+ {
   "flipbook_texture": "textures/blocks/shear_fluid_side_light",
   "atlas_tile": "shear_fluid_side_light",
   "ticks_per_frame": 2

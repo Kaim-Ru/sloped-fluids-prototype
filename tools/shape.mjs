@@ -29,6 +29,24 @@ const STEEPEST_PART = 8;
  */
 const getDepthBelow = (lowest) => Math.min(Math.max(lowest - THINNEST, 0), SLANT_DEPTH_BELOW);
 
+/**
+ * How many pixels of the diagonal picture lie across the diagonal of a block. With eleven
+ * to each side they are as big as the others within 3 percent, and lanes go on in the next block.
+ */
+export const DIAGONAL_PIXELS = 22;
+export const DIAGONAL_PICTURE_SIZE = 32;
+// The outermost pixels are cut by the edge of the block and left to the surface below. With
+// them the model would be longer than the 30 pixels that the game allows.
+const USED_DIAGONAL_PIXELS = DIAGONAL_PIXELS - 2;
+/** The surface below the pattern shows the pixels that the edge cuts, and has one for each. */
+export const EDGE_PIXELS = DIAGONAL_PIXELS / 2;
+const DIAGONAL_LIFT = 0.15;
+/** Where in the edge picture the pixels of each side are, two wide. Those of W and E run down. */
+export const EDGE_STRIPS = { N: 12, S: 14, W: 12, E: 14 };
+const STRIP_WIDTH = 16 / EDGE_PIXELS;
+// At the edge just below the pattern, and at the other side down on the surface
+const STRIP_LIFT = 0.13;
+
 const toDegrees = (radians) => (radians * 180) / Math.PI;
 export const toPixels = (step) => Math.max(Math.min(step, FALLING_STEPS) * PIXELS_PER_STEP, THINNEST);
 
@@ -40,36 +58,121 @@ function cube([x0, y0, z0], [x1, y1, z1], face, uv, turn) {
   const result = { origin: [8 - x1, y0, z0 - 8], size: [x1 - x0, y1 - y0, z1 - z0], uv: { [face]: uv } };
   if (turn) {
     result.pivot = [8 - turn.pivot[0], turn.pivot[1], turn.pivot[2] - 8];
-    result.rotation = [-turn.x, 0, turn.z];
+    result.rotation = [-turn.x, -(turn.y ?? 0), turn.z];
   }
   return result;
+}
+
+/** The turn that makes the model rise by `east` and `south` pixels across the block. */
+function getTilt(east, south) {
+  const z = Math.atan(east / STRETCH / 16);
+  return { x: Math.atan((-south / STRETCH / 16) * Math.cos(z)), z };
+}
+
+/** The part of a plane between two corners, seen from above. */
+function planePart({ middle, east, south }, [west, north, eastEnd, southEnd], uv) {
+  const { x, z } = getTilt(east, south);
+  const [lengthX, lengthZ] = [1 / Math.cos(z), 1 / Math.cos(x)];
+  const y = flatten(middle);
+  const place = (position, length) => 8 + (position - 8) * length;
+  return cube([place(west, lengthX), y, place(north, lengthZ)], [place(eastEnd, lengthX), y, place(southEnd, lengthZ)], "up", uv, {
+    pivot: [8, y, 8], x: toDegrees(x), z: toDegrees(z),
+  });
 }
 
 /**
  * A plane with the given height in the middle, rising by `east` and `south` pixels across
  * the block. It ends a bit earlier at the sides in `hidden`.
  */
-function topPlane(middle, east, south, material, hidden = "") {
-  const z = Math.atan(east / STRETCH / 16);
-  const x = Math.atan((-south / STRETCH / 16) * Math.cos(z));
-  const [lengthX, lengthZ] = [1 / Math.cos(z), 1 / Math.cos(x)];
-  const y = flatten(middle);
-  const trim = (side) => (hidden.includes(side) ? HIDDEN_TRIM : 0);
-  const [west, eastEnd, north, southEnd] = [trim("W"), 16 - trim("E"), trim("N"), 16 - trim("S")];
-  const place = (position, length) => 8 + (position - 8) * length;
-  return cube([place(west, lengthX), y, place(north, lengthZ)], [place(eastEnd, lengthX), y, place(southEnd, lengthZ)], "up", topPicture(west, north, eastEnd, southEnd, material), {
-    pivot: [8, y, 8], x: toDegrees(x), z: toDegrees(z),
-  });
+function topPlane(plane, material) {
+  const trim = (side) => (plane.hidden?.includes(side) ? HIDDEN_TRIM : 0);
+  const area = [trim("W"), trim("N"), 16 - trim("E"), 16 - trim("S")];
+  return planePart(plane, area, blockUv(...area, material));
 }
 
-const topPicture = (x0, z0, x1, z1, material) => ({ uv: [x1, z1], uv_size: [x0 - x1, z0 - z1], material_instance: material });
+/**
+ * Closes one side of the block, where its edge cuts through the pixels of the pattern. Each
+ * strip goes down towards the middle, so where two of them overlap in a corner, the higher
+ * one is that of the nearer side.
+ */
+function edgeStrip({ middle, east, south }, side, material) {
+  const drop = STRIP_LIFT / STRIP_WIDTH;
+  const isNorthOrSouth = side === "N" || side === "S";
+  const inward = side === "N" || side === "W" ? 1 : -1;
+  const plane = {
+    middle: middle + STRIP_LIFT - 8 * drop,
+    east: east - (isNorthOrSouth ? 0 : inward * 16 * drop),
+    south: south - (isNorthOrSouth ? inward * 16 * drop : 0),
+  };
+  const [from, to] = inward === 1 ? [0, STRIP_WIDTH] : [16 - STRIP_WIDTH, 16];
+  // On a folded top, the end would stick out in front of the side around the corner
+  const [start, end] = [HIDDEN_TRIM, 16 - HIDDEN_TRIM];
+  const [pictureStart, pictureEnd] = [start, end].map((position) => position * EDGE_PICTURE_PART);
+  // Not up to the border of the two pixels, or the ones beside them would show
+  const [pictureFrom, pictureTo] = [EDGE_STRIPS[side] + 0.5, EDGE_STRIPS[side] + 1.5];
+  return isNorthOrSouth
+    ? planePart(plane, [start, from, end, to], topUv(pictureStart, pictureFrom, pictureEnd, pictureTo, material))
+    : planePart(plane, [from, start, to, end], topUv(pictureFrom, pictureStart, pictureTo, pictureEnd, material));
+}
+
+/** Every side belongs to the plane that is not hidden there. */
+const edgeStrips = (planes, material) =>
+  planes.flatMap((plane) => [..."NESW"].filter((side) => !plane.hidden?.includes(side)).map((side) => edgeStrip(plane, side, material)));
+
+/** The part of the picture that a whole block shows, where that is not all of it. */
+const EDGE_PICTURE_PART = EDGE_PIXELS / 16;
+const PICTURE_PARTS = { top_edge_to_east: EDGE_PICTURE_PART, top_edge_to_west: EDGE_PICTURE_PART };
+
+const topUv = (x0, z0, x1, z1, material) => ({ uv: [x1, z1], uv_size: [x0 - x1, z0 - z1], material_instance: material });
+
+/** For a face that lies in line with the block. */
+const blockUv = (x0, z0, x1, z1, material) => topUv(...[x0, z0, x1, z1].map((position) => position * (PICTURE_PARTS[material] ?? 1)), material);
+
+/** Turning by `yaw` first and by the tilt after that, as the three angles of a model file. */
+function combineTurns(yaw, { x, z }) {
+  const [sinX, cosX, sinY, cosY, sinZ, cosZ] = [x, yaw, z].flatMap((angle) => [Math.sin(angle), Math.cos(angle)]);
+  // The first column and the last row of the product of the three rotations
+  const [right, up, back] = [cosZ * cosY - sinZ * sinX * sinY, sinZ * cosY + cosZ * sinX * sinY, -cosX * sinY];
+  return {
+    x: toDegrees(Math.atan2(sinX, cosX * cosY)),
+    y: toDegrees(Math.asin(-back)),
+    z: toDegrees(Math.atan2(up, right)),
+  };
+}
+
+/**
+ * The moving pattern on a face that is itself turned by 45 degrees. A model can turn a
+ * picture by 90 degrees only, and turned pixels in a finer picture stop moving a few blocks
+ * away. The face is larger than the block; its picture is transparent out there.
+ */
+function diagonalPattern({ middle, east, south, hidden = "" }, isToEast) {
+  const y = flatten(middle + DIAGONAL_LIFT);
+  // Half the way across, seen from the middle of the turned face. The fold runs through there.
+  const [firstX, lastX, firstZ, lastZ] = getPatternPart(hidden, isToEast);
+  const usedPart = USED_DIAGONAL_PIXELS / DIAGONAL_PIXELS;
+  const reach = 8 * Math.SQRT2 * usedPart;
+  const toPicture = (position) => ((position * usedPart + 1) / 2) * DIAGONAL_PIXELS * (16 / DIAGONAL_PICTURE_SIZE);
+  return cube(
+    [8 + firstX * reach, y, 8 + firstZ * reach], [8 + lastX * reach, y, 8 + lastZ * reach], "up",
+    topUv(...[firstX, firstZ, lastX, lastZ].map(toPicture), "top_flow_diagonal"),
+    { pivot: [8, y, 8], ...combineTurns(isToEast ? -Math.PI / 4 : Math.PI / 4, getTilt(east, south)) },
+  );
+}
+
+/** The part of the turned face, from -1 to 1, that lies on the visible half of a folded plane. */
+function getPatternPart(hidden, isToEast) {
+  const halves = isToEast
+    ? { SW: [-1, 1, -1, 0], NE: [-1, 1, 0, 1], SE: [-1, 0, -1, 1], NW: [0, 1, -1, 1] }
+    : { SW: [0, 1, -1, 1], NE: [-1, 0, -1, 1], SE: [-1, 1, -1, 0], NW: [-1, 1, 0, 1] };
+  return halves[hidden] ?? [-1, 1, -1, 1];
+}
 
 /** Fills a corner at an end of the fold, where both planes are trimmed. */
 function foldEnd(x, z, height, material) {
   const [x0, z0] = [x, z].map((position) => (position === 0 ? 0 : 16 - FOLD_END_SIZE));
   const [x1, z1] = [x0 + FOLD_END_SIZE, z0 + FOLD_END_SIZE];
   const y = flatten(height);
-  return cube([x0, y, z0], [x1, y, z1], "up", topPicture(x0, z0, x1, z1, material));
+  return cube([x0, y, z0], [x1, y, z1], "up", blockUv(x0, z0, x1, z1, material));
 }
 
 /**
@@ -77,18 +180,36 @@ function foldEnd(x, z, height, material) {
  * valley, and the higher of two overlapping planes is exactly that valley. The lower one
  * would stick out below the edge, in front of a slanted side, so it is trimmed there.
  */
-function topPlanes([nw, ne, se, sw]) {
-  // Turns are chosen so that a slope falls to the north, which is where the picture moves
-  const material = nw === ne && ne === se && se === sw ? "*" : "top_flow";
+function findPlanes([nw, ne, se, sw]) {
   if (Math.abs(nw + se - ne - sw) < 1e-6) {
-    return [topPlane((nw + se) / 2, ne - nw, sw - nw, material)];
+    return { planes: [{ middle: (nw + se) / 2, east: ne - nw, south: sw - nw }], foldEnds: [] };
   }
   if (nw + se < ne + sw) {
     const middle = (nw + se) / 2;
-    return [topPlane(middle, ne - nw, se - ne, material, "SW"), topPlane(middle, se - sw, sw - nw, material, "NE"), foldEnd(0, 0, nw, material), foldEnd(16, 16, se, material)];
+    return {
+      planes: [{ middle, east: ne - nw, south: se - ne, hidden: "SW" }, { middle, east: se - sw, south: sw - nw, hidden: "NE" }],
+      foldEnds: [[0, 0, nw], [16, 16, se]],
+    };
   }
   const middle = (ne + sw) / 2;
-  return [topPlane(middle, ne - nw, sw - nw, material, "SE"), topPlane(middle, se - sw, se - ne, material, "NW"), foldEnd(16, 0, ne, material), foldEnd(0, 16, sw, material)];
+  return {
+    planes: [{ middle, east: ne - nw, south: sw - nw, hidden: "SE" }, { middle, east: se - sw, south: se - ne, hidden: "NW" }],
+    foldEnds: [[16, 0, ne], [0, 16, sw]],
+  };
+}
+
+/** The surface with a picture that moves downhill, to the nearest of eight directions. */
+function topFaces(corners) {
+  const { planes, foldEnds } = findPlanes(corners.map(toPixels));
+  const cover = (material) => [...planes.map((plane) => topPlane(plane, material)), ...foldEnds.map((end) => foldEnd(...end, material))];
+  // Turns are chosen so that the way down leads to the north, give or take 45 degrees.
+  // Whole steps are used here, so that level is exactly 0.
+  const [nw, ne, se, sw] = corners;
+  const [north, east] = [se + sw - nw - ne, nw + sw - ne - se];
+  if (north === 0 && east === 0) return cover("*");
+  if (Math.abs(east) <= north * Math.tan(Math.PI / 8)) return cover("top_flow");
+  const edge = east > 0 ? "top_edge_to_east" : "top_edge_to_west";
+  return [...cover(edge), ...edgeStrips(planes, edge), ...planes.map((plane) => diagonalPattern(plane, east > 0))];
 }
 
 /** One side. Its picture is slanted like the surface, so a single face can end at both. */
@@ -165,7 +286,7 @@ export function buildBones(corners) {
   const heights = corners.map(toPixels);
   const [nw, ne, se, sw] = heights;
   return [
-    ...(corners.every((corner) => corner === COVERED) ? [] : [{ name: "top", cubes: topPlanes(heights) }]),
+    ...(corners.every((corner) => corner === COVERED) ? [] : [{ name: "top", cubes: topFaces(corners) }]),
     { name: "north", cubes: sideFaces("north", nw, ne) },
     { name: "south", cubes: sideFaces("south", sw, se) },
     { name: "west", cubes: sideFaces("west", nw, sw) },

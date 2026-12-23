@@ -8,6 +8,15 @@
   "shear_fluid_flow": {
    "textures": "textures/blocks/shear_fluid_flow"
   },
+  "shear_fluid_flow_diagonal": {
+   "textures": "textures/blocks/shear_fluid_flow_diagonal"
+  },
+  "shear_fluid_edge_to_east": {
+   "textures": "textures/blocks/shear_fluid_edge_to_east"
+  },
+  "shear_fluid_edge_to_west": {
+   "textures": "textures/blocks/shear_fluid_edge_to_west"
+  },
   "shear_fluid_side_light": {
    "textures": "textures/blocks/shear_fluid_side_light"
   },

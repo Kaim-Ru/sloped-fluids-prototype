@@ -69,25 +69,43 @@
    "minecraft:material_instances": {
     "*": {
      "texture": "shear_fluid_still",
-     "render_method": "opaque",
+     "render_method": "alpha_test_single_sided",
      "ambient_occlusion": 0,
      "face_dimming": true
     },
     "top_flow": {
      "texture": "shear_fluid_flow",
-     "render_method": "opaque",
+     "render_method": "alpha_test_single_sided",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "top_edge_to_east": {
+     "texture": "shear_fluid_edge_to_east",
+     "render_method": "alpha_test_single_sided",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "top_edge_to_west": {
+     "texture": "shear_fluid_edge_to_west",
+     "render_method": "alpha_test_single_sided",
+     "ambient_occlusion": 0,
+     "face_dimming": true
+    },
+    "top_flow_diagonal": {
+     "texture": "shear_fluid_flow_diagonal",
+     "render_method": "alpha_test_single_sided",
      "ambient_occlusion": 0,
      "face_dimming": true
     },
     "side_north_south": {
      "texture": "shear_fluid_side_light",
-     "render_method": "opaque",
+     "render_method": "alpha_test_single_sided",
      "ambient_occlusion": 0,
      "face_dimming": false
     },
     "side_west_east": {
      "texture": "shear_fluid_side_dark",
-     "render_method": "opaque",
+     "render_method": "alpha_test_single_sided",
      "ambient_occlusion": 0,
      "face_dimming": false
     }
@@ -7895,25 +7913,43 @@
      "minecraft:material_instances": {
       "*": {
        "texture": "shear_fluid_still",
-       "render_method": "opaque",
+       "render_method": "alpha_test_single_sided",
        "ambient_occlusion": 0,
        "face_dimming": true
       },
       "top_flow": {
        "texture": "shear_fluid_flow",
-       "render_method": "opaque",
+       "render_method": "alpha_test_single_sided",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "top_edge_to_east": {
+       "texture": "shear_fluid_edge_to_east",
+       "render_method": "alpha_test_single_sided",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "top_edge_to_west": {
+       "texture": "shear_fluid_edge_to_west",
+       "render_method": "alpha_test_single_sided",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "top_flow_diagonal": {
+       "texture": "shear_fluid_flow_diagonal",
+       "render_method": "alpha_test_single_sided",
        "ambient_occlusion": 0,
        "face_dimming": true
       },
       "side_north_south": {
        "texture": "shear_fluid_side_dark",
-       "render_method": "opaque",
+       "render_method": "alpha_test_single_sided",
        "ambient_occlusion": 0,
        "face_dimming": false
       },
       "side_west_east": {
        "texture": "shear_fluid_side_light",
-       "render_method": "opaque",
+       "render_method": "alpha_test_single_sided",
        "ambient_occlusion": 0,
        "face_dimming": false
       }
@@ -7955,25 +7991,43 @@
      "minecraft:material_instances": {
       "*": {
        "texture": "shear_fluid_still",
-       "render_method": "opaque",
+       "render_method": "alpha_test_single_sided",
        "ambient_occlusion": 0,
        "face_dimming": true
       },
       "top_flow": {
        "texture": "shear_fluid_flow",
-       "render_method": "opaque",
+       "render_method": "alpha_test_single_sided",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "top_edge_to_east": {
+       "texture": "shear_fluid_edge_to_east",
+       "render_method": "alpha_test_single_sided",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "top_edge_to_west": {
+       "texture": "shear_fluid_edge_to_west",
+       "render_method": "alpha_test_single_sided",
+       "ambient_occlusion": 0,
+       "face_dimming": true
+      },
+      "top_flow_diagonal": {
+       "texture": "shear_fluid_flow_diagonal",
+       "render_method": "alpha_test_single_sided",
        "ambient_occlusion": 0,
        "face_dimming": true
       },
       "side_north_south": {
        "texture": "shear_fluid_side_dark",
-       "render_method": "opaque",
+       "render_method": "alpha_test_single_sided",
        "ambient_occlusion": 0,
        "face_dimming": false
       },
       "side_west_east": {
        "texture": "shear_fluid_side_light",
-       "render_method": "opaque",
+       "render_method": "alpha_test_single_sided",
        "ambient_occlusion": 0,
        "face_dimming": false
       }
