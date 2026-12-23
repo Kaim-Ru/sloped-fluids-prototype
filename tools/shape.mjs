@@ -23,6 +23,12 @@ const BED_INSET = 0.3;
 // Steeper sides are made of two parts, or the model would get too tall
 const STEEPEST_PART = 8;
 
+/**
+ * The game lights a face by the block that its middle is in. With a low corner near the
+ * floor, going on below would move the middle into the ground and turn the side black.
+ */
+const getDepthBelow = (lowest) => Math.min(Math.max(lowest - THINNEST, 0), SLANT_DEPTH_BELOW);
+
 const toDegrees = (radians) => (radians * 180) / Math.PI;
 export const toPixels = (step) => Math.max(Math.min(step, FALLING_STEPS) * PIXELS_PER_STEP, THINNEST);
 
@@ -119,8 +125,9 @@ function sideFaces(face, low, high) {
     const [first, last] = [center - half - (slope > 0 ? lean : 0), center + half + (slope < 0 ? lean : 0)];
     // The two sides at an outer corner have to end where they meet
     const [firstInset, lastInset] = [part === 0 ? SLANT_INSET : 0, part === parts - 1 ? SLANT_INSET : 0];
-    const thickness = ((height + SLANT_DEPTH_BELOW) / STRETCH) * Math.cos(angle);
-    const pictureTop = Math.min(height + SLANT_DEPTH_BELOW, 16);
+    const depthBelow = getDepthBelow(Math.min(start, end));
+    const thickness = ((height + depthBelow) / STRETCH) * Math.cos(angle);
+    const pictureTop = Math.min(height + depthBelow, 16);
     const pivot = alongX ? [center, middle, at(SLANT_INSET)] : [at(SLANT_INSET), middle, center];
     return cube(...box(SLANT_INSET, first + firstInset, last - lastInset, middle - thickness, middle), face, uv(from, to, pictureTop), { pivot, ...turn });
   });
@@ -138,10 +145,11 @@ function sideEnd(face, position, height, material) {
   const toCenter = (value) => (value === 0 ? 1 : -1);
   const middle = (value) => value + (toCenter(value) * SLANT_INSET) / 2;
   const [x, z] = alongX ? [middle(position), middle(edge)] : [middle(edge), middle(position)];
-  const [y0, y1] = [flatten(-SLANT_DEPTH_BELOW), flatten(height)];
+  const depthBelow = getDepthBelow(height);
+  const [y0, y1] = [flatten(-depthBelow), flatten(height)];
   const half = SLANT_INSET / Math.SQRT2;
   const corners = alongX ? [[x - half, y0, z], [x + half, y1, z]] : [[x, y0, z - half], [x, y1, z + half]];
-  const pictureTop = Math.min(height + SLANT_DEPTH_BELOW, 16);
+  const pictureTop = Math.min(height + depthBelow, 16);
   // The column of the picture that the side ends with
   const isMirrored = face === "north" || face === "east";
   const column = (position === 0) === isMirrored ? 16 - SLANT_INSET : 0;
