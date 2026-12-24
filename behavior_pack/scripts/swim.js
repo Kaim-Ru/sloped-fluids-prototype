@@ -23,13 +23,11 @@ const LEVITATION = { kept: 0.784, level: 0.0098 };
 const levitate = (speed, level) =>
   speed * LEVITATION.kept + LEVITATION.level * (level + 1);
 
-/** Off for a test: brakes again and again while sinking, which keeps the speed low but uneven. */
-const KEEPS_BRAKING = false;
-
 /**
- * Slow falling gets faster and faster. Whoever sinks faster than this, in blocks per tick, gets
- * levitation for a tick, which leaves 0.784 of the speed. Water leaves 0.8. On average this makes
- * 0.031 and 0.185, and water has 0.025 and 0.185. It also brakes whoever dives in.
+ * Whoever dives in faster than this, in blocks per tick, gets levitation until they are slower. It
+ * leaves 0.784 of the speed on every tick, and water leaves 0.8. After that there is only slow
+ * falling, which gets faster and faster. Braking again and again would keep the speed of water, but
+ * the picture shakes.
  */
 const SINKING = -0.03;
 const SNEAKING = -0.205;
@@ -206,7 +204,7 @@ class Swimmer {
     const fastest = player.isSneaking ? SNEAKING : SINKING;
     const isTooFast = !player.isOnGround && speed < fastest;
     this.#isDiving &&= isTooFast;
-    return isTooFast && (this.#isDiving || KEEPS_BRAKING) ? BRAKE : undefined;
+    return this.#isDiving ? BRAKE : undefined;
   }
 
   #drift(flow) {
