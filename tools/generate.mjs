@@ -249,24 +249,12 @@ const makeBucket = ({ id, bucket }) => ({
 });
 
 const readColor = (hex) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
-const SKY = readColor("#78a7ff");
-/**
- * The colour of the sky fades just as slowly as the distances change, and would dazzle. Colours
- * have no extreme values, but this one is as far away as it gets, seen from the sky.
- */
-const getRushColor = (color) => `#${readColor(color).map((value, channel) => (value > SKY[channel] ? "ff" : "00")).join("")}`;
 
-/**
- * The block counts as air, so it is the fog of air. The game brings that in slowly, so there are
- * extreme fogs to put on for a moment, see scripts/fog.js. The game does not accept a fog_end
- * below 0.
- */
+/** The block counts as air, so it is the fog of air. For `leaving`, see scripts/fog.js. */
 function makeFogs({ id, fog: { color, start, end } }) {
   const fogs = {
     inside: { fog_start: start, fog_end: end },
-    entering: { fog_start: -5000, fog_end: end, fog_color: getRushColor(color) },
     leaving: { fog_start: 1500, fog_end: 1500 },
-    leaving_soon: { fog_start: 6000, fog_end: 6000 },
   };
   return Object.entries(fogs).map(([name, settings]) => {
     const fog = { fog_color: color, ...settings, render_distance_type: "fixed" };
@@ -281,7 +269,7 @@ function makeFogs({ id, fog: { color, start, end } }) {
 }
 
 /** What the scripts have to know about a fluid. */
-const toScriptSettings = ({ id, bucket, flow, isOpaque, extinguishesFire, reactions }) => ({ id, bucket, ...flow, hasVeil: isOpaque, extinguishesFire, reactions });
+const toScriptSettings = ({ id, bucket, flow, extinguishesFire, reactions }) => ({ id, bucket, ...flow, extinguishesFire, reactions });
 
 const TICKS_PER_FRAME = 2;
 const fluids = readFluids(join(ROOT, "fluids"));
@@ -314,10 +302,8 @@ for (const fluid of fluids) {
   write(`behavior_pack/blocks/fluids/${key}.json`, makeBlock(fluid, shapes, lookCount, (fluid.isOpaque ? opaqueModels : clearModels).components));
   write(`behavior_pack/items/fluids/${toKey(bucket)}.json`, makeBucket(fluid));
   write(`resource_pack/textures/items/fluids/${toKey(bucket)}.png`, makePng(1, paintBucket(fluid), bucketPicture?.size));
-  if (fluid.isOpaque) {
-    for (const [path, data] of Object.entries(makeVeil(fluid))) write(path, data);
-    write(`resource_pack/textures/entity/fluids/${key}_veil.png`, makePng(1, makeVeilPainter(readColor(fluid.fog.color), fluid.veil), VEIL_PICTURE_SIZE));
-  }
+  for (const [path, data] of Object.entries(makeVeil(fluid))) write(path, data);
+  write(`resource_pack/textures/entity/fluids/${key}_veil.png`, makePng(1, makeVeilPainter(readColor(fluid.fog.color), fluid.veil), VEIL_PICTURE_SIZE));
   for (const { name, data } of makeFogs(fluid)) write(`resource_pack/fogs/fluids/${key}_${name}.json`, data);
 }
 for (const [path, data] of Object.entries(SHARED_VEIL)) write(path, data);

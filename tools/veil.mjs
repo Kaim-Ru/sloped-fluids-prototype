@@ -1,5 +1,5 @@
-// What colours the view of someone in a fluid that nobody can see through: a box around the
-// camera, drawn over everything. The fog of the game starts with the colour of the sky and comes
+// What colours the view of someone in a fluid: a box around the camera, drawn over
+// everything. The fog of the game starts with the colour of the sky and comes
 // in slowly, while the box is there at once.
 //
 // The box is the model of an entity that `scripts/veil.js` keeps near the head of a player. That

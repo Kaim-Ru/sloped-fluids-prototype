@@ -1,4 +1,4 @@
-// Colours the view of someone in a fluid that nobody can see through. The fog of the game has the
+// Colours the view of someone in a fluid. The fog of the game has the
 // colour of the sky at first and comes in slowly, while this is there at once. It is an entity
 // at the head, and its model moves the rest of the way to the camera, see tools/veil.mjs.
 import { world } from "@minecraft/server";
@@ -25,7 +25,7 @@ function follow(entity, head) {
   if (Math.hypot(head.x - x, head.y - y, head.z - z) > REACH) entity.teleport(head);
 }
 
-/** To be called in every tick, without a fluid when nothing colours the view. */
+/** To be called in every tick, without a fluid for someone outside. */
 export function updateVeil(player, fluidId) {
   if (!fluidId) {
     if (veils.has(player.id)) removeVeil(player.id);

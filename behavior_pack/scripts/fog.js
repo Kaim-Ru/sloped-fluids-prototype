@@ -1,31 +1,26 @@
 // The colour of everything seen from inside the fluid. Scripts know where the head of a player
 // is but not the camera, so in third person the fog follows the head as well.
 //
-// The game brings the fog of air in slowly: each frame covers 1% of the way to the new distances.
-// So an extreme fog is put on for a moment first, of which a few frames are enough. Its colour is
-// as slow and starts with that of the sky. Where that stands out, `veil.js` colours the view
-// instead. The extreme fog would hide that, too.
+// The game brings the fog of air in slowly: each frame covers 1% of the way to the new distances
+// and the new colour. Until it is there, `veil.js` colours the view. On the way out, an extremely
+// thin fog is put on for a moment, of which a few frames are enough.
 import { system, world } from "@minecraft/server";
-import { fluids } from "./fluids.js";
 import { findFluid } from "./inside.js";
 import { updateVeil } from "./veil.js";
 
 const TAG = "shear_fluid";
-const RUSH_TAG = "shear_fluid_rush";
+const LEAVING_TAG = "shear_fluid_leaving";
 /** Every fluid has its own, after its id. */
 const INSIDE_FOG = "inside";
-const ENTERING_FOG = "entering";
 const LEAVING_FOG = "leaving";
-/** Stronger, as the extreme fog of the way in still has to be undone. */
-const LEAVING_SOON_FOG = "leaving_soon";
-const SOON_TICKS = 40;
-const RUSH_TICKS = 10;
+/** The fog of the way out goes on hiding that of a fluid for a while, so it is not put on for longer. */
+const LEAVING_TICKS = 10;
 /** Fog takes about this long to reach the screen, so it is put on this much before the head gets in. */
 const TICKS_AHEAD = 3;
 /** For those who sink slowly, in blocks. */
 const MARGIN = 0.1;
 
-/** By player, the fluid that the head is in and the tick the extreme fog ends, if it is on. */
+/** By player, the fluid that the head is in and the tick the fog of the way out ends, if it is on. */
 const states = new Map();
 
 const pushFog = (player, fluidId, fog, tag) =>
@@ -37,29 +32,17 @@ function getState(player) {
   if (!state) {
     // The game saves the fog of a player, so there may be some from the last time
     removeFog(player, TAG);
-    removeFog(player, RUSH_TAG);
-    state = { fluidId: undefined, changedAt: 0, rushEndsAt: undefined };
+    removeFog(player, LEAVING_TAG);
+    state = { fluidId: undefined, leavingEndsAt: undefined };
     states.set(player.id, state);
   }
   return state;
 }
 
-function endRush(player, state) {
-  if (state.rushEndsAt === undefined) return;
-  removeFog(player, RUSH_TAG);
-  state.rushEndsAt = undefined;
-}
-
-const hasVeil = (fluidId) => fluids.get(fluidId)?.hasVeil ?? false;
-
-/**
- * What hurries the fog, if anything. On the way out it goes on hiding the fog for a while, also
- * from someone who comes back in. So it must not be stronger than needed.
- */
-function getRushFog(state, fluidId) {
-  if (fluidId) return hasVeil(fluidId) ? undefined : ENTERING_FOG;
-  const hasRushed = !hasVeil(state.fluidId) && system.currentTick - state.changedAt < SOON_TICKS;
-  return hasRushed ? LEAVING_SOON_FOG : LEAVING_FOG;
+function endLeaving(player, state) {
+  if (state.leavingEndsAt === undefined) return;
+  removeFog(player, LEAVING_TAG);
+  state.leavingEndsAt = undefined;
 }
 
 /** How far feet can go down before they stand on something. */
@@ -102,21 +85,20 @@ function findFluidAtHead(player) {
 export function updateFog(player) {
   const state = getState(player);
   const fluidId = findFluidAtHead(player)?.settings.id;
-  updateVeil(player, hasVeil(fluidId) ? fluidId : undefined);
+  updateVeil(player, fluidId);
   if (state.fluidId === fluidId) {
-    if (system.currentTick >= state.rushEndsAt) endRush(player, state);
+    if (system.currentTick >= state.leavingEndsAt) endLeaving(player, state);
     return;
   }
-  endRush(player, state);
+  endLeaving(player, state);
   if (state.fluidId) removeFog(player, TAG);
-  if (fluidId) pushFog(player, fluidId, INSIDE_FOG, TAG);
-  const rushFog = getRushFog(state, fluidId);
-  if (rushFog) {
-    pushFog(player, fluidId ?? state.fluidId, rushFog, RUSH_TAG);
-    state.rushEndsAt = system.currentTick + RUSH_TICKS;
+  if (fluidId) {
+    pushFog(player, fluidId, INSIDE_FOG, TAG);
+  } else {
+    pushFog(player, state.fluidId, LEAVING_FOG, LEAVING_TAG);
+    state.leavingEndsAt = system.currentTick + LEAVING_TICKS;
   }
   state.fluidId = fluidId;
-  state.changedAt = system.currentTick;
 }
 
 world.afterEvents.playerLeave.subscribe(({ playerId }) =>

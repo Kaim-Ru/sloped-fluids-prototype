@@ -7,7 +7,6 @@ export const FLUID_SETTINGS = [
     "range": 3,
     "isRenewable": false,
     "push": 0.5,
-    "hasVeil": true,
     "extinguishesFire": false,
     "reactions": [
       {
@@ -37,7 +36,6 @@ export const FLUID_SETTINGS = [
     "range": 7,
     "isRenewable": true,
     "push": 1,
-    "hasVeil": false,
     "extinguishesFire": true,
     "reactions": [
       {
