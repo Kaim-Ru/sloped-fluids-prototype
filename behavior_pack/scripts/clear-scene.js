@@ -13,7 +13,7 @@ export const SAMPLES = [
   { way: "drawn64", block: "shear:clear_drawn64", label: "Option 5\n45° drawn on\n1 face, 64 px" },
 ];
 
-/** Shapes that share their models (see tools/share-sample.mjs), beside those that each have their own. */
+/** Shapes that share their models (see tools/shared-models.mjs), beside those that each have their own. */
 export const SHARE_SAMPLES = [
   { way: "drawn64", block: "shear:clear_drawn64", label: "Base (option 5)\nNothing shared" },
   { way: "share_height", block: "shear:share_height", label: "Shared heights\nSides switched", isShared: true },

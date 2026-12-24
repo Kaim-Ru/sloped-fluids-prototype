@@ -6,7 +6,7 @@
 // - Sides that go on into the floor: above more water they stick out through its surface.
 // - Mirrored models (a scale of -1): they show their back, so the water is gone from above.
 // - Steepness from more stretching: the game allows 30 pixels after that and also counts
-//   what is hidden, which leaves 354 instead of 362 models.
+//   what is hidden, which leaves 8 models less.
 import { COVERED, FALLING_STEPS, toSteadyPixels } from "../behavior_pack/scripts/heights.js";
 import { floorRow, makeBlock, makeGeometry, makeMaterials, sideAboveWater, topFaces, toRotation, toShapeCondition } from "./clear-sample.mjs";
 import { cube, STRETCH } from "./shape.mjs";
