@@ -2,8 +2,9 @@
 // nothing apart from a slow check that picks up what nobody reported.
 import { system, world } from "@minecraft/server";
 import { updateCell } from "./flow.js";
-import { Grid } from "./grid.js";
+import { Grid, REACTIVE } from "./grid.js";
 import { ChunkQueue, compareChunks } from "./queue.js";
+import { react } from "./reactions.js";
 import { CELLS_PER_CHECK, Shaping } from "./shaping.js";
 
 /** Vanilla water moves on 5 ticks after its chunk was last ticked. */
@@ -50,6 +51,8 @@ class Flow {
   #queue = undefined;
   #cells = [];
   #done = 0;
+  /** Cells of this wave that may touch something they react with. */
+  #contacts = [];
   #lastWork = 0;
   #emptiedAt = 0;
   #checkedAt = 0;
@@ -112,6 +115,7 @@ class Flow {
     shaping.reshapeAround(id);
     // Fluid on top makes the cell below higher
     if (appearsOrVanishes) shaping.reshapeAround(grid.below(id));
+    if (appearsOrVanishes && cell >= 0) this.#contacts.push(id);
     this.#scheduleAround(id, this.#getFlowTick);
   }
 
@@ -190,6 +194,7 @@ class Flow {
       shaping.reshapeAround(id);
       shaping.reshapeAround(grid.below(id));
       this.#scheduleAround(id, () => tick);
+      this.#contacts.push(id);
     }
     let nextTick = Infinity;
     for (const queue of this.#queues.values()) nextTick = Math.min(nextTick, queue.nextTick);
@@ -219,6 +224,7 @@ class Flow {
       this.#done = 0;
       if (this.#checks.length > 0) {
         this.#cells = [this.#checks.pop()];
+        this.#contacts.push(this.#cells[0]);
         this.#queue = this.#getQueue(this.#cells[0]);
       } else if (this.#chunks.length > 0) {
         this.#queue = this.#chunks.shift();
@@ -226,6 +232,23 @@ class Flow {
       } else {
         this.#cells = [];
         return true;
+      }
+    }
+  }
+
+  /** Only once a wave is written, so that reactions do not change the order of the flow. */
+  #reactToContacts() {
+    const { grid } = this;
+    const contacts = this.#contacts;
+    this.#contacts = [];
+    for (const id of contacts) {
+      const cell = grid.get(id);
+      if (cell < 0 && cell !== REACTIVE) continue;
+      for (const method of NOTIFIED) {
+        const neighbor = grid[method](id);
+        const other = grid.get(neighbor);
+        if (cell >= 0 && other === REACTIVE) react(grid.readBlock(id), grid.readBlock(neighbor));
+        else if (cell === REACTIVE && other >= 0) react(grid.readBlock(neighbor), grid.readBlock(id));
       }
     }
   }
@@ -303,6 +326,7 @@ class Flow {
     // The slow check of still fluid does not count, or the arrays would never be emptied
     if (writes > 0) this.#lastWork = grid.now;
     this.#isWaveRunning = false;
+    this.#reactToContacts();
   }
 }
 

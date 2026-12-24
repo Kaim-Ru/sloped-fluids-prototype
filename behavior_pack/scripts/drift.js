@@ -1,4 +1,4 @@
-// Moves mobs and items in the fluid like in water. The game treats the block as air, so every
+// Moves mobs and items in the fluid like in water, and puts out their fire. The game treats the block as air, so every
 // tick the difference between the motion in air and the one in water is added. This only works
 // for what the server moves: players are in `swim.js`.
 //
@@ -65,6 +65,7 @@ function moveItem(item, { depth, flow }) {
 function moveEntity(entity, dimension, kind) {
   const fluid = findFluid(dimension, entity.location);
   if (!fluid) return false;
+  entity.extinguishFire();
   if (kind === "item") moveItem(entity, fluid);
   else moveMob(entity, fluid, kind);
   return true;

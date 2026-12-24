@@ -1,4 +1,4 @@
-// Moves players in the fluid. The game treats the block as air.
+// Moves players in the fluid, and puts out their fire. The game treats the block as air.
 //
 // Up and down is done with effects only, which a player's own device works out by itself. Pushes
 // that kept the sinking speed even made the picture shake, however small.
@@ -240,9 +240,10 @@ function findFluidAround({ dimension, location }) {
 }
 
 function movePlayer(player) {
-  const fluid = isMovedOtherwise(player) ? undefined : findFluidAround(player);
+  const fluid = findFluidAround(player);
+  if (fluid) player.extinguishFire();
   let swimmer = swimmers.get(player.id);
-  if (fluid) {
+  if (fluid && !isMovedOtherwise(player)) {
     if (!swimmer) swimmers.set(player.id, (swimmer = new Swimmer(player)));
     swimmer.move(fluid);
   } else if (swimmer) {

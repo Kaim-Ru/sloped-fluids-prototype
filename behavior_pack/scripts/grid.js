@@ -4,6 +4,7 @@
 import { BlockVolume, LiquidType } from "@minecraft/server";
 import { forgetDistances, isDrop, isPassable } from "./drops.js";
 import { FALLING_STEPS, SOURCE_STEPS } from "./heights.js";
+import { isReactive } from "./reactions.js";
 import { FLUID, readPlacement, getLevel } from "./surface.js";
 
 /**
@@ -19,6 +20,8 @@ export const toFallingLevel = (above) => (above >= FALLING ? above : above + FAL
 export const OPEN = -1;
 export const BLOCKED = -2;
 export const UNLOADED = -3;
+/** Blocked as well, but something may happen where the fluid touches it. */
+export const REACTIVE = -4;
 
 const UNKNOWN = 0;
 const NO_FLUID = -1;
@@ -50,6 +53,7 @@ const blockingTypes = new Set();
 /** What a block other than the fluid is. */
 export function classify(block) {
   if (block.isAir) return OPEN;
+  if (isReactive(block.typeId)) return REACTIVE;
   if (block.isLiquid) return BLOCKED;
   if (!block.isLiquidBlocking(LiquidType.Water)) return OPEN;
   const { typeId } = block;
