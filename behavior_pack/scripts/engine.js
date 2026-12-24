@@ -3,10 +3,12 @@
 import { system, world } from "@minecraft/server";
 import { fluids } from "./fluids.js";
 import { updateCell } from "./flow.js";
-import { Grid, REACTIVE } from "./grid.js";
+import { Grid, REACTIVE, SOURCE } from "./grid.js";
+import { FALLING_STEPS, SOURCE_STEPS } from "./heights.js";
 import { ChunkQueue, compareChunks } from "./queue.js";
 import { react } from "./reactions.js";
 import { CELLS_PER_CHECK, Shaping } from "./shaping.js";
+import { findCellPlacement, getPermutation } from "./surface.js";
 
 /** Working out a wave stops here and goes on in the next tick. Writing it is not divided. */
 const TIME_LIMIT_MS = 15;
@@ -343,6 +345,16 @@ function getFlow(dimension, fluidId) {
   let flow = byFluid.get(fluidId);
   if (!flow) byFluid.set(fluidId, (flow = new Flow(dimension, fluids.get(fluidId))));
   return flow;
+}
+
+/** What a source shows between the blocks around it, before it is there. */
+export function findSourcePermutation(dimension, fluidId, { x, y, z }) {
+  const { grid } = getFlow(dimension, fluidId);
+  const id = grid.find(x, y, z);
+  grid.steps[id] = grid.get(grid.above(id)) >= SOURCE ? FALLING_STEPS : SOURCE_STEPS;
+  const placement = findCellPlacement(grid, id, SOURCE);
+  grid.forgetSteps(id);
+  return getPermutation(fluidId, placement);
 }
 
 /** Checks the level and the shape of a cell. */

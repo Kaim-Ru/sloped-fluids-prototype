@@ -8,10 +8,14 @@ import "./bucket.js";
 import "./drift.js";
 import "./swim.js";
 import "./swim-test.js";
-import { checkNowAndThen, forgetBlock, reportChange, reportNeighborChanges } from "./engine.js";
+import { checkNowAndThen, findSourcePermutation, forgetBlock, reportChange, reportNeighborChanges } from "./engine.js";
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
   blockComponentRegistry.registerCustomComponent("shear:flow", {
+    // Or the block would show its first look for a tick, which is higher than a source on its own
+    beforeOnPlayerPlace(event, { params }) {
+      event.permutationToPlace = findSourcePermutation(event.dimension, params.fluid, event.block.location);
+    },
     onPlace({ block, dimension }, { params }) {
       reportChange(dimension, params.fluid, block.location, true);
     },
