@@ -1,0 +1,25 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:item": {
+  "description": {
+   "identifier": "shear:nether_portal_bucket",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "shear_nether_portal_bucket"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "item.shear:nether_portal_bucket.name"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:block_placer": {
+    "block": "shear:nether_portal"
+   }
+  }
+ }
+}

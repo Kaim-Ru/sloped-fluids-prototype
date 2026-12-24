@@ -1,6 +1,107 @@
 // Written by tools/generate.mjs from the files in fluids/
 export const FLUID_SETTINGS = [
   {
+    "id": "shear:end_portal",
+    "bucket": "shear:end_portal_bucket",
+    "ticks": 15,
+    "range": 4,
+    "isRenewable": false,
+    "push": 0.4,
+    "extinguishesFire": false,
+    "reactions": [],
+    "effects": {
+      "enter": {
+        "sound": "block.end_portal_frame.fill",
+        "volume": [
+          0.7,
+          0.7
+        ],
+        "pitch": [
+          0.5,
+          0.7
+        ],
+        "particles": [
+          "shear:end_portal_splash",
+          "shear:end_portal_wisp"
+        ]
+      },
+      "move": {
+        "sound": "random.swim",
+        "volumePerSpeed": 0.35,
+        "blocks": 1.67,
+        "volume": [
+          1,
+          1
+        ],
+        "pitch": [
+          0.3,
+          0.5
+        ],
+        "particles": []
+      },
+      "submerge": {
+        "sound": "ambient.underwater.enter",
+        "volume": [
+          1,
+          1
+        ],
+        "pitch": [
+          1,
+          1
+        ],
+        "particles": []
+      },
+      "emerge": {
+        "sound": "ambient.underwater.exit",
+        "volume": [
+          1,
+          1
+        ],
+        "pitch": [
+          1,
+          1
+        ],
+        "particles": []
+      },
+      "insideAtTimes": {
+        "sound": "respawn_anchor.ambient",
+        "volume": [
+          0.5,
+          0.5
+        ],
+        "pitch": [
+          0.4,
+          0.6
+        ],
+        "ticks": 200,
+        "particles": []
+      },
+      "surroundings": [
+        {
+          "at": "surface",
+          "oneIn": 60,
+          "particles": [
+            "shear:end_portal_wisp"
+          ]
+        }
+      ],
+      "leave": {
+        "sound": "block.end_portal_frame.fill",
+        "volume": [
+          0.5,
+          0.5
+        ],
+        "pitch": [
+          0.8,
+          1
+        ],
+        "particles": [
+          "shear:end_portal_splash"
+        ]
+      }
+    }
+  },
+  {
     "id": "shear:magma",
     "bucket": "shear:magma_bucket",
     "ticks": 10,
@@ -27,7 +128,210 @@ export const FLUID_SETTINGS = [
         ],
         "fluidBecomes": "minecraft:stone"
       }
-    ]
+    ],
+    "effects": {
+      "surroundings": [
+        {
+          "at": "surface",
+          "oneIn": 100,
+          "sound": "liquid.lavapop",
+          "volume": [
+            0.4,
+            0.6
+          ],
+          "pitch": [
+            0.9,
+            1.05
+          ],
+          "particles": [
+            "minecraft:lava_particle"
+          ]
+        },
+        {
+          "at": "surface",
+          "oneIn": 200,
+          "sound": "liquid.lava",
+          "volume": [
+            0.4,
+            0.6
+          ],
+          "pitch": [
+            0.9,
+            1.05
+          ],
+          "particles": []
+        }
+      ],
+      "enter": {
+        "sound": "bucket.empty_lava",
+        "volume": [
+          1,
+          1
+        ],
+        "pitch": [
+          0.7,
+          0.9
+        ],
+        "particles": [
+          "shear:magma_splash"
+        ]
+      },
+      "leave": {
+        "sound": "bucket.fill_lava",
+        "volume": [
+          0.6,
+          0.6
+        ],
+        "pitch": [
+          0.7,
+          0.9
+        ],
+        "particles": [
+          "shear:magma_splash"
+        ]
+      },
+      "move": {
+        "sound": "random.swim",
+        "blocks": 1.67,
+        "volume": [
+          0.4,
+          0.4
+        ],
+        "pitch": [
+          0.4,
+          0.7
+        ],
+        "particles": []
+      },
+      "insideAtTimes": {
+        "sound": "liquid.lava",
+        "volume": [
+          0.6,
+          0.6
+        ],
+        "pitch": [
+          0.5,
+          0.7
+        ],
+        "ticks": 80,
+        "particles": []
+      }
+    }
+  },
+  {
+    "id": "shear:nether_portal",
+    "bucket": "shear:nether_portal_bucket",
+    "ticks": 8,
+    "range": 5,
+    "isRenewable": false,
+    "push": 0.7,
+    "extinguishesFire": false,
+    "reactions": [],
+    "effects": {
+      "enter": {
+        "sound": "mob.endermen.portal",
+        "volume": [
+          0.4,
+          0.4
+        ],
+        "pitch": [
+          0.5,
+          0.7
+        ],
+        "particles": [
+          "shear:nether_portal_splash",
+          "shear:nether_portal_wisp"
+        ]
+      },
+      "move": {
+        "sound": "random.swim",
+        "volumePerSpeed": 0.35,
+        "blocks": 1.67,
+        "volume": [
+          1,
+          1
+        ],
+        "pitch": [
+          0.4,
+          0.7
+        ],
+        "particles": []
+      },
+      "submerge": {
+        "sound": "ambient.underwater.enter",
+        "volume": [
+          1,
+          1
+        ],
+        "pitch": [
+          1,
+          1
+        ],
+        "particles": []
+      },
+      "emerge": {
+        "sound": "ambient.underwater.exit",
+        "volume": [
+          1,
+          1
+        ],
+        "pitch": [
+          1,
+          1
+        ],
+        "particles": []
+      },
+      "insideAtTimes": {
+        "sound": "portal.portal",
+        "volume": [
+          0.4,
+          0.4
+        ],
+        "pitch": [
+          0.6,
+          0.9
+        ],
+        "ticks": 160,
+        "particles": []
+      },
+      "surroundings": [
+        {
+          "at": "surface",
+          "oneIn": 600,
+          "sound": "portal.portal",
+          "volume": [
+            0.3,
+            0.3
+          ],
+          "pitch": [
+            0.8,
+            1.2
+          ],
+          "particles": []
+        },
+        {
+          "at": "surface",
+          "oneIn": 20,
+          "particles": [
+            "shear:nether_portal_wisp"
+          ]
+        }
+      ],
+      "leave": {
+        "sound": "mob.endermen.portal",
+        "volume": [
+          0.3,
+          0.3
+        ],
+        "pitch": [
+          0.8,
+          1
+        ],
+        "particles": [
+          "shear:nether_portal_splash"
+        ]
+      }
+    }
   },
   {
     "id": "shear:fluid",
@@ -205,6 +509,104 @@ export const FLUID_SETTINGS = [
         ],
         "otherBecomes": "minecraft:pink_concrete"
       }
-    ]
+    ],
+    "effects": {
+      "enter": {
+        "sound": "random.splash",
+        "volumePerSpeed": 0.2,
+        "volume": [
+          1,
+          1
+        ],
+        "pitch": [
+          0.6,
+          1.4
+        ],
+        "particles": [
+          "shear:fluid_splash",
+          "shear:fluid_bubble"
+        ]
+      },
+      "move": {
+        "sound": "random.swim",
+        "volumePerSpeed": 0.35,
+        "blocks": 1.67,
+        "volume": [
+          1,
+          1
+        ],
+        "pitch": [
+          0.6,
+          1.4
+        ],
+        "particles": []
+      },
+      "submerge": {
+        "sound": "ambient.underwater.enter",
+        "volume": [
+          1,
+          1
+        ],
+        "pitch": [
+          1,
+          1
+        ],
+        "particles": []
+      },
+      "emerge": {
+        "sound": "ambient.underwater.exit",
+        "volume": [
+          1,
+          1
+        ],
+        "pitch": [
+          1,
+          1
+        ],
+        "particles": []
+      },
+      "inside": {
+        "sound": "ambient.underwater.loop",
+        "volume": [
+          1,
+          1
+        ],
+        "pitch": [
+          1,
+          1
+        ],
+        "ticks": 360,
+        "particles": []
+      },
+      "insideAtTimes": {
+        "sound": "ambient.underwater.additions",
+        "volume": [
+          1,
+          1
+        ],
+        "pitch": [
+          1,
+          1
+        ],
+        "ticks": 100,
+        "particles": []
+      },
+      "surroundings": [
+        {
+          "at": "flowing",
+          "oneIn": 64,
+          "sound": "liquid.water",
+          "volume": [
+            0.75,
+            1
+          ],
+          "pitch": [
+            0.5,
+            1.5
+          ],
+          "particles": []
+        }
+      ]
+    }
   }
 ];

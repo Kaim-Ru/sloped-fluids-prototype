@@ -4,6 +4,7 @@
 //
 // All numbers were measured on a server (1.26.70), in blocks per tick.
 import { EntityComponentTypes, system, world } from "@minecraft/server";
+import { splash } from "./effects.js";
 import { findFluid } from "./inside.js";
 
 /** In water, speed is multiplied by this in every tick, in all directions. */
@@ -89,7 +90,7 @@ function findEntities() {
   partSize = Math.ceil(waiting.length / SEARCH_TICKS);
 }
 
-function lookAt({ entity, dimension }) {
+function lookAt({ entity, dimension }, isNew = false) {
   if (!entity.isValid) return;
   const kind = getKind(entity);
   if (!kind) return;
@@ -98,12 +99,13 @@ function lookAt({ entity, dimension }) {
     if (isRiding) swimmers.delete(entity.id);
   } else if (!isRiding && moveEntity(entity, dimension, kind)) {
     swimmers.set(entity.id, { entity, dimension, kind });
+    if (!isNew) splash(entity, findFluid(dimension, entity.location), entity.getAABB().extent.x * 2);
   }
 }
 
 // Waiting for the search, a new item would fall for some ticks
 world.afterEvents.entitySpawn.subscribe(({ entity }) => {
-  if (entity.isValid) lookAt({ entity, dimension: entity.dimension });
+  if (entity.isValid) lookAt({ entity, dimension: entity.dimension }, true);
 });
 
 system.runInterval(() => {
@@ -111,7 +113,7 @@ system.runInterval(() => {
     if (!entity.isValid || !moveEntity(entity, dimension, kind)) swimmers.delete(id);
   }
   if (system.currentTick % SEARCH_TICKS === 0) findEntities();
-  waiting.splice(0, partSize).forEach(lookAt);
+  waiting.splice(0, partSize).forEach((found) => lookAt(found));
 });
 
 // Falling into water does not hurt

@@ -342,6 +342,12 @@
      "ambient_occlusion": 0,
      "face_dimming": false
     },
+    "floor_north_south": {
+     "texture": "shear_fluid_one_floor_light",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": false
+    },
     "side_west_east": {
      "texture": "shear_fluid_one_side_dark",
      "render_method": "blend",
@@ -440,6 +446,12 @@
     },
     "slant8_left_west_east": {
      "texture": "shear_fluid_one_slant8_left_dark",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": false
+    },
+    "floor_west_east": {
+     "texture": "shear_fluid_one_floor_dark",
      "render_method": "blend",
      "ambient_occlusion": 0,
      "face_dimming": false
@@ -22992,6 +23004,12 @@
        "ambient_occlusion": 0,
        "face_dimming": false
       },
+      "floor_north_south": {
+       "texture": "shear_fluid_one_floor_dark",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
       "side_west_east": {
        "texture": "shear_fluid_one_side_light",
        "render_method": "blend",
@@ -23090,6 +23108,12 @@
       },
       "slant8_left_west_east": {
        "texture": "shear_fluid_one_slant8_left_light",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
+      "floor_west_east": {
+       "texture": "shear_fluid_one_floor_light",
        "render_method": "blend",
        "ambient_occlusion": 0,
        "face_dimming": false

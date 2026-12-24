@@ -10,6 +10,15 @@
      "type": "bool",
      "default": false,
      "client_sync": true
+    },
+    "shear:surface": {
+     "type": "float",
+     "range": [
+      -2000.5,
+      2000.5
+     ],
+     "default": -2000.5,
+     "client_sync": true
     }
    }
   },

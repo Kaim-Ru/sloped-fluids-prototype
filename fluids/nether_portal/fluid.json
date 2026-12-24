@@ -1,0 +1,24 @@
+{
+  "id": "shear:nether_portal",
+  "name": { "en_US": "Liquid Nether Portal", "ja_JP": "液体ネザーポータル" },
+  "flow": { "ticks": 8, "range": 5, "isRenewable": false, "push": 0.7 },
+  "ticksPerFrame": 3,
+  "stillTicksPerFrame": 2,
+  "fog": { "color": "#4a1e95", "start": 0, "end": 8 },
+  "veil": { "from": 0.9, "to": 0.35, "seconds": 5 },
+  "light": 11,
+  "extinguishesFire": false,
+  "effects": {
+    "splashColor": "picture",
+    "enter": { "sound": "mob.endermen.portal", "volume": 0.4, "pitch": [0.5, 0.7], "particles": ["splash", "wisp"] },
+    "leave": { "sound": "mob.endermen.portal", "volume": 0.3, "pitch": [0.8, 1], "particles": ["splash"] },
+    "move": { "sound": "random.swim", "volumePerSpeed": 0.35, "pitch": [0.4, 0.7], "blocks": 1.67 },
+    "inside": null,
+    "insideAtTimes": { "sound": "portal.portal", "volume": 0.4, "pitch": [0.6, 0.9], "seconds": 8 },
+    "surroundings": [
+      { "at": "surface", "oneIn": 600, "sound": "portal.portal", "volume": 0.3, "pitch": [0.8, 1.2] },
+      { "at": "surface", "oneIn": 20, "particles": ["wisp"] }
+    ],
+    "motes": { "color": "#da78e9", "count": 60, "size": 0.03 }
+  }
+}

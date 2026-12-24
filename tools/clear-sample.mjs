@@ -400,15 +400,20 @@ function makeBands(face, low, high, base) {
   const turn = isNorthOrSouth
     ? { pivot: [8, middle, at], x: 0, z: toDegrees(angle) }
     : { pivot: [at, middle, 8], x: -toDegrees(angle), z: 0 };
-  // The ends lean, so the lower parts reach up to 0.1 pixels past the higher end. Moving them
-  // back would move the upper corners away from those of the top. The game seems to round
-  // positions, so corners that only lie on the same line leave a gap of about that size.
-  /** The part between two depths below the edge of the surface. */
-  return (from, to, uv) => {
+  // The ends lean, so the deeper a part lies, the further it is past the higher end, and the
+  // wider is the gap at the lower one: up to 0.2 pixels, which showed as a line at the corner.
+  const getLean = (depth) => (depth / STRETCH) * Math.sin(angle);
+  /**
+   * The part between two depths below the edge of the surface. If it is not at the surface, whose
+   * corners it would have to meet, it can be moved back along the slope to where it is right in
+   * its middle.
+   */
+  return (from, to, uv, isMovedBack = false) => {
     const [y0, y1] = [to, from].map((depth) => middle - (depth / STRETCH) * Math.cos(angle));
+    const start = 8 - reach - (isMovedBack ? getLean((from + to) / 2) : 0);
     return isNorthOrSouth
-      ? cube([8 - reach, y0, at], [8 + reach, y1, at], face, uv, turn)
-      : cube([at, y0, 8 - reach], [at, y1, 8 + reach], face, uv, turn);
+      ? cube([start, y0, at], [start + 2 * reach, y1, at], face, uv, turn)
+      : cube([at, y0, start], [at, y1, start + 2 * reach], face, uv, turn);
   };
 }
 
@@ -419,7 +424,8 @@ const getPlainSlant = (end) => ({ band: "side", longestBand: 16, wedge: { uv: [0
  * A sheared side goes on below its cell, which the floor hides. Above more water that would
  * show. So there a sheared band follows the edge of the surface, as high as the lower end,
  * and the rest is cut by its picture where the cell below starts. `getSlant` chooses
- * the pictures of both from the higher end and how much higher it is.
+ * the pictures of both from the higher end and how much higher it is. There may be one more for
+ * `floor`, an upright row that fills what the cut leaves open.
  */
 export function sideAboveWater(face, low, high, base = 8, getSlant = getPlainSlant) {
   // Seen from outside, the picture runs against the coordinate on two of the sides
@@ -431,10 +437,11 @@ export function sideAboveWater(face, low, high, base = 8, getSlant = getPlainSla
   // Upside down, so that the picture moves down
   const makeBand = (name, length) => band(0, bottom, { uv: [0, length], uv_size: [16, -length], material_instance: `${name}_${direction}` });
   if (top === bottom) return [makeBand("side", bottom)];
-  const { band: name, longestBand, wedge } = getSlant(high > low === isMirrored ? "left" : "right", top - bottom);
+  const { band: name, longestBand, wedge, floor } = getSlant(high > low === isMirrored ? "left" : "right", top - bottom);
   return [
     makeBand(name, Math.min(bottom, longestBand)),
-    band(bottom, top, { uv: wedge.uv, uv_size: wedge.uv_size, material_instance: `${wedge.name}_${direction}` }),
+    band(bottom, top, { uv: wedge.uv, uv_size: wedge.uv_size, material_instance: `${wedge.name}_${direction}` }, true),
+    ...(floor ? [makeUpright(face, [0, 16], FLOOR_ROW, base, { uv: floor.uv, uv_size: floor.uv_size, material_instance: `${floor.name}_${direction}` })] : []),
   ];
 }
 
@@ -442,24 +449,28 @@ export function sideAboveWater(face, low, high, base = 8, getSlant = getPlainSla
 export const FLOOR_ROW = 1;
 const FLOOR_ROW_PARTS = 16;
 
+/** Part of a side that stands on the floor of the cell. */
+function makeUpright(face, [from, to], top, base, uv) {
+  const at = face === "south" || face === "east" ? 16 : 0;
+  const [y0, y1] = [0, top].map((height) => 8 + (height - base) / STRETCH);
+  return face === "north" || face === "south"
+    ? cube([from, y0, at], [to, y1, at], face, uv)
+    : cube([at, y0, from], [at, y1, to], face, uv);
+}
+
 /**
  * An upright row along the floor of the cell. The picture of a slanted side can only end there in
  * stairs. With this row behind it, it may end above the floor, and the edge is straight.
  * Where the surface comes down below the row, the row follows it in narrow parts.
  */
 export function floorRow(face, low, high, base) {
-  const isNorthOrSouth = face === "north" || face === "south";
-  const at = face === "south" || face === "east" ? 16 : 0;
+  const direction = face === "north" || face === "south" ? "north_south" : "west_east";
   const isMirrored = face === "north" || face === "east";
-  const toModel = (height) => 8 + (height - base) / STRETCH;
   const parts = Math.min(low, high) < FLOOR_ROW ? FLOOR_ROW_PARTS : 1;
   return Array.from({ length: parts }, (_, part) => {
     const [from, to] = [part, part + 1].map((count) => (count * 16) / parts);
     const top = Math.min(FLOOR_ROW, ...[from, to].map((position) => low + ((high - low) * position) / 16));
-    const uv = { uv: [isMirrored ? 16 - to : from, top], uv_size: [to - from, -top], material_instance: `side_${isNorthOrSouth ? "north_south" : "west_east"}` };
-    return isNorthOrSouth
-      ? cube([from, toModel(0), at], [to, toModel(top), at], face, uv)
-      : cube([at, toModel(0), from], [at, toModel(top), to], face, uv);
+    return makeUpright(face, [from, to], top, base, { uv: [isMirrored ? 16 - to : from, top], uv_size: [to - from, -top], material_instance: `side_${direction}` });
   });
 }
 

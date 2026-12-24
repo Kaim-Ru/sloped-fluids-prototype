@@ -4,8 +4,9 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { findClearShapes, getClearTextures, makeClearBlock, makeClearGeometry, toShapeKey } from "./clear-sample.mjs";
+import { SHEET_PATH, SHEET_SIZE, makeParticles, paintSheet, toScriptEffects } from "./effects.mjs";
 import { LANGUAGES, readFluids } from "./fluids.mjs";
-import { SLANT_NAMES, getFlowingSlant } from "./fluid-textures.mjs";
+import { CLEAR_SLANT_NAMES, SLANT_NAMES, getClearSlant, getFlowingSlant } from "./fluid-textures.mjs";
 import { makePng } from "./png.mjs";
 import { SHARED_VEIL, VEIL_PICTURE_SIZE, makeVeil, makeVeilPainter } from "./veil.mjs";
 import { STRETCH } from "./shape.mjs";
@@ -133,7 +134,7 @@ function placeFluidAt(lowest, turn) {
 
 function makeBlock({ id, key, light, textures, isOpaque }, shapes, lookCount, geometries) {
   // Blended faces are drawn in an order that changes with the camera. What nobody can see through can do without
-  const materials = makeSharedMaterials(textures, { prefix: `${key}_`, renderMethod: isOpaque ? "alpha_test" : "blend", slants: SLANT_NAMES });
+  const materials = makeSharedMaterials(textures, { prefix: `${key}_`, renderMethod: isOpaque ? "alpha_test" : "blend", slants: isOpaque ? SLANT_NAMES : CLEAR_SLANT_NAMES });
   const countTo = (length) => Array.from({ length }, (_, index) => index);
   return {
     format_version: "1.26.60",
@@ -277,7 +278,10 @@ const SILENT_SOUNDS = {
 };
 
 /** What the scripts have to know about a fluid. */
-const toScriptSettings = ({ id, bucket, flow, extinguishesFire, reactions }) => ({ id, bucket, ...flow, extinguishesFire, reactions });
+const toScriptSettings = (fluid) => {
+  const { id, bucket, flow, extinguishesFire, reactions } = fluid;
+  return { id, bucket, ...flow, extinguishesFire, reactions, effects: toScriptEffects(fluid) };
+};
 
 const TICKS_PER_FRAME = 2;
 const fluids = readFluids(join(ROOT, "fluids"));
@@ -285,13 +289,18 @@ const clearTextures = getClearTextures(paintFlow, paintStill);
 /** Every texture of a block with its file. */
 const textures = [
   ...clearTextures.map((texture) => ({ ...texture, file: `shear_clear_${texture.name}`, folder: "textures/blocks", ticksPerFrame: TICKS_PER_FRAME })),
-  ...fluids.flatMap(({ key, ticksPerFrame, textures }) => textures.map((texture) => ({ ...texture, file: `${key}_${texture.name}`, folder: `textures/fluids/${key}`, ticksPerFrame }))),
+  ...fluids.flatMap(({ key, ticksPerFrame, stillTicksPerFrame, textures }) => textures.map((texture) => ({
+    ...texture,
+    file: `${key}_${texture.name}`,
+    folder: `textures/fluids/${key}`,
+    ticksPerFrame: texture.isStill ? stillTicksPerFrame : ticksPerFrame,
+  }))),
 ];
 
 const shapes = findShapes();
 const lookCount = numberLooks(shapes);
 /** What can be seen through and what cannot differ in their sides. */
-const [clearModels, opaqueModels] = [false, true].map((isOpaque) => shareModels(isOpaque ? "opaque_fluid" : "fluid", shapes, { getSlant: getFlowingSlant, isOpaque }));
+const [clearModels, opaqueModels] = [false, true].map((isOpaque) => shareModels(isOpaque ? "opaque_fluid" : "fluid", shapes, { getSlant: isOpaque ? getFlowingSlant : getClearSlant, isOpaque }));
 console.log(`${shapes.length} shapes, ${lookCount} looks, ${clearModels.geometries.length} models`);
 const RESOURCE_UUID = "5d1c3a5e-0f0b-4f55-9a51-6c1f0f5e7a02";
 write("behavior_pack/manifest.json", makeManifest("Sheared Fluid Test", "5d1c3a5e-0f0b-4f55-9a51-6c1f0f5e7a01", [
@@ -302,7 +311,7 @@ write("resource_pack/manifest.json", makeManifest("Sheared Fluid Test Resources"
   { type: "resources", uuid: "5d1c3a5e-0f0b-4f55-9a51-6c1f0f5e7a05" },
 ], undefined));
 // Or what belongs to a fluid that is no longer there would stay
-for (const folder of ["behavior_pack/blocks/fluids", "behavior_pack/items/fluids", "behavior_pack/entities/fluids", "resource_pack/entity/fluids", "resource_pack/models/entity/fluids", "resource_pack/textures/entity/fluids", "resource_pack/fogs/fluids", "resource_pack/textures/fluids", "resource_pack/textures/items/fluids"]) {
+for (const folder of ["behavior_pack/blocks/fluids", "behavior_pack/items/fluids", "behavior_pack/entities/fluids", "resource_pack/entity/fluids", "resource_pack/models/entity/fluids", "resource_pack/textures/entity/fluids", "resource_pack/fogs/fluids", "resource_pack/particles/fluids", "resource_pack/animation_controllers/fluids", "resource_pack/textures/fluids", "resource_pack/textures/items/fluids"]) {
   rmSync(join(ROOT, folder), { recursive: true, force: true });
 }
 for (const fluid of fluids) {
@@ -312,9 +321,11 @@ for (const fluid of fluids) {
   write(`resource_pack/textures/items/fluids/${toKey(bucket)}.png`, makePng(1, paintBucket(fluid), bucketPicture?.size));
   for (const [path, data] of Object.entries(makeVeil(fluid))) write(path, data);
   write(`resource_pack/textures/entity/fluids/${key}_veil.png`, makePng(1, makeVeilPainter(readColor(fluid.fog.color), fluid.veil), VEIL_PICTURE_SIZE));
+  for (const [path, data] of Object.entries(makeParticles(fluid))) write(path, data);
   for (const { name, data } of makeFogs(fluid)) write(`resource_pack/fogs/fluids/${key}_${name}.json`, data);
 }
 for (const [path, data] of Object.entries(SHARED_VEIL)) write(path, data);
+write(SHEET_PATH, makePng(1, paintSheet, SHEET_SIZE));
 // Nobody hears steps in a fluid
 write("resource_pack/blocks.json", { format_version: [1, 1, 0], ...Object.fromEntries(fluids.map(({ id }) => [id, { sound: SILENT }])) }, 2);
 write("resource_pack/sounds.json", { block_sounds: { [SILENT]: SILENT_SOUNDS }, interactive_sounds: { block_sounds: { [SILENT]: SILENT_SOUNDS } } }, 2);

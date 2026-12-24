@@ -1,4 +1,8 @@
+tile.shear:end_portal.name=液体エンドポータル
+item.shear:end_portal_bucket.name=液体エンドポータル入りバケツ
 tile.shear:magma.name=マグマ
 item.shear:magma_bucket.name=マグマ入りバケツ
+tile.shear:nether_portal.name=液体ネザーポータル
+item.shear:nether_portal_bucket.name=液体ネザーポータル入りバケツ
 tile.shear:fluid.name=斜めの液体(試作)
 item.shear:fluid_bucket.name=斜めの液体入りバケツ

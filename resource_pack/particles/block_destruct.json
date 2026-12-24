@@ -45,7 +45,9 @@
         "collision_radius": 0.1
       },
       "minecraft:particle_expire_if_in_blocks": [
+        "shear:end_portal",
         "shear:magma",
+        "shear:nether_portal",
         "shear:fluid"
       ],
       "minecraft:particle_appearance_billboard": {

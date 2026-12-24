@@ -1,0 +1,44 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "shear:end_portal_veil",
+   "materials": {
+    "default": "shear_veil"
+   },
+   "textures": {
+    "default": "textures/entity/fluids/shear_end_portal_veil"
+   },
+   "geometry": {
+    "default": "geometry.shear.veil"
+   },
+   "animations": {
+    "follow": "animation.shear.veil.follow",
+    "motes": "controller.animation.shear.veil_motes"
+   },
+   "particle_effects": {
+    "motes": "shear:end_portal_motes"
+   },
+   "scripts": {
+    "initialize": [
+     "variable.is_inside = 0.0;",
+     "variable.entered_at = 0.0;"
+    ],
+    "pre_animation": [
+     "variable.is_inside = query.property('shear:visible') && (query.position(1) - query.distance_from_camera * math.sin(query.rotation_to_camera(0)) < query.property('shear:surface'));",
+     "variable.entered_at = variable.is_inside ? variable.entered_at : query.life_time;",
+     "variable.progress = math.min((query.life_time - variable.entered_at) / 5, 1.0);"
+    ],
+    "animate": [
+     "follow",
+     "motes"
+    ]
+   },
+   "render_controllers": [
+    {
+     "controller.render.shear_veil": "variable.is_inside"
+    }
+   ]
+  }
+ }
+}

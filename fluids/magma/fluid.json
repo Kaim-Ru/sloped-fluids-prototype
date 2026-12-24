@@ -3,10 +3,20 @@
   "name": { "en_US": "Magma", "ja_JP": "マグマ" },
   "flow": { "ticks": 10, "range": 3, "isRenewable": false, "push": 0.5 },
   "ticksPerFrame": 4,
+  "stillTicksPerFrame": 10,
   "fog": { "color": "#aa3300", "start": 0, "end": 3 },
   "veil": { "from": 0.95, "to": 0.5, "seconds": 5 },
   "light": 15,
   "extinguishesFire": false,
+  "effects": {
+    "like": "lava",
+    "splashColor": "picture",
+    "enter": { "sound": "bucket.empty_lava", "pitch": [0.7, 0.9], "particles": ["splash"] },
+    "leave": { "sound": "bucket.fill_lava", "volume": 0.6, "pitch": [0.7, 0.9], "particles": ["splash"] },
+    "move": { "sound": "random.swim", "volume": 0.4, "pitch": [0.4, 0.7], "blocks": 1.67 },
+    "insideAtTimes": { "sound": "liquid.lava", "volume": 0.6, "pitch": [0.5, 0.7], "seconds": 4 },
+    "motes": { "color": "#ffb040", "count": 40, "size": 0.03 }
+  },
   "reactions": [
     {
       "touching": "shear:fluid",

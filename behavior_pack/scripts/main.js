@@ -1,7 +1,9 @@
 import { system, world } from "@minecraft/server";
 import "./clear-sample.js";
 import "./demo.js";
+import "./fluid-pools.js";
 import "./race.js";
+import "./ambience.js";
 import "./bucket.js";
 import "./drift.js";
 import "./swim.js";

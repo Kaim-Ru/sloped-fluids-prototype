@@ -4,7 +4,13 @@
     1,
     0
   ],
+  "shear:end_portal": {
+    "sound": "shear_silent"
+  },
   "shear:magma": {
+    "sound": "shear_silent"
+  },
+  "shear:nether_portal": {
     "sound": "shear_silent"
   },
   "shear:fluid": {

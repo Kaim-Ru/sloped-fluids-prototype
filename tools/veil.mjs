@@ -10,10 +10,15 @@ const REACH = 2;
 /** The picture has a column for each strength. The box shows one of them at a time. */
 const COLUMNS = 64;
 const VISIBLE = "shear:visible";
+/** How high the surface above the player is, in the world. */
+const SURFACE = "shear:surface";
+/** Not a whole number, or the game would not take it for a property of the type "float". */
+const HIGHEST = 2000.5;
 
 export const toVeilId = (id) => `${id}_veil`;
 const GEOMETRY_ID = "geometry.shear.veil";
 const FOLLOW_ID = "animation.shear.veil.follow";
+const MOTES_ID = "controller.animation.shear.veil_motes";
 const CONTROLLER_ID = "controller.render.shear_veil";
 
 const makeEntity = ({ id }) => ({
@@ -26,6 +31,7 @@ const makeEntity = ({ id }) => ({
       // Only the player it belongs to gets to see it
       properties: {
         [VISIBLE]: { type: "bool", default: false, client_sync: true },
+        [SURFACE]: { type: "float", range: [-HIGHEST, HIGHEST], default: -HIGHEST, client_sync: true },
       },
     },
     components: {
@@ -44,11 +50,20 @@ const makeEntity = ({ id }) => ({
   },
 });
 
+const CAMERA_HEIGHT = "query.position(1) - query.distance_from_camera * math.sin(query.rotation_to_camera(0))";
+const IS_INSIDE = "variable.is_inside";
 /** From 0 to 1, how far the box is on the way from its first strength to the last. */
 const getProgress = ({ seconds }) =>
-  seconds > 0 ? `math.min(query.life_time / ${seconds}, 1.0)` : "1.0";
+  seconds > 0 ? `math.min((query.life_time - variable.entered_at) / ${seconds}, 1.0)` : "1.0";
 
-const makeClientEntity = ({ id, key, veil }) => ({
+/** Whether the camera is below the surface, and since when. */
+const makeCameraCheck = (veil) => [
+  `${IS_INSIDE} = query.property('${VISIBLE}') && (${CAMERA_HEIGHT} < query.property('${SURFACE}'));`,
+  `variable.entered_at = ${IS_INSIDE} ? variable.entered_at : query.life_time;`,
+  `variable.progress = ${getProgress(veil)};`,
+];
+
+const makeClientEntity = ({ id, key, veil, effects }) => ({
   format_version: "1.10.0",
   "minecraft:client_entity": {
     description: {
@@ -56,12 +71,14 @@ const makeClientEntity = ({ id, key, veil }) => ({
       materials: { default: "shear_veil" },
       textures: { default: `textures/entity/fluids/${key}_veil` },
       geometry: { default: GEOMETRY_ID },
-      animations: { follow: FOLLOW_ID },
+      animations: { follow: FOLLOW_ID, ...(effects.motes && { motes: MOTES_ID }) },
+      ...(effects.motes && { particle_effects: { motes: `${id}_motes` } }),
       scripts: {
-        pre_animation: [`variable.progress = ${getProgress(veil)};`],
-        animate: ["follow"],
+        initialize: [`${IS_INSIDE} = 0.0;`, "variable.entered_at = 0.0;"],
+        pre_animation: makeCameraCheck(veil),
+        animate: ["follow", ...(effects.motes ? ["motes"] : [])],
       },
-      render_controllers: [{ [CONTROLLER_ID]: `query.property('${VISIBLE}')` }],
+      render_controllers: [{ [CONTROLLER_ID]: IS_INSIDE }],
     },
   },
 });
@@ -129,6 +146,19 @@ export const SHARED_VEIL = {
     format_version: "1.8.0",
     animations: {
       [FOLLOW_ID]: { loop: true, bones: { veil: { position: FOLLOW } } },
+    },
+  },
+  // The motes that drift in the fluid, only for the player that the entity belongs to
+  "resource_pack/animation_controllers/fluids/veil.json": {
+    format_version: "1.10.0",
+    animation_controllers: {
+      [MOTES_ID]: {
+        initial_state: "hidden",
+        states: {
+          hidden: { transitions: [{ drifting: IS_INSIDE }] },
+          drifting: { particle_effects: [{ effect: "motes" }], transitions: [{ hidden: `!${IS_INSIDE}` }] },
+        },
+      },
     },
   },
   "resource_pack/render_controllers/fluids/veil.json": {

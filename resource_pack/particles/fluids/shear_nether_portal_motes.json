@@ -1,0 +1,68 @@
+{
+ "format_version": "1.10.0",
+ "particle_effect": {
+  "description": {
+   "identifier": "shear:nether_portal_motes",
+   "basic_render_parameters": {
+    "material": "particles_alpha",
+    "texture": "textures/particle/shear_fluid"
+   }
+  },
+  "components": {
+   "minecraft:emitter_rate_steady": {
+    "spawn_rate": 15,
+    "max_particles": 60
+   },
+   "minecraft:emitter_lifetime_looping": {
+    "active_time": 4
+   },
+   "minecraft:emitter_shape_box": {
+    "half_dimensions": [
+     6,
+     6,
+     6
+    ],
+    "direction": [
+     "math.random(-1, 1)",
+     "math.random(-1, 1)",
+     "math.random(-1, 1)"
+    ]
+   },
+   "minecraft:particle_initial_speed": 0.1,
+   "minecraft:particle_lifetime_expression": {
+    "max_lifetime": 4
+   },
+   "minecraft:particle_motion_dynamic": {},
+   "minecraft:particle_expire_if_not_in_blocks": [
+    "shear:nether_portal"
+   ],
+   "minecraft:particle_appearance_billboard": {
+    "size": [
+     0.03,
+     0.03
+    ],
+    "facing_camera_mode": "lookat_xyz",
+    "uv": {
+     "texture_width": 32,
+     "texture_height": 32,
+     "uv": [
+      2,
+      10
+     ],
+     "uv_size": [
+      4,
+      4
+     ]
+    }
+   },
+   "minecraft:particle_appearance_tinting": {
+    "color": [
+     0.855,
+     0.471,
+     0.914,
+     "math.sin(180 * variable.particle_age / variable.particle_lifetime)"
+    ]
+   }
+  }
+ }
+}

@@ -50,10 +50,12 @@ function buildPool(dimension, corner, { walls, getRimHeight = () => 1 }) {
   }
 }
 
-function findProblem(dimension, area) {
+/** Why nothing can be built in an area, if so. */
+export function findProblem(dimension, area) {
   try {
     if (dimension.containsBlock(area, { excludeTypes: ["minecraft:air"] }, false)) {
-      return "This needs an empty area: 52 blocks east-west, 62 north-south, 7 high. Try a wide, flat place.";
+      const { x, y, z } = area.getSpan();
+      return `This needs an empty area: ${x} blocks east-west, ${z} north-south, ${y} high. Try a wide, flat place.`;
     }
   } catch (error) {
     if (!(error instanceof UnloadedChunksError)) {

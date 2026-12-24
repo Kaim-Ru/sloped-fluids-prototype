@@ -1,4 +1,8 @@
+tile.shear:end_portal.name=Liquid End Portal
+item.shear:end_portal_bucket.name=Bucket of Liquid End Portal
 tile.shear:magma.name=Magma
 item.shear:magma_bucket.name=Bucket of Magma
+tile.shear:nether_portal.name=Liquid Nether Portal
+item.shear:nether_portal_bucket.name=Bucket of Liquid Nether Portal
 tile.shear:fluid.name=Sheared Fluid
 item.shear:fluid_bucket.name=Bucket of Sheared Fluid

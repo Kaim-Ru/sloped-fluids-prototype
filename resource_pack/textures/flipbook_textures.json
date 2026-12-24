@@ -265,6 +265,301 @@
   "ticks_per_frame": 2
  },
  {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_still",
+  "atlas_tile": "shear_end_portal_one_still",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_still_sw",
+  "atlas_tile": "shear_end_portal_one_still_sw",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_still_ne",
+  "atlas_tile": "shear_end_portal_one_still_ne",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_still_se",
+  "atlas_tile": "shear_end_portal_one_still_se",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_still_nw",
+  "atlas_tile": "shear_end_portal_one_still_nw",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_flow",
+  "atlas_tile": "shear_end_portal_one_flow",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_flow_sw",
+  "atlas_tile": "shear_end_portal_one_flow_sw",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_flow_ne",
+  "atlas_tile": "shear_end_portal_one_flow_ne",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_flow_se",
+  "atlas_tile": "shear_end_portal_one_flow_se",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_flow_nw",
+  "atlas_tile": "shear_end_portal_one_flow_nw",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_side_light",
+  "atlas_tile": "shear_end_portal_one_side_light",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant1_right_light",
+  "atlas_tile": "shear_end_portal_one_slant1_right_light",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant1_left_light",
+  "atlas_tile": "shear_end_portal_one_slant1_left_light",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant2_right_light",
+  "atlas_tile": "shear_end_portal_one_slant2_right_light",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant2_left_light",
+  "atlas_tile": "shear_end_portal_one_slant2_left_light",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant3_right_light",
+  "atlas_tile": "shear_end_portal_one_slant3_right_light",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant3_left_light",
+  "atlas_tile": "shear_end_portal_one_slant3_left_light",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant4_right_light",
+  "atlas_tile": "shear_end_portal_one_slant4_right_light",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant4_left_light",
+  "atlas_tile": "shear_end_portal_one_slant4_left_light",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant5_right_light",
+  "atlas_tile": "shear_end_portal_one_slant5_right_light",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant5_left_light",
+  "atlas_tile": "shear_end_portal_one_slant5_left_light",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant6_right_light",
+  "atlas_tile": "shear_end_portal_one_slant6_right_light",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant6_left_light",
+  "atlas_tile": "shear_end_portal_one_slant6_left_light",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant7_right_light",
+  "atlas_tile": "shear_end_portal_one_slant7_right_light",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant7_left_light",
+  "atlas_tile": "shear_end_portal_one_slant7_left_light",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant8_right_light",
+  "atlas_tile": "shear_end_portal_one_slant8_right_light",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant8_left_light",
+  "atlas_tile": "shear_end_portal_one_slant8_left_light",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_side_dark",
+  "atlas_tile": "shear_end_portal_one_side_dark",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant1_right_dark",
+  "atlas_tile": "shear_end_portal_one_slant1_right_dark",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant1_left_dark",
+  "atlas_tile": "shear_end_portal_one_slant1_left_dark",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant2_right_dark",
+  "atlas_tile": "shear_end_portal_one_slant2_right_dark",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant2_left_dark",
+  "atlas_tile": "shear_end_portal_one_slant2_left_dark",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant3_right_dark",
+  "atlas_tile": "shear_end_portal_one_slant3_right_dark",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant3_left_dark",
+  "atlas_tile": "shear_end_portal_one_slant3_left_dark",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant4_right_dark",
+  "atlas_tile": "shear_end_portal_one_slant4_right_dark",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant4_left_dark",
+  "atlas_tile": "shear_end_portal_one_slant4_left_dark",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant5_right_dark",
+  "atlas_tile": "shear_end_portal_one_slant5_right_dark",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant5_left_dark",
+  "atlas_tile": "shear_end_portal_one_slant5_left_dark",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant6_right_dark",
+  "atlas_tile": "shear_end_portal_one_slant6_right_dark",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant6_left_dark",
+  "atlas_tile": "shear_end_portal_one_slant6_left_dark",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant7_right_dark",
+  "atlas_tile": "shear_end_portal_one_slant7_right_dark",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant7_left_dark",
+  "atlas_tile": "shear_end_portal_one_slant7_left_dark",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant8_right_dark",
+  "atlas_tile": "shear_end_portal_one_slant8_right_dark",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_one_slant8_left_dark",
+  "atlas_tile": "shear_end_portal_one_slant8_left_dark",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_drawn64_to_east",
+  "atlas_tile": "shear_end_portal_drawn64_to_east",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_drawn64_to_east_sw",
+  "atlas_tile": "shear_end_portal_drawn64_to_east_sw",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_drawn64_to_east_ne",
+  "atlas_tile": "shear_end_portal_drawn64_to_east_ne",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_drawn64_to_east_se",
+  "atlas_tile": "shear_end_portal_drawn64_to_east_se",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_drawn64_to_east_nw",
+  "atlas_tile": "shear_end_portal_drawn64_to_east_nw",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_drawn64_to_west",
+  "atlas_tile": "shear_end_portal_drawn64_to_west",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_drawn64_to_west_sw",
+  "atlas_tile": "shear_end_portal_drawn64_to_west_sw",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_drawn64_to_west_ne",
+  "atlas_tile": "shear_end_portal_drawn64_to_west_ne",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_drawn64_to_west_se",
+  "atlas_tile": "shear_end_portal_drawn64_to_west_se",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_end_portal/shear_end_portal_drawn64_to_west_nw",
+  "atlas_tile": "shear_end_portal_drawn64_to_west_nw",
+  "ticks_per_frame": 4
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_magma/shear_magma_one_still",
+  "atlas_tile": "shear_magma_one_still",
+  "ticks_per_frame": 10
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_magma/shear_magma_one_still_sw",
+  "atlas_tile": "shear_magma_one_still_sw",
+  "ticks_per_frame": 10
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_magma/shear_magma_one_still_ne",
+  "atlas_tile": "shear_magma_one_still_ne",
+  "ticks_per_frame": 10
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_magma/shear_magma_one_still_se",
+  "atlas_tile": "shear_magma_one_still_se",
+  "ticks_per_frame": 10
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_magma/shear_magma_one_still_nw",
+  "atlas_tile": "shear_magma_one_still_nw",
+  "ticks_per_frame": 10
+ },
+ {
   "flipbook_texture": "textures/fluids/shear_magma/shear_magma_one_flow",
   "atlas_tile": "shear_magma_one_flow",
   "ticks_per_frame": 4
@@ -510,6 +805,311 @@
   "ticks_per_frame": 4
  },
  {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_still",
+  "atlas_tile": "shear_nether_portal_one_still",
+  "ticks_per_frame": 2
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_still_sw",
+  "atlas_tile": "shear_nether_portal_one_still_sw",
+  "ticks_per_frame": 2
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_still_ne",
+  "atlas_tile": "shear_nether_portal_one_still_ne",
+  "ticks_per_frame": 2
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_still_se",
+  "atlas_tile": "shear_nether_portal_one_still_se",
+  "ticks_per_frame": 2
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_still_nw",
+  "atlas_tile": "shear_nether_portal_one_still_nw",
+  "ticks_per_frame": 2
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_flow",
+  "atlas_tile": "shear_nether_portal_one_flow",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_flow_sw",
+  "atlas_tile": "shear_nether_portal_one_flow_sw",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_flow_ne",
+  "atlas_tile": "shear_nether_portal_one_flow_ne",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_flow_se",
+  "atlas_tile": "shear_nether_portal_one_flow_se",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_flow_nw",
+  "atlas_tile": "shear_nether_portal_one_flow_nw",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_side_light",
+  "atlas_tile": "shear_nether_portal_one_side_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant1_right_light",
+  "atlas_tile": "shear_nether_portal_one_slant1_right_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant1_left_light",
+  "atlas_tile": "shear_nether_portal_one_slant1_left_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant2_right_light",
+  "atlas_tile": "shear_nether_portal_one_slant2_right_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant2_left_light",
+  "atlas_tile": "shear_nether_portal_one_slant2_left_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant3_right_light",
+  "atlas_tile": "shear_nether_portal_one_slant3_right_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant3_left_light",
+  "atlas_tile": "shear_nether_portal_one_slant3_left_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant4_right_light",
+  "atlas_tile": "shear_nether_portal_one_slant4_right_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant4_left_light",
+  "atlas_tile": "shear_nether_portal_one_slant4_left_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant5_right_light",
+  "atlas_tile": "shear_nether_portal_one_slant5_right_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant5_left_light",
+  "atlas_tile": "shear_nether_portal_one_slant5_left_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant6_right_light",
+  "atlas_tile": "shear_nether_portal_one_slant6_right_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant6_left_light",
+  "atlas_tile": "shear_nether_portal_one_slant6_left_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant7_right_light",
+  "atlas_tile": "shear_nether_portal_one_slant7_right_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant7_left_light",
+  "atlas_tile": "shear_nether_portal_one_slant7_left_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant8_right_light",
+  "atlas_tile": "shear_nether_portal_one_slant8_right_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant8_left_light",
+  "atlas_tile": "shear_nether_portal_one_slant8_left_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_floor_light",
+  "atlas_tile": "shear_nether_portal_one_floor_light",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_side_dark",
+  "atlas_tile": "shear_nether_portal_one_side_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant1_right_dark",
+  "atlas_tile": "shear_nether_portal_one_slant1_right_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant1_left_dark",
+  "atlas_tile": "shear_nether_portal_one_slant1_left_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant2_right_dark",
+  "atlas_tile": "shear_nether_portal_one_slant2_right_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant2_left_dark",
+  "atlas_tile": "shear_nether_portal_one_slant2_left_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant3_right_dark",
+  "atlas_tile": "shear_nether_portal_one_slant3_right_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant3_left_dark",
+  "atlas_tile": "shear_nether_portal_one_slant3_left_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant4_right_dark",
+  "atlas_tile": "shear_nether_portal_one_slant4_right_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant4_left_dark",
+  "atlas_tile": "shear_nether_portal_one_slant4_left_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant5_right_dark",
+  "atlas_tile": "shear_nether_portal_one_slant5_right_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant5_left_dark",
+  "atlas_tile": "shear_nether_portal_one_slant5_left_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant6_right_dark",
+  "atlas_tile": "shear_nether_portal_one_slant6_right_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant6_left_dark",
+  "atlas_tile": "shear_nether_portal_one_slant6_left_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant7_right_dark",
+  "atlas_tile": "shear_nether_portal_one_slant7_right_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant7_left_dark",
+  "atlas_tile": "shear_nether_portal_one_slant7_left_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant8_right_dark",
+  "atlas_tile": "shear_nether_portal_one_slant8_right_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_slant8_left_dark",
+  "atlas_tile": "shear_nether_portal_one_slant8_left_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_floor_dark",
+  "atlas_tile": "shear_nether_portal_one_floor_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_drawn64_to_east",
+  "atlas_tile": "shear_nether_portal_drawn64_to_east",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_drawn64_to_east_sw",
+  "atlas_tile": "shear_nether_portal_drawn64_to_east_sw",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_drawn64_to_east_ne",
+  "atlas_tile": "shear_nether_portal_drawn64_to_east_ne",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_drawn64_to_east_se",
+  "atlas_tile": "shear_nether_portal_drawn64_to_east_se",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_drawn64_to_east_nw",
+  "atlas_tile": "shear_nether_portal_drawn64_to_east_nw",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_drawn64_to_west",
+  "atlas_tile": "shear_nether_portal_drawn64_to_west",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_drawn64_to_west_sw",
+  "atlas_tile": "shear_nether_portal_drawn64_to_west_sw",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_drawn64_to_west_ne",
+  "atlas_tile": "shear_nether_portal_drawn64_to_west_ne",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_drawn64_to_west_se",
+  "atlas_tile": "shear_nether_portal_drawn64_to_west_se",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_drawn64_to_west_nw",
+  "atlas_tile": "shear_nether_portal_drawn64_to_west_nw",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_fluid/shear_fluid_one_still",
+  "atlas_tile": "shear_fluid_one_still",
+  "ticks_per_frame": 2
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_fluid/shear_fluid_one_still_sw",
+  "atlas_tile": "shear_fluid_one_still_sw",
+  "ticks_per_frame": 2
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_fluid/shear_fluid_one_still_ne",
+  "atlas_tile": "shear_fluid_one_still_ne",
+  "ticks_per_frame": 2
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_fluid/shear_fluid_one_still_se",
+  "atlas_tile": "shear_fluid_one_still_se",
+  "ticks_per_frame": 2
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_fluid/shear_fluid_one_still_nw",
+  "atlas_tile": "shear_fluid_one_still_nw",
+  "ticks_per_frame": 2
+ },
+ {
   "flipbook_texture": "textures/fluids/shear_fluid/shear_fluid_one_flow",
   "atlas_tile": "shear_fluid_one_flow",
   "ticks_per_frame": 2
@@ -620,6 +1220,11 @@
   "ticks_per_frame": 2
  },
  {
+  "flipbook_texture": "textures/fluids/shear_fluid/shear_fluid_one_floor_light",
+  "atlas_tile": "shear_fluid_one_floor_light",
+  "ticks_per_frame": 2
+ },
+ {
   "flipbook_texture": "textures/fluids/shear_fluid/shear_fluid_one_side_dark",
   "atlas_tile": "shear_fluid_one_side_dark",
   "ticks_per_frame": 2
@@ -702,6 +1307,11 @@
  {
   "flipbook_texture": "textures/fluids/shear_fluid/shear_fluid_one_slant8_left_dark",
   "atlas_tile": "shear_fluid_one_slant8_left_dark",
+  "ticks_per_frame": 2
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_fluid/shear_fluid_one_floor_dark",
+  "atlas_tile": "shear_fluid_one_floor_dark",
   "ticks_per_frame": 2
  },
  {

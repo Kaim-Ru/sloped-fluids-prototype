@@ -2,8 +2,14 @@
  "resource_pack_name": "shear",
  "texture_name": "atlas.items",
  "texture_data": {
+  "shear_end_portal_bucket": {
+   "textures": "textures/items/fluids/shear_end_portal_bucket"
+  },
   "shear_magma_bucket": {
    "textures": "textures/items/fluids/shear_magma_bucket"
+  },
+  "shear_nether_portal_bucket": {
+   "textures": "textures/items/fluids/shear_nether_portal_bucket"
   },
   "shear_fluid_bucket": {
    "textures": "textures/items/fluids/shear_fluid_bucket"

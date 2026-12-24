@@ -1,0 +1,29 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.shear.veil_motes": {
+   "initial_state": "hidden",
+   "states": {
+    "hidden": {
+     "transitions": [
+      {
+       "drifting": "variable.is_inside"
+      }
+     ]
+    },
+    "drifting": {
+     "particle_effects": [
+      {
+       "effect": "motes"
+      }
+     ],
+     "transitions": [
+      {
+       "hidden": "!variable.is_inside"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

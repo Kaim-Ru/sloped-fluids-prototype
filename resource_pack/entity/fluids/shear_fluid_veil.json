@@ -13,19 +13,30 @@
     "default": "geometry.shear.veil"
    },
    "animations": {
-    "follow": "animation.shear.veil.follow"
+    "follow": "animation.shear.veil.follow",
+    "motes": "controller.animation.shear.veil_motes"
+   },
+   "particle_effects": {
+    "motes": "shear:fluid_motes"
    },
    "scripts": {
+    "initialize": [
+     "variable.is_inside = 0.0;",
+     "variable.entered_at = 0.0;"
+    ],
     "pre_animation": [
-     "variable.progress = math.min(query.life_time / 5, 1.0);"
+     "variable.is_inside = query.property('shear:visible') && (query.position(1) - query.distance_from_camera * math.sin(query.rotation_to_camera(0)) < query.property('shear:surface'));",
+     "variable.entered_at = variable.is_inside ? variable.entered_at : query.life_time;",
+     "variable.progress = math.min((query.life_time - variable.entered_at) / 5, 1.0);"
     ],
     "animate": [
-     "follow"
+     "follow",
+     "motes"
     ]
    },
    "render_controllers": [
     {
-     "controller.render.shear_veil": "query.property('shear:visible')"
+     "controller.render.shear_veil": "variable.is_inside"
     }
    ]
   }

@@ -39,6 +39,23 @@ export function getFlowingSlant(end, height) {
   return { band: name, longestBand, wedge: { uv: [0, PICTURE_SIZE], uv_size: [PICTURE_SIZE, -height], name } };
 }
 
+/**
+ * What can be seen through has no room for a mistake at the floor: two faces on top of each other
+ * are darker, and a gap is lighter. The leaning pixels of a slant cannot end in a straight line,
+ * so they end above the floor. This picture has exactly what is then open, for every slant in a
+ * row of its own. Only these few pixels are so fine that they stop moving after 2 blocks.
+ */
+const FLOOR_SIZE = 128;
+const FLOOR_NAME = "floor";
+export const CLEAR_SLANT_NAMES = [...SLANT_NAMES, FLOOR_NAME];
+
+/** Like `getFlowingSlant`, for what can be seen through. */
+export function getClearSlant(end, height) {
+  const slant = getFlowingSlant(end, height);
+  const row = SLANT_NAMES.indexOf(slant.band) * FLOOR_ROW;
+  return { ...slant, floor: { uv: [0, row + FLOOR_ROW], uv_size: [PICTURE_SIZE, -FLOOR_ROW], name: FLOOR_NAME } };
+}
+
 /** A picture has a size, a number of frames and `getColor(x, y, frame)`. It repeats on all sides. */
 export function readPicture(path) {
   const { width, height, getPixel } = readPng(path);
@@ -52,6 +69,34 @@ const turnUpsideDown = ({ size, frames, getColor }) => ({ size, frames, getColor
 const animate = (picture) => (picture.frames > 1
   ? picture
   : { size: picture.size, frames: picture.size, getColor: (x, y, frame) => picture.getColor(x, y + frame) });
+
+/** As many as vanilla water has. */
+const SHIMMER_FRAMES = 32;
+/** How much stronger and weaker the pattern gets. */
+const SHIMMER_STRENGTH = 0.6;
+
+/**
+ * Lets a single frame shimmer. As in vanilla, nothing moves where nothing flows: the pattern stays
+ * in its place and gets stronger and weaker, not everywhere at the same time. At its strongest,
+ * light places may turn white and dark ones black, which makes magma glow.
+ */
+function shimmer(picture) {
+  if (picture.frames > 1) return picture;
+  const { size, getColor } = picture;
+  const mean = getMeanColor(picture);
+  const wave = (turns) => Math.sin(2 * Math.PI * turns);
+  return {
+    size,
+    frames: SHIMMER_FRAMES,
+    getColor: (x, y, frame) => {
+      // Whole waves across the picture, so that it goes on in the next block
+      const delay = (wave(x / size) + wave(y / size)) / 4;
+      const contrast = 1 + SHIMMER_STRENGTH * wave(frame / SHIMMER_FRAMES + delay);
+      return getColor(x, y).map((value, channel) =>
+        Math.round(Math.min(Math.max(mean[channel] + (value - mean[channel]) * contrast, 0), 255)));
+    },
+  };
+}
 
 /** Scales a picture. Each pixel gets the mean of what it covers, so that thin lines do not get lost. */
 function resize({ size, frames, getColor }, newSize) {
@@ -86,6 +131,10 @@ function listColors({ size, frames, getColor }) {
   return Array.from({ length: size * size * frames }, (_, index) => getColor(index % size, Math.floor(index / size) % size, Math.floor(index / size ** 2)));
 }
 
+const getMeanColor = (picture) => {
+  const colors = listColors(picture);
+  return [0, 1, 2, 3].map((channel) => colors.reduce((sum, color) => sum + color[channel], 0) / colors.length);
+};
 const getMedian = (values) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)];
 const getMedianColor = (picture) => {
   const colors = listColors(picture);
@@ -104,40 +153,56 @@ const paintPicture = ({ size, getColor }, hidden) => (x, y, frame) => {
 
 const dimColor = ([red, green, blue, alpha], brightness) => [...dim([red, green, blue], brightness), alpha];
 
-/** How much of a pixel lies above the line where the cell below starts. */
-const PLACES = [0.125, 0.375, 0.625, 0.875];
-function getPartInCell(x, y, getRise) {
-  const toBlock = (position) => (position / SLANT_SIZE) * PICTURE_SIZE;
-  const isInside = (dx, dy) => PICTURE_SIZE - toBlock(y + dy) <= getRise(toBlock(x + dx));
-  return PLACES.flatMap((dx) => PLACES.map((dy) => isInside(dx, dy))).filter(Boolean).length / PLACES.length ** 2;
-}
+/** How much higher the surface is than at the lower end, in pixels of the block. */
+const getRise = (rise, end, across) => (rise * STEP_PIXELS * (end === "right" ? across : PICTURE_SIZE - across)) / PICTURE_SIZE;
+const fromSlant = (position) => (position / SLANT_SIZE) * PICTURE_SIZE;
+
+/** How high the lowest corner of a pixel in the triangle lies above the floor of the cell. */
+const getLowestCorner = (rise, end, x, y) =>
+  fromSlant(y) - PICTURE_SIZE + Math.min(...[x, x + 1].map((position) => getRise(rise, end, fromSlant(position))));
 
 /**
- * An opaque pixel cannot be there in part, so those that reach below the floor are left out. The
- * model has a row of pixels behind them, see `floorRow`. Whatever lies on that row has its
- * colour, or the two would flicker.
+ * Pixels of the triangle that reach below the floor are left out. For what can be seen through,
+ * `paintFloor` fills the rest. Something opaque has a whole row of pixels behind it instead, see
+ * `floorRow`. Whatever lies on that row has its colour, or the two would flicker.
  */
 const paintSlant = ({ size, getColor }, rise, end, brightness, isWhole) => {
   const height = rise * STEP_PIXELS;
-  /** How much higher the surface is than at the lower end, in pixels of the block. */
-  const getRise = (across) => (height * (end === "right" ? across : PICTURE_SIZE - across)) / PICTURE_SIZE;
-  const toBlock = (position) => (position / SLANT_SIZE) * PICTURE_SIZE;
   const toPicture = (position) => Math.floor((position * size) / PICTURE_SIZE);
   return (x, y, frame) => {
-    const isInWedge = PICTURE_SIZE - toBlock(y + 1) < height;
-    /** Above the floor of the cell. */
-    const toHeight = (dx, dy) => toBlock(y + dy) + getRise(toBlock(x + dx)) - (isInWedge ? PICTURE_SIZE : 0);
-    const lowest = Math.min(toHeight(0, 0), toHeight(1, 0));
+    const isInWedge = PICTURE_SIZE - fromSlant(y + 1) < height;
+    // Above the floor of the cell. The band goes on where the picture starts again
+    const lowest = getLowestCorner(rise, end, x, y) + (isInWedge ? 0 : PICTURE_SIZE);
+    const middle = fromSlant(y + 0.5) + getRise(rise, end, fromSlant(x + 0.5)) - (isInWedge ? PICTURE_SIZE : 0);
     const isOnFloorRow = isWhole && lowest >= 0 && lowest < FLOOR_ROW;
-    const row = isOnFloorRow ? 0 : toPicture(toHeight(0.5, 0.5));
-    const [red, green, blue, alpha] = getColor(toPicture(toBlock(x + 0.5)), row, frame);
-    const part = isWhole ? Number(lowest >= 0) : getPartInCell(x, y, getRise);
-    return [...dim([red, green, blue], brightness), fadeAlpha(alpha, isInWedge ? part : 1)];
+    const [red, green, blue, alpha] = getColor(toPicture(fromSlant(x + 0.5)), isOnFloorRow ? 0 : toPicture(middle), frame);
+    return [...dim([red, green, blue], brightness), isInWedge && lowest < 0 ? 0 : alpha];
   };
 };
 
+/** Where in a pixel to look, to find out how much of it is open. */
+const PLACES = [0.125, 0.375, 0.625, 0.875];
+
+/** The rows of `getClearSlant`: what is below the surface, but not covered by the triangle. */
+function paintFloor({ size, getColor }, brightness) {
+  const toBlock = (position) => (position / FLOOR_SIZE) * PICTURE_SIZE;
+  const isOpen = (rise, end, across, height) => {
+    const depth = getRise(rise, end, across) - height;
+    const [x, y] = [across, PICTURE_SIZE - depth].map((position) => Math.floor((position * SLANT_SIZE) / PICTURE_SIZE));
+    return depth > 0 && getLowestCorner(rise, end, x, y) < 0;
+  };
+  const slants = RISES.flatMap((rise) => ENDS.map((end) => [rise, end]));
+  return (x, y, frame) => {
+    const slant = Math.floor(toBlock(y) / FLOOR_ROW);
+    const open = PLACES.flatMap((dx) => PLACES.map((dy) => isOpen(...slants[slant], toBlock(x + dx), toBlock(y + dy) - slant * FLOOR_ROW))).filter(Boolean);
+    const [red, green, blue, alpha] = getColor(Math.floor((x * size) / FLOOR_SIZE), 0, frame);
+    return [...dim([red, green, blue], brightness), fadeAlpha(alpha, open.length / PLACES.length ** 2)];
+  };
+}
+
 /** `still`, `flow` and maybe `diagonal` are pictures. Returns name, picture, frames and size of every texture. */
 export function makeFluidTextures({ still, flow, diagonal }) {
+  const resting = shimmer(still);
   const flowing = turnUpsideDown(flow);
   const turned = animate(diagonal ? turnUpsideDown(diagonal) : resize(flowing, Math.round((flow.size * DIAGONAL_PERIOD) / PICTURE_SIZE)));
   const straight = animate(flowing);
@@ -147,7 +212,7 @@ export function makeFluidTextures({ still, flow, diagonal }) {
   const getTurnedColor = (across, along, frame) => turned.getColor(Math.floor((across + 0.5) * detail), Math.floor(along * detail), frame);
 
   return [
-    ...withFolds("one_still", (_, hidden) => paintPicture(still, hidden), still),
+    ...withFolds("one_still", (_, hidden) => paintPicture(resting, hidden), resting).map((texture) => ({ ...texture, isStill: true })),
     ...withFolds("one_flow", (_, hidden) => paintPicture(straight, hidden), straight),
     ...Object.entries(BRIGHTNESS).flatMap(([shade, brightness]) => [
       { name: `one_side_${shade}`, paint: (...position) => dimColor(straight.getColor(...position), brightness), frames: straight.frames, size: straight.size },
@@ -157,6 +222,7 @@ export function makeFluidTextures({ still, flow, diagonal }) {
         frames: straight.frames,
         size: SLANT_SIZE,
       }))),
+      ...(isWhole ? [] : [{ name: `one_${FLOOR_NAME}_${shade}`, paint: paintFloor(straight, brightness), frames: straight.frames, size: FLOOR_SIZE }]),
     ]),
     ...["east", "west"].flatMap((side) => {
       const paint = paintDrawn(side === "east", DRAWN_SIZE, getTurnedColor);
@@ -167,6 +233,18 @@ export function makeFluidTextures({ still, flow, diagonal }) {
 export const isOpaque = (pictures) => pictures.every((picture) => listColors(picture).every(([, , , alpha]) => alpha === 255));
 
 const mix = (from, to, part) => from.map((value, channel) => Math.round(value + (to[channel] - value) * part));
+
+/** Colours of a picture from dark to light, each as often as it is in there. */
+export function getTypicalColors(picture, count) {
+  const colors = listColors(picture).sort((a, b) => getLight(a) - getLight(b));
+  return Array.from({ length: count }, (_, index) => colors[Math.floor(((index + 0.5) / count) * colors.length)].slice(0, 3));
+}
+
+/** The lightest colours of a picture, each once. */
+export function getLightColors(picture, count) {
+  const colors = new Map(listColors(picture).map((color) => [color.slice(0, 3).join(), color.slice(0, 3)]));
+  return [...colors.values()].sort((a, b) => getLight(b) - getLight(a)).slice(0, count);
+}
 
 /** Five colours for the fluid in a bucket, from dark to light. */
 export function getBucketColors({ still, flow }) {

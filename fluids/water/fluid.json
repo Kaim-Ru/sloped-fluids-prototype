@@ -8,5 +8,6 @@
   "veil": { "from": 0.8, "to": 0.2, "seconds": 5 },
   "light": 0,
   "extinguishesFire": true,
+  "effects": "water",
   "reactions": ["water"]
 }

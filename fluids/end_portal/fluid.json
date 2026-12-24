@@ -1,0 +1,21 @@
+{
+  "id": "shear:end_portal",
+  "name": { "en_US": "Liquid End Portal", "ja_JP": "液体エンドポータル" },
+  "flow": { "ticks": 15, "range": 4, "isRenewable": false, "push": 0.4 },
+  "ticksPerFrame": 4,
+  "stillTicksPerFrame": 4,
+  "fog": { "color": "#020511", "start": 0, "end": 12 },
+  "veil": { "from": 0.9, "to": 0.4, "seconds": 5 },
+  "light": 15,
+  "extinguishesFire": false,
+  "effects": {
+    "splashColor": "picture",
+    "enter": { "sound": "block.end_portal_frame.fill", "volume": 0.7, "pitch": [0.5, 0.7], "particles": ["splash", "wisp"] },
+    "leave": { "sound": "block.end_portal_frame.fill", "volume": 0.5, "pitch": [0.8, 1], "particles": ["splash"] },
+    "move": { "sound": "random.swim", "volumePerSpeed": 0.35, "pitch": [0.3, 0.5], "blocks": 1.67 },
+    "inside": null,
+    "insideAtTimes": { "sound": "respawn_anchor.ambient", "volume": 0.5, "pitch": [0.4, 0.6], "seconds": 10 },
+    "surroundings": [{ "at": "surface", "oneIn": 60, "particles": ["wisp"] }],
+    "motes": { "color": "#74fefd", "count": 120, "size": 0.03 }
+  }
+}

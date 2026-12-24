@@ -1,0 +1,22 @@
+{
+ "format_version": "1.16.100",
+ "minecraft:fog_settings": {
+  "description": {
+   "identifier": "shear:nether_portal_leaving"
+  },
+  "distance": {
+   "air": {
+    "fog_color": "#4a1e95",
+    "fog_start": 1500,
+    "fog_end": 1500,
+    "render_distance_type": "fixed"
+   },
+   "weather": {
+    "fog_color": "#4a1e95",
+    "fog_start": 1500,
+    "fog_end": 1500,
+    "render_distance_type": "fixed"
+   }
+  }
+ }
+}

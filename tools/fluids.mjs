@@ -2,7 +2,8 @@
 // of the settings.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { getBucketColors, isOpaque, makeFluidTextures, readPicture } from "./fluid-textures.mjs";
+import { getBucketColors, getLightColors, getTypicalColors, isOpaque, makeFluidTextures, readPicture } from "./fluid-textures.mjs";
+import { expandEffects } from "./effects.mjs";
 import { expandReactions } from "./reactions.mjs";
 
 const THINNEST_LEVEL = 7;
@@ -10,10 +11,12 @@ const BRIGHTEST = 15;
 const DEFAULTS = {
   flow: { ticks: 5, range: THINNEST_LEVEL, isRenewable: true, push: 1 },
   ticksPerFrame: 2,
+  stillTicksPerFrame: 2,
   fog: { color: "#256087", start: 0.4, end: 15 },
   veil: { from: 0.5, to: 0.2, seconds: 3 },
   light: 0,
   extinguishesFire: true,
+  effects: "water",
   reactions: [],
 };
 export const LANGUAGES = ["en_US", "ja_JP"];
@@ -29,6 +32,7 @@ const RULES = [
   [({ flow }) => isWhole(flow.range, 1, THINNEST_LEVEL), `"flow.range" has to be a whole number from 1 to ${THINNEST_LEVEL}`],
   [({ flow }) => isNumber(flow.push, 0), '"flow.push" has to be a number from 0'],
   [({ ticksPerFrame }) => isWhole(ticksPerFrame, 1), '"ticksPerFrame" has to be a whole number from 1'],
+  [({ stillTicksPerFrame }) => isWhole(stillTicksPerFrame, 1), '"stillTicksPerFrame" has to be a whole number from 1'],
   [({ fog }) => /^#[0-9a-f]{6}$/i.test(fog.color), '"fog.color" has to look like "#256087"'],
   [({ fog }) => isNumber(fog.start, 0) && isNumber(fog.end, 0) && fog.start < fog.end, '"fog.start" has to be a number from 0, and "fog.end" a larger one'],
   [({ veil }) => isShare(veil.from) && isShare(veil.to), '"veil.from" and "veil.to" have to be numbers from 0 to 1'],
@@ -55,7 +59,11 @@ function readSettings(path) {
   const settings = { ...DEFAULTS, ...given, ...groups };
   const broken = RULES.filter(([isRight]) => !isRight(settings)).map(([, message]) => message);
   if (broken.length > 0) throw new Error(`${path}: ${broken.join("; ")}`);
-  return { ...settings, reactions: expandReactions(settings.reactions) };
+  try {
+    return { ...settings, reactions: expandReactions(settings.reactions), effects: expandEffects(settings.effects) };
+  } catch (error) {
+    throw new Error(`${path}: ${error.message}`);
+  }
 }
 
 /** One name for all languages, or one for each. English stands in for those that are missing. */
@@ -79,6 +87,8 @@ function readFluid(folder) {
     textures: makeFluidTextures(pictures),
     isOpaque: isOpaque([pictures.still, pictures.flow]),
     bucketColors: getBucketColors(pictures),
+    typicalColors: getTypicalColors(pictures.still, 10),
+    lightColors: getLightColors(pictures.still, 3),
     bucketPicture: readIfThere("bucket.png"),
   };
 }

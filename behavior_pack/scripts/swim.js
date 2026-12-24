@@ -13,6 +13,7 @@ import {
   world,
 } from "@minecraft/server";
 import { findFluid } from "./inside.js";
+import { updateBody } from "./effects.js";
 import { updateFog } from "./fog.js";
 
 /** What the current adds to the speed on every tick. Afloat this leads to the 0.069 of water. */
@@ -239,8 +240,8 @@ function findFluidAround({ dimension, location }) {
   return above && { ...above, depth: above.depth + STEP_HEIGHT };
 }
 
-function movePlayer(player) {
-  const fluid = findFluidAround(player);
+function movePlayer(player, fluid) {
+  updateBody(player, fluid);
   if (fluid?.settings.extinguishesFire) player.extinguishFire();
   let swimmer = swimmers.get(player.id);
   if (fluid && !isMovedOtherwise(player)) {
@@ -254,8 +255,9 @@ function movePlayer(player) {
 
 system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
-    movePlayer(player);
-    updateFog(player);
+    const fluid = findFluidAround(player);
+    movePlayer(player, fluid);
+    updateFog(player, fluid);
   }
 });
 
