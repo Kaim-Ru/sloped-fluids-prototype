@@ -1,9 +1,13 @@
 // node tools/generate.mjs
-// Writes the models, the block, the culling rules and the shape table of both packs.
-import { mkdirSync, writeFileSync } from "node:fs";
+// Writes the models, the culling rules and the shape table that all fluids share, and the block,
+// the textures, the fogs and the bucket of every fluid in fluids/.
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { deflateSync, crc32 } from "node:zlib";
 import { findClearShapes, getClearTextures, makeClearBlock, makeClearGeometry, toShapeKey } from "./clear-sample.mjs";
+import { LANGUAGES, readFluids } from "./fluids.mjs";
+import { SLANT_NAMES, getFlowingSlant } from "./fluid-textures.mjs";
+import { makePng } from "./png.mjs";
+import { SHARED_VEIL, VEIL_PICTURE_SIZE, makeVeil, makeVeilPainter } from "./veil.mjs";
 import { STRETCH } from "./shape.mjs";
 import { SAMPLES, SHARE_SAMPLES } from "../behavior_pack/scripts/clear-scene.js";
 import { getLowest, makeSharedCullings, makeSharedMaterials, makeShareSample, placeAt, shareModels, turnMaterials } from "./shared-models.mjs";
@@ -13,7 +17,6 @@ const ROOT = join(import.meta.dirname, "..");
 const VALUES_PER_STATE = 16;
 const LEVELS = 9;
 const QUARTER_TURNS = [0, 1, 2, 3];
-const BLOCK = "shear:fluid";
 const CLEAR_CULLING = "shear:clear";
 
 const turnCorners = (corners, turns) => corners.map((_, index) => corners[(index + turns) % 4]);
@@ -103,6 +106,8 @@ function findHeights(shapes) {
   return starts.map(({ lowest, firstLook }, index) => ({ lowest, start: firstLook, end: starts[index + 1]?.firstLook }));
 }
 
+const toKey = (id) => id.replace(":", "_");
+
 const round = (value) => (typeof value === "number" ? Number(value.toFixed(6)) : value);
 
 function write(path, data, indent = 1) {
@@ -126,14 +131,15 @@ function placeFluidAt(lowest, turn) {
   return components;
 }
 
-function makeBlock(shapes, lookCount, geometries, textures) {
-  const materials = makeSharedMaterials(textures);
+function makeBlock({ id, key, light, textures, isOpaque }, shapes, lookCount, geometries) {
+  // Blended faces are drawn in an order that changes with the camera. What nobody can see through can do without
+  const materials = makeSharedMaterials(textures, { prefix: `${key}_`, renderMethod: isOpaque ? "alpha_test" : "blend", slants: SLANT_NAMES });
   const countTo = (length) => Array.from({ length }, (_, index) => index);
   return {
     format_version: "1.26.60",
     "minecraft:block": {
       description: {
-        identifier: BLOCK,
+        identifier: id,
         menu_category: { category: "nature" },
         states: {
           "shear:look_high": countTo(Math.ceil(lookCount / VALUES_PER_STATE ** 2)),
@@ -147,6 +153,7 @@ function makeBlock(shapes, lookCount, geometries, textures) {
         "minecraft:material_instances": materials(false),
         "minecraft:collision_box": false,
         "minecraft:light_dampening": 0,
+        ...(light > 0 && { "minecraft:light_emission": light }),
         "minecraft:selection_box": false,
         "minecraft:destructible_by_mining": false,
         "minecraft:destructible_by_explosion": { explosion_resistance: 100 },
@@ -155,7 +162,7 @@ function makeBlock(shapes, lookCount, geometries, textures) {
         "minecraft:movable": { movement_type: "popped" },
         "minecraft:precipitation_interactions": { precipitation_behavior: "obstruct_rain" },
         "minecraft:liquid_detection": { detection_rules: [{ liquid_type: "water", can_contain_liquid: false, on_liquid_touches: "blocking" }] },
-        "shear:flow": {},
+        "shear:flow": { fluid: id },
         ...placeFluidAt(shapes[0].lowest, 0),
       },
       permutations: [
@@ -192,33 +199,104 @@ const paintFlow = (x, y, frame) => {
   return x % 5 === 0 ? [58, 130, 200] : [48, 118, 190];
 };
 
-/** Square frames below each other. */
-function makeTexture(frames, paint, size = 16) {
-  const hasAlpha = paint(0, 0, 0).length === 4;
-  const chunk = (type, data) => {
-    const body = Buffer.concat([Buffer.from(type), data]);
-    const [length, sum] = [Buffer.alloc(4), Buffer.alloc(4)];
-    length.writeUInt32BE(data.length);
-    sum.writeUInt32BE(crc32(body));
-    return Buffer.concat([length, body, sum]);
+/** The shape of vanilla's water bucket. The digits are the fluid, from dark to light. */
+const BUCKET_PIXELS = [
+  "................",
+  ".....######.....",
+  "...##rrRRRR##...",
+  "..#r12433221r#..",
+  "..#1455435341#..",
+  "..###134431###..",
+  "..#LM######Dm#..",
+  "..#LLLLMMmDDm#..",
+  "..#LLWLMMmDDM#..",
+  "..#MLWLMMmDDM#..",
+  "..#DLWLMMmDDm#..",
+  "...#LLLMMmDm#...",
+  "...#MLLMmmDm#...",
+  "....#MLMmDm#....",
+  ".....######.....",
+  "................",
+];
+const BUCKET_COLORS = {
+  "#": [53, 53, 53, 255],
+  ".": [0, 0, 0, 0],
+  D: [114, 114, 114, 255],
+  L: [216, 216, 216, 255],
+  M: [168, 168, 168, 255],
+  R: [152, 152, 152, 255],
+  W: [255, 255, 255, 255],
+  m: [150, 150, 150, 255],
+  r: [120, 120, 120, 255],
+};
+const paintBucket = ({ bucketColors, bucketPicture }) => bucketPicture?.getColor ?? ((x, y) => {
+  const pixel = BUCKET_PIXELS[y][x];
+  return BUCKET_COLORS[pixel] ?? bucketColors[pixel - 1];
+});
+
+/** The game places the block. What happens to the bucket is in scripts/bucket.js. */
+const makeBucket = ({ id, bucket }) => ({
+  format_version: "1.21.90",
+  "minecraft:item": {
+    description: { identifier: bucket, menu_category: { category: "equipment" } },
+    components: {
+      "minecraft:icon": { textures: { default: toKey(bucket) } },
+      "minecraft:display_name": { value: `item.${bucket}.name` },
+      "minecraft:max_stack_size": 1,
+      "minecraft:block_placer": { block: id },
+    },
+  },
+});
+
+const readColor = (hex) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+const SKY = readColor("#78a7ff");
+/**
+ * The colour of the sky fades just as slowly as the distances change, and would dazzle. Colours
+ * have no extreme values, but this one is as far away as it gets, seen from the sky.
+ */
+const getRushColor = (color) => `#${readColor(color).map((value, channel) => (value > SKY[channel] ? "ff" : "00")).join("")}`;
+
+/**
+ * The block counts as air, so it is the fog of air. The game brings that in slowly, so there are
+ * extreme fogs to put on for a moment, see scripts/fog.js. The game does not accept a fog_end
+ * below 0.
+ */
+function makeFogs({ id, fog: { color, start, end } }) {
+  const fogs = {
+    inside: { fog_start: start, fog_end: end },
+    entering: { fog_start: -5000, fog_end: end, fog_color: getRushColor(color) },
+    leaving: { fog_start: 1500, fog_end: 1500 },
+    leaving_soon: { fog_start: 6000, fog_end: 6000 },
   };
-  const header = Buffer.from([0, 0, 0, 0, 0, 0, 0, 0, 8, hasAlpha ? 6 : 2, 0, 0, 0]);
-  header.writeUInt32BE(size, 0);
-  header.writeUInt32BE(size * frames, 4);
-  const rows = Array.from({ length: size * frames }, (_, y) => [0, ...Array.from({ length: size }, (_, x) => paint(x, y % size, Math.floor(y / size))).flat()]);
-  return Buffer.concat([
-    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
-    chunk("IHDR", header), chunk("IDAT", deflateSync(Buffer.from(rows.flat()))), chunk("IEND", Buffer.alloc(0)),
-  ]);
+  return Object.entries(fogs).map(([name, settings]) => {
+    const fog = { fog_color: color, ...settings, render_distance_type: "fixed" };
+    return {
+      name,
+      data: {
+        format_version: "1.16.100",
+        "minecraft:fog_settings": { description: { identifier: `${id}_${name}` }, distance: { air: fog, weather: fog } },
+      },
+    };
+  });
 }
 
+/** What the scripts have to know about a fluid. */
+const toScriptSettings = ({ id, bucket, flow, isOpaque, extinguishesFire, reactions }) => ({ id, bucket, ...flow, hasVeil: isOpaque, extinguishesFire, reactions });
+
 const TICKS_PER_FRAME = 2;
-const textures = getClearTextures(paintFlow, paintStill).map((texture) => ({ ...texture, file: `shear_clear_${texture.name}` }));
+const fluids = readFluids(join(ROOT, "fluids"));
+const clearTextures = getClearTextures(paintFlow, paintStill);
+/** Every texture of a block with its file. */
+const textures = [
+  ...clearTextures.map((texture) => ({ ...texture, file: `shear_clear_${texture.name}`, folder: "textures/blocks", ticksPerFrame: TICKS_PER_FRAME })),
+  ...fluids.flatMap(({ key, ticksPerFrame, textures }) => textures.map((texture) => ({ ...texture, file: `${key}_${texture.name}`, folder: `textures/fluids/${key}`, ticksPerFrame }))),
+];
 
 const shapes = findShapes();
 const lookCount = numberLooks(shapes);
-const { geometries, components: geometryComponents } = shareModels("fluid", shapes);
-console.log(`${shapes.length} shapes, ${lookCount} looks, ${geometries.length} models`);
+/** What can be seen through and what cannot differ in their sides. */
+const [clearModels, opaqueModels] = [false, true].map((isOpaque) => shareModels(isOpaque ? "opaque_fluid" : "fluid", shapes, { getSlant: getFlowingSlant, isOpaque }));
+console.log(`${shapes.length} shapes, ${lookCount} looks, ${clearModels.geometries.length} models`);
 const RESOURCE_UUID = "5d1c3a5e-0f0b-4f55-9a51-6c1f0f5e7a02";
 write("behavior_pack/manifest.json", makeManifest("Sheared Fluid Test", "5d1c3a5e-0f0b-4f55-9a51-6c1f0f5e7a01", [
   { type: "data", uuid: "5d1c3a5e-0f0b-4f55-9a51-6c1f0f5e7a03" },
@@ -227,53 +305,54 @@ write("behavior_pack/manifest.json", makeManifest("Sheared Fluid Test", "5d1c3a5
 write("resource_pack/manifest.json", makeManifest("Sheared Fluid Test Resources", RESOURCE_UUID, [
   { type: "resources", uuid: "5d1c3a5e-0f0b-4f55-9a51-6c1f0f5e7a05" },
 ], undefined));
-write("behavior_pack/blocks/fluid.json", makeBlock(shapes, lookCount, geometryComponents, textures));
+// Or what belongs to a fluid that is no longer there would stay
+for (const folder of ["behavior_pack/blocks/fluids", "behavior_pack/items/fluids", "behavior_pack/entities/fluids", "resource_pack/entity/fluids", "resource_pack/models/entity/fluids", "resource_pack/textures/entity/fluids", "resource_pack/fogs/fluids", "resource_pack/textures/fluids", "resource_pack/textures/items/fluids"]) {
+  rmSync(join(ROOT, folder), { recursive: true, force: true });
+}
+for (const fluid of fluids) {
+  const { key, bucket, bucketPicture } = fluid;
+  write(`behavior_pack/blocks/fluids/${key}.json`, makeBlock(fluid, shapes, lookCount, (fluid.isOpaque ? opaqueModels : clearModels).components));
+  write(`behavior_pack/items/fluids/${toKey(bucket)}.json`, makeBucket(fluid));
+  write(`resource_pack/textures/items/fluids/${toKey(bucket)}.png`, makePng(1, paintBucket(fluid), bucketPicture?.size));
+  if (fluid.isOpaque) {
+    for (const [path, data] of Object.entries(makeVeil(fluid))) write(path, data);
+    write(`resource_pack/textures/entity/fluids/${key}_veil.png`, makePng(1, makeVeilPainter(readColor(fluid.fog.color), fluid.veil), VEIL_PICTURE_SIZE));
+  }
+  for (const { name, data } of makeFogs(fluid)) write(`resource_pack/fogs/fluids/${key}_${name}.json`, data);
+}
+for (const [path, data] of Object.entries(SHARED_VEIL)) write(path, data);
+write("behavior_pack/scripts/fluid-settings.js", `// Written by tools/generate.mjs from the files in fluids/\nexport const FLUID_SETTINGS = ${JSON.stringify(fluids.map(toScriptSettings), null, 2)};\n`);
 write("behavior_pack/loot_tables/empty.json", { pools: [] });
 write("behavior_pack/scripts/shapes.js", `// Written by tools/generate.mjs: the corners, the levels and the number of the first of them\nexport const SHAPES = [\n${shapes.map((shape) => JSON.stringify([shape.corners, shape.levels, shape.firstLook])).join(",\n")}\n];\n`);
-write("resource_pack/models/blocks/fluid.geo.json", { format_version: "1.21.0", "minecraft:geometry": geometries }, 0);
+write("resource_pack/models/blocks/fluid.geo.json", { format_version: "1.21.0", "minecraft:geometry": clearModels.geometries }, 0);
+write("resource_pack/models/blocks/opaque_fluid.geo.json", { format_version: "1.21.0", "minecraft:geometry": opaqueModels.geometries }, 0);
 write("resource_pack/block_culling/clear_sample.json", makeCulling(CLEAR_CULLING, hideSides));
 for (const { identifier, rules } of makeSharedCullings()) {
   write(`resource_pack/block_culling/${identifier.replace("shear:", "")}.json`, makeCulling(identifier, rules));
 }
-// The colour is that of vanilla's water in plains at 55% brightness, and the fog is thicker. The block counts
-// as air, so it is the fog of air. The game brings that in slowly, so there are extreme fogs
-// to put on for a moment, see scripts/fog.js. The game does not accept a fog_end below 0
-const fogs = {
-  inside_fluid: { fog_start: 0.4, fog_end: 15 },
-  // Black, as the colour of the sky fades just as slowly and would dazzle
-  entering_fluid: { fog_start: -5000, fog_end: 15, fog_color: "#000000" },
-  leaving_fluid: { fog_start: 1500, fog_end: 1500 },
-  leaving_fluid_soon: { fog_start: 6000, fog_end: 6000 },
-};
-for (const [name, settings] of Object.entries(fogs)) {
-  const fog = { fog_color: "#256087", ...settings, render_distance_type: "fixed" };
-  write(`resource_pack/fogs/${name}.json`, {
-    format_version: "1.16.100",
-    "minecraft:fog_settings": {
-      description: { identifier: `shear:${name}` },
-      distance: { air: fog, weather: fog },
-    },
-  });
+write("resource_pack/textures/terrain_texture.json", { resource_pack_name: "shear", texture_name: "atlas.terrain", texture_data: Object.fromEntries(textures.map(({ file, folder }) => [file, { textures: `${folder}/${file}` }])) });
+write("resource_pack/textures/flipbook_textures.json", textures.filter(({ frames }) => frames > 1).map(({ file, folder, ticksPerFrame }) => ({ flipbook_texture: `${folder}/${file}`, atlas_tile: file, ticks_per_frame: ticksPerFrame })));
+const bucketIcons = fluids.map(({ bucket }) => [toKey(bucket), { textures: `textures/items/fluids/${toKey(bucket)}` }]);
+write("resource_pack/textures/item_texture.json", { resource_pack_name: "shear", texture_name: "atlas.items", texture_data: Object.fromEntries(bucketIcons) });
+for (const language of LANGUAGES) {
+  const lines = fluids.flatMap(({ id, bucket, names, bucketNames }) => [`tile.${id}.name=${names[language]}`, `item.${bucket}.name=${bucketNames[language]}`]);
+  write(`resource_pack/texts/${language}.lang`, `${lines.join("\n")}\n`);
 }
-write("resource_pack/textures/terrain_texture.json", { resource_pack_name: "shear", texture_name: "atlas.terrain", texture_data: Object.fromEntries(textures.map(({ file }) => [file, { textures: `textures/blocks/${file}` }])) });
-write("resource_pack/textures/flipbook_textures.json", textures.filter(({ frames }) => frames > 1).map(({ file }) => ({ flipbook_texture: `textures/blocks/${file}`, atlas_tile: file, ticks_per_frame: TICKS_PER_FRAME })));
-write("resource_pack/texts/en_US.lang", `tile.${BLOCK}.name=Sheared Fluid\n`);
-write("resource_pack/texts/ja_JP.lang", `tile.${BLOCK}.name=斜めの液体(試作)\n`);
-write("resource_pack/texts/languages.json", ["en_US", "ja_JP"]);
+write("resource_pack/texts/languages.json", LANGUAGES);
 
 const clearShapes = findClearShapes(toCanonical);
 console.log(`${clearShapes.length} shapes in the translucent sample`);
 for (const sample of SAMPLES) {
-  write(`behavior_pack/blocks/clear_${sample.way}.json`, makeClearBlock(sample, clearShapes, textures, { culling: CLEAR_CULLING, stretch: STRETCH }));
+  write(`behavior_pack/blocks/clear_${sample.way}.json`, makeClearBlock(sample, clearShapes, clearTextures, { culling: CLEAR_CULLING, stretch: STRETCH }));
 }
 write("behavior_pack/scripts/clear-shapes.js", `// Written by tools/generate.mjs: the corners of every model, and whether it is above more water, of the translucent sample\nexport const CLEAR_SHAPES = ${JSON.stringify(clearShapes.map(toShapeKey), null, 2)};\n`);
 write("resource_pack/models/blocks/clear_sample.geo.json", { format_version: "1.21.0", "minecraft:geometry": SAMPLES.flatMap(({ way }) => makeClearGeometry(way, clearShapes)) });
 const shareSamples = SHARE_SAMPLES.filter(({ isShared }) => isShared).map((sample) => {
-  const result = makeShareSample(sample, clearShapes, textures);
+  const result = makeShareSample(sample, clearShapes, clearTextures);
   write(`behavior_pack/blocks/${sample.way}.json`, result.block);
   return result;
 });
 write("resource_pack/models/blocks/share_sample.geo.json", { format_version: "1.21.0", "minecraft:geometry": shareSamples.flatMap(({ geometries }) => geometries) });
-for (const { file, paint, frames, size } of textures) {
-  write(`resource_pack/textures/blocks/${file}.png`, makeTexture(frames, paint, size));
+for (const { file, folder, paint, frames, size } of textures) {
+  write(`resource_pack/${folder}/${file}.png`, makePng(frames, paint, size));
 }

@@ -1,0 +1,22 @@
+{
+ "format_version": "1.16.100",
+ "minecraft:fog_settings": {
+  "description": {
+   "identifier": "shear:magma_leaving_soon"
+  },
+  "distance": {
+   "air": {
+    "fog_color": "#aa3300",
+    "fog_start": 6000,
+    "fog_end": 6000,
+    "render_distance_type": "fixed"
+   },
+   "weather": {
+    "fog_color": "#aa3300",
+    "fog_start": 6000,
+    "fog_end": 6000,
+    "render_distance_type": "fixed"
+   }
+  }
+ }
+}

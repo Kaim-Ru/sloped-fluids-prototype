@@ -2,6 +2,7 @@ import { system, world } from "@minecraft/server";
 import "./clear-sample.js";
 import "./demo.js";
 import "./race.js";
+import "./bucket.js";
 import "./drift.js";
 import "./swim.js";
 import "./swim-test.js";
@@ -9,19 +10,19 @@ import { checkNowAndThen, forgetBlock, reportChange, reportNeighborChanges } fro
 
 system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
   blockComponentRegistry.registerCustomComponent("shear:flow", {
-    onPlace({ block, dimension }) {
-      reportChange(dimension, block.location, true);
+    onPlace({ block, dimension }, { params }) {
+      reportChange(dimension, params.fluid, block.location, true);
     },
-    onBreak({ block, dimension }) {
-      reportChange(dimension, block.location, false);
+    onBreak({ block, dimension }, { params }) {
+      reportChange(dimension, params.fluid, block.location, false);
     },
-    onNeighborChanged(event) {
-      reportNeighborChanges(event);
+    onNeighborChanged(event, { params }) {
+      reportNeighborChanges(event, params.fluid);
     },
     // Only for what nobody reported. "minecraft:tick" would be more regular, but it makes
     // every change of a block three times as slow
-    onRandomTick({ block, dimension }) {
-      checkNowAndThen(dimension, block.location);
+    onRandomTick({ block, dimension }, { params }) {
+      checkNowAndThen(dimension, params.fluid, block.location);
     },
   });
 });

@@ -1,7 +1,8 @@
 // Three pools for real water and the same three for the sheared fluid, side by side.
 import { BlockVolume, UnloadedChunksError, world } from "@minecraft/server";
-import { FLUID } from "./surface.js";
 
+/** The one that copies water. */
+export const FLUID = "shear:fluid";
 const AIR = "minecraft:air";
 export const WATER = ["minecraft:water", "minecraft:flowing_water"];
 const FLOOR = "minecraft:smooth_stone";

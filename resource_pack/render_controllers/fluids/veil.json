@@ -1,0 +1,27 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.shear_veil": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "uv_anim": {
+    "offset": [
+     "math.round(variable.progress * 63) / 64",
+     0
+    ],
+    "scale": [
+     1,
+     1
+    ]
+   },
+   "ignore_lighting": true
+  }
+ }
+}

@@ -1,7 +1,7 @@
 // "/shear:swim" puts a player into the fluid in several ways, one after the other. How much the
 // picture shakes with each of them can only be measured in a recording of the screen.
 import { BlockVolume, CommandPermissionLevel, CustomCommandStatus, system } from "@minecraft/server";
-import { FLUID } from "./surface.js";
+import { FLUID } from "./pools.js";
 
 const SIZE = 5;
 const DEPTH = 12;

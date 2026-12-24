@@ -1,0 +1,23 @@
+{
+  "id": "shear:magma",
+  "name": { "en_US": "Magma", "ja_JP": "マグマ" },
+  "flow": { "ticks": 10, "range": 3, "isRenewable": false, "push": 0.5 },
+  "ticksPerFrame": 4,
+  "fog": { "color": "#aa3300", "start": 0, "end": 3 },
+  "veil": { "from": 0.95, "to": 0.5, "seconds": 5 },
+  "light": 15,
+  "extinguishesFire": false,
+  "reactions": [
+    {
+      "touching": "shear:fluid",
+      "at": ["beside", "above", "below"],
+      "otherBecomes": "minecraft:obsidian",
+      "sound": "random.fizz"
+    },
+    {
+      "touching": "minecraft:ice",
+      "at": ["beside", "below"],
+      "fluidBecomes": "minecraft:stone"
+    }
+  ]
+}

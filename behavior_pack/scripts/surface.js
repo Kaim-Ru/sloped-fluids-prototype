@@ -4,7 +4,6 @@ import { BlockPermutation } from "@minecraft/server";
 import { COVERED, SOURCE_STEPS, getCorner, toSteadyPixels } from "./heights.js";
 import { SHAPES } from "./shapes.js";
 
-export const FLUID = "shear:fluid";
 const TURNS = 4;
 const VALUES_PER_STATE = 16;
 const FALLING = 8;
@@ -70,19 +69,22 @@ export function findCellPlacement(grid, id, level) {
   return placement !== 0 ? placement - 1 : findPlacement(level, [nw, ne, se, sw]);
 }
 
-const permutations = [];
+/** By fluid and placement. */
+const permutations = new Map();
 
-export function getPermutation(placement) {
-  let permutation = permutations[placement];
+export function getPermutation(fluidId, placement) {
+  let known = permutations.get(fluidId);
+  if (!known) permutations.set(fluidId, (known = []));
+  let permutation = known[placement];
   if (!permutation) {
     const look = Math.floor(placement / TURNS);
-    permutation = BlockPermutation.resolve(FLUID, {
+    permutation = BlockPermutation.resolve(fluidId, {
       "shear:look_high": Math.floor(look / VALUES_PER_STATE ** 2),
       "shear:look_middle": Math.floor(look / VALUES_PER_STATE) % VALUES_PER_STATE,
       "shear:look_low": look % VALUES_PER_STATE,
       "shear:turn": placement % TURNS,
     });
-    permutations[placement] = permutation;
+    known[placement] = permutation;
   }
   return permutation;
 }

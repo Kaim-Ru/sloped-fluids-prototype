@@ -1,6 +1,7 @@
-// Finds out whether a point is in the fluid.
+// Finds out whether a point is in a fluid.
 import { system } from "@minecraft/server";
-import { FLUID, getHeight, readSurface } from "./surface.js";
+import { fluids } from "./fluids.js";
+import { getHeight, readSurface } from "./surface.js";
 
 const MOST_CELLS_ABOVE = 2;
 /** Cells are read again after this time. Fluid moves on every 5 ticks. */
@@ -15,7 +16,14 @@ export function getBlock(dimension, location) {
   }
 }
 
-/** What is known about cells, by dimension and position: the shape of the fluid, or `null`. */
+function readCell(block) {
+  const settings = fluids.get(block?.typeId);
+  if (!settings) return null;
+  const { heights, flow } = readSurface(block.permutation);
+  return { settings, heights, flow: { x: flow.x * settings.push, z: flow.z * settings.push } };
+}
+
+/** What is known about cells, by dimension and position: the fluid and its surface, or `null`. */
 let cells = new Map();
 let forgottenAt = 0;
 
@@ -29,14 +37,13 @@ function getCell(dimension, x, y, z) {
   const key = `${x},${y},${z}`;
   let cell = known.get(key);
   if (cell === undefined) {
-    const block = getBlock(dimension, { x, y, z });
-    cell = block?.typeId === FLUID ? readSurface(block.permutation) : null;
+    cell = readCell(getBlock(dimension, { x, y, z }));
     known.set(key, cell);
   }
   return cell;
 }
 
-/** The fluid at a point: how far below its surface the point is, and which way it flows. */
+/** The fluid at a point: its settings, how far below its surface the point is, and its current. */
 export function findFluid(dimension, { x, y, z }) {
   const [blockX, blockY, blockZ] = [Math.floor(x), Math.floor(y), Math.floor(z)];
   const cell = getCell(dimension, blockX, blockY, blockZ);
@@ -44,9 +51,9 @@ export function findFluid(dimension, { x, y, z }) {
   let [top, topY] = [cell, blockY];
   while (topY < blockY + MOST_CELLS_ABOVE) {
     const above = getCell(dimension, blockX, topY + 1, blockZ);
-    if (!above) break;
+    if (above?.settings !== cell.settings) break;
     [top, topY] = [above, topY + 1];
   }
   const depth = topY + getHeight(top, x - blockX, z - blockZ) - y;
-  return depth > 0 ? { depth, flow: cell.flow } : undefined;
+  return depth > 0 ? { settings: cell.settings, depth, flow: cell.flow } : undefined;
 }

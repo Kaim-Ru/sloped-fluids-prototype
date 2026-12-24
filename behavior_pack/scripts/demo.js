@@ -3,8 +3,8 @@
 import { CommandPermissionLevel, CustomCommandStatus, system, world } from "@minecraft/server";
 import { FALLING_STEPS, SOURCE_STEPS, getCornerSteps } from "./heights.js";
 import { FALLING } from "./grid.js";
-import { HEIGHT, SIZE, add, buildPools, findStart, isWater, pourSources } from "./pools.js";
-import { FLUID, findPlacement, readPlacement } from "./surface.js";
+import { FLUID, HEIGHT, SIZE, add, buildPools, findStart, isWater, pourSources } from "./pools.js";
+import { findPlacement, readPlacement } from "./surface.js";
 
 const FLOW_TICKS = 200;
 

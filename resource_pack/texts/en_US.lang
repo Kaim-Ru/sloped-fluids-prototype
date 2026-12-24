@@ -1,1 +1,4 @@
+tile.shear:magma.name=Magma
+item.shear:magma_bucket.name=Bucket of Magma
 tile.shear:fluid.name=Sheared Fluid
+item.shear:fluid_bucket.name=Bucket of Sheared Fluid

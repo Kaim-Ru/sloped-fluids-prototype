@@ -3,8 +3,8 @@
 // show gaps.
 import { LiquidType, world } from "@minecraft/server";
 import { SOURCE_STEPS } from "./heights.js";
-import { NO_PLACEMENT, OPEN, classify, toShownLevel } from "./grid.js";
-import { FLUID, findCellPlacement, getLevel, getPermutation } from "./surface.js";
+import { NO_PLACEMENT, OPEN, toShownLevel } from "./grid.js";
+import { findCellPlacement, getLevel, getPermutation } from "./surface.js";
 
 const AIR = "minecraft:air";
 /** The clock is only looked at after this many cells. */
@@ -165,7 +165,7 @@ export class Shaping {
     const { grid } = this;
     const block = this.#getBlock(id);
     const wasFluid = grid.placement[id] !== NO_PLACEMENT;
-    const isAsKnown = block !== undefined && (wasFluid ? block.typeId === FLUID : block.isAir || (block.typeId !== FLUID && classify(block) === OPEN));
+    const isAsKnown = block !== undefined && (wasFluid ? block.typeId === grid.type : block.isAir || (block.typeId !== grid.type && grid.classify(block) === OPEN));
     if (!isAsKnown) {
       // Somebody else was faster
       grid.forget(id);
@@ -180,7 +180,7 @@ export class Shaping {
     }
     this.#rememberLevel(id, placement);
     if (!wasFluid && !block.isAir) dropLoot(block);
-    block.setPermutation(getPermutation(placement));
+    block.setPermutation(getPermutation(grid.type, placement));
     return true;
   }
 

@@ -1,0 +1,17 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.shear.veil.follow": {
+   "loop": true,
+   "bones": {
+    "veil": {
+     "position": [
+      "-16 * query.distance_from_camera * math.cos(query.rotation_to_camera(0)) * math.sin(query.rotation_to_camera(1))",
+      "-16 * query.distance_from_camera * math.sin(query.rotation_to_camera(0))",
+      "-16 * query.distance_from_camera * math.cos(query.rotation_to_camera(0)) * math.cos(query.rotation_to_camera(1))"
+     ]
+    }
+   }
+  }
+ }
+}

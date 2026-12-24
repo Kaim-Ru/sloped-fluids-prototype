@@ -1,8 +1,7 @@
 // "/shear:race" starts real water and the sheared fluid in the same tick, counts their cells
 // in every tick and tells when each of them came to rest: first spreading, then draining.
 import { CommandPermissionLevel, CustomCommandStatus, TicksPerSecond, system, world } from "@minecraft/server";
-import { WATER, buildPools, findStart, getInside, pourSources, removePools, takeSources } from "./pools.js";
-import { FLUID } from "./surface.js";
+import { FLUID, WATER, buildPools, findStart, getInside, pourSources, removePools, takeSources } from "./pools.js";
 
 const COUNTDOWN_SECONDS = 3;
 /** Both move at least every 5 ticks until they are done. Draining may pause for longer. */

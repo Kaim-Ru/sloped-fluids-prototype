@@ -20,7 +20,7 @@ const FREE_LINE = [58, 130, 200];
 const FREE_PATTERN = [120, 190, 232];
 const FREE_WATER_ALPHA = 165;
 const FREE_PATTERN_ALPHA = 200;
-const CUT_SIZE = 128;
+export const CUT_SIZE = 128;
 const PATTERN_LIFT = 0.15;
 // A lane runs through the middle, so that every pixel belongs to exactly one block
 const LANES = DIAGONAL_PIXELS - 1;
@@ -40,13 +40,13 @@ const KEEPS = {
   NW: (x, y, size) => x + y >= size,
 };
 /** The part of a slanted side that ends at the cell below, named after its higher end. */
-const WEDGES = {
+export const WEDGES = {
   right: (x, y) => x >= y,
   left: (x, y, size) => x + y < size,
 };
-const BRIGHTNESS = { light: 0.8, dark: 0.6 };
+export const BRIGHTNESS = { light: 0.8, dark: 0.6 };
 
-const cut = (color, alpha, keeps) => (x, y) => [...color, keeps(x, y, CUT_SIZE) ? alpha : 0];
+export const cut = (color, alpha, keeps) => (x, y) => [...color, keeps(x, y, CUT_SIZE) ? alpha : 0];
 
 /** How dense the pattern is where an opaque picture has a lighter colour. */
 function getPatternAlpha([red]) {
@@ -59,7 +59,7 @@ const makeClear = (paint, brightness = 1) => (...position) => {
   const light = (1 - WATER_ALPHA / 255) * (1 - getPatternAlpha(paint(...position)) / 255);
   return [...dim(WATER, brightness), Math.round((1 - light) * 255)];
 };
-const dim = (color, brightness) => color.map((value) => Math.round(value * brightness));
+export const dim = (color, brightness) => color.map((value) => Math.round(value * brightness));
 
 /** Only the pattern of the flow: the water shows through everywhere else. */
 const paintStream = (paintFlow, keeps = () => true) => (x, y, frame) =>
@@ -73,9 +73,9 @@ const paintOne = (paint, hidden) => (x, y, frame) => {
   return [red, green, blue, fadeAlpha(alpha, part)];
 };
 /** In pixels of the block. Any less, and the two halves only meet along the stairs of the pixels. */
-const COARSE_FOLD_FADE = 2;
+export const COARSE_FOLD_FADE = 2;
 
-const wrap = (value, length) => ((value % length) + length) % length;
+export const wrap = (value, length) => ((value % length) + length) % length;
 
 const getLane = (across) => wrap(across + 3, DIAGONAL_PIXELS / 2);
 const isLine = (lane) => lane === 0 || lane === 5;
@@ -137,7 +137,7 @@ function getRimPart(across, along) {
   return Math.min(Math.max(Math.min(...parts), 0), 1);
 }
 /** Two faces on top of each other let through as much light as one if their parts add up to 1. */
-const fadeAlpha = (alpha, part) => Math.round((1 - (1 - alpha / 255) ** part) * 255);
+export const fadeAlpha = (alpha, part) => Math.round((1 - (1 - alpha / 255) ** part) * 255);
 const getFadedAlpha = (part) => fadeAlpha(FREE_WATER_ALPHA, part);
 /** In pixels of the block. */
 const FOLD_FADE = 0.4;
@@ -154,7 +154,7 @@ const paintRim = (x, y) => {
  * At a fold, the two halves fade into each other as well. Cut along the pixels, one would end
  * a bit before the fold and the other behind it, at different heights: a hole seen from the side.
  */
-function getFoldPart(hidden, east, south, fade) {
+export function getFoldPart(hidden, east, south, fade) {
   const [toSouth, toEast] = [hidden.includes("N") ? 1 : -1, hidden.includes("W") ? 1 : -1];
   const distance = (toSouth * south + toEast * east) / Math.SQRT2;
   return Math.min(Math.max(0.5 + distance / fade, 0), 1);
@@ -177,18 +177,30 @@ const paintFill = (isToEast, hidden) => (x, y) => {
  * block shows all of the water. There is no second picture that has to end where this one
  * starts: the game rounds places in pictures as well, and showed a line along such a border.
  * At a fold both halves have the same picture, so they may fade into each other.
+ * `getColor` gets positions on the turned face, in its pixels from the middle. Returns what paints
+ * the whole picture, or one half of a fold.
  */
-const paintDrawn = (isToEast, size, hidden) => (x, y, frame) => {
+export function paintDrawn(isToEast, size, getColor) {
   const toBlock = (position) => (position / size) * 16 - 8;
-  const samples = SAMPLE_PLACES.flatMap((dx) => SAMPLE_PLACES.map((dy) => {
-    const [across, along] = toTurned(isToEast, toBlock(x + dx), toBlock(y + dy));
-    return addAlpha(LANE_COLORS[getLanePart(Math.round(across), Math.floor(along) + 0.5, frame)]);
-  }));
-  const [red, green, blue, alpha] = [0, 1, 2, 3].map((channel) => samples.reduce((sum, sample) => sum + sample[channel], 0) / samples.length);
-  // Wide enough for a few steps in the coarse picture
-  const part = hidden ? getFoldPart(hidden, toBlock(x + 0.5), toBlock(y + 0.5), (DRAWN_FOLD_PIXELS * 16) / size) : 1;
-  return [...[red, green, blue].map(Math.round), fadeAlpha(alpha, part)];
-};
+  const getMean = (x, y, frame) => {
+    const samples = SAMPLE_PLACES.flatMap((dx) => SAMPLE_PLACES.map((dy) => {
+      const [across, along] = toTurned(isToEast, toBlock(x + dx), toBlock(y + dy));
+      return getColor(across, along, frame);
+    }));
+    return [0, 1, 2, 3].map((channel) => samples.reduce((sum, sample) => sum + sample[channel], 0) / samples.length);
+  };
+  // The whole picture and the halves of all folds need the same ones
+  const means = new Map();
+  return (hidden) => (x, y, frame) => {
+    const key = (frame * size + y) * size + x;
+    if (!means.has(key)) means.set(key, getMean(x, y, frame));
+    const [red, green, blue, alpha] = means.get(key);
+    // Wide enough for a few steps in the coarse picture
+    const part = hidden ? getFoldPart(hidden, toBlock(x + 0.5), toBlock(y + 0.5), (DRAWN_FOLD_PIXELS * 16) / size) : 1;
+    return [...[red, green, blue].map(Math.round), fadeAlpha(alpha, part)];
+  };
+}
+const getLaneColor = (across, along, frame) => addAlpha(LANE_COLORS[getLanePart(Math.round(across), Math.floor(along) + 0.5, frame)]);
 /** Edges between two colours are smoothed by looking at this many places in each direction. */
 const SAMPLE_PLACES = Array.from({ length: 6 }, (_, index) => (index + 0.5) / 6);
 const DRAWN_FOLD_PIXELS = 4;
@@ -207,7 +219,7 @@ const paintFlecks = (east) => (x, y, frame) => {
 };
 
 /** The whole picture, and one for either half of every fold. */
-const withFolds = (name, makePaint, rest) => [
+export const withFolds = (name, makePaint, rest) => [
   { name, paint: makePaint(), ...rest },
   ...Object.entries(KEEPS).map(([hidden, keeps]) => ({ name: `${name}_${hidden.toLowerCase()}`, paint: makePaint(keeps, hidden), ...rest })),
 ];
@@ -236,8 +248,10 @@ export function getClearTextures(paintFlow, paintStill) {
     { name: "rim", paint: paintRim, frames: 1, size: DIAGONAL_PICTURE_SIZE * RIM_DETAIL },
     { name: "strips", paint: toMiddleOfPicture(paintLanes(() => true)), ...turned },
     ...["east", "west"].flatMap((side) => withFolds(`fill_to_${side}`, (_, hidden) => paintFill(side === "east", hidden), { frames: 1, size: CUT_SIZE })),
-    ...DRAWN_SIZES.flatMap((size) => ["east", "west"].flatMap((side) =>
-      withFolds(`drawn${size}_to_${side}`, (_, hidden) => paintDrawn(side === "east", size, hidden), { frames: DIAGONAL_PIXELS / 2, size }))),
+    ...DRAWN_SIZES.flatMap((size) => ["east", "west"].flatMap((side) => {
+      const paint = paintDrawn(side === "east", size, getLaneColor);
+      return withFolds(`drawn${size}_to_${side}`, (_, hidden) => paint(hidden), { frames: DIAGONAL_PIXELS / 2, size });
+    })),
   ];
 }
 
@@ -398,12 +412,16 @@ function makeBands(face, low, high, base) {
   };
 }
 
+/** The pattern leans with the surface, and the part that is cut has none, so that it fits any height. */
+const getPlainSlant = (end) => ({ band: "side", longestBand: 16, wedge: { uv: [0, 0], uv_size: [16, 16], name: `wedge_${end}` } });
+
 /**
  * A sheared side goes on below its cell, which the floor hides. Above more water that would
  * show. So there a sheared band follows the edge of the surface, as high as the lower end,
- * and the rest is cut by its picture where the cell below starts.
+ * and the rest is cut by its picture where the cell below starts. `getSlant` chooses
+ * the pictures of both from the higher end and how much higher it is.
  */
-export function sideAboveWater(face, low, high, base = 8) {
+export function sideAboveWater(face, low, high, base = 8, getSlant = getPlainSlant) {
   // Seen from outside, the picture runs against the coordinate on two of the sides
   const isMirrored = face === "north" || face === "east";
   const direction = face === "north" || face === "south" ? "north_south" : "west_east";
@@ -411,12 +429,38 @@ export function sideAboveWater(face, low, high, base = 8) {
   const band = makeBands(face, low, high, base);
 
   // Upside down, so that the picture moves down
-  const faces = [band(0, bottom, { uv: [0, bottom], uv_size: [16, -bottom], material_instance: `side_${direction}` })];
-  if (top > bottom) {
-    const higherEnd = high > low === isMirrored ? "left" : "right";
-    faces.push(band(bottom, top, { uv: [0, 0], uv_size: [16, 16], material_instance: `wedge_${higherEnd}_${direction}` }));
-  }
-  return faces;
+  const makeBand = (name, length) => band(0, bottom, { uv: [0, length], uv_size: [16, -length], material_instance: `${name}_${direction}` });
+  if (top === bottom) return [makeBand("side", bottom)];
+  const { band: name, longestBand, wedge } = getSlant(high > low === isMirrored ? "left" : "right", top - bottom);
+  return [
+    makeBand(name, Math.min(bottom, longestBand)),
+    band(bottom, top, { uv: wedge.uv, uv_size: wedge.uv_size, material_instance: `${wedge.name}_${direction}` }),
+  ];
+}
+
+/** In pixels. The row is one pixel of the picture. */
+export const FLOOR_ROW = 1;
+const FLOOR_ROW_PARTS = 16;
+
+/**
+ * An upright row along the floor of the cell. The picture of a slanted side can only end there in
+ * stairs. With this row behind it, it may end above the floor, and the edge is straight.
+ * Where the surface comes down below the row, the row follows it in narrow parts.
+ */
+export function floorRow(face, low, high, base) {
+  const isNorthOrSouth = face === "north" || face === "south";
+  const at = face === "south" || face === "east" ? 16 : 0;
+  const isMirrored = face === "north" || face === "east";
+  const toModel = (height) => 8 + (height - base) / STRETCH;
+  const parts = Math.min(low, high) < FLOOR_ROW ? FLOOR_ROW_PARTS : 1;
+  return Array.from({ length: parts }, (_, part) => {
+    const [from, to] = [part, part + 1].map((count) => (count * 16) / parts);
+    const top = Math.min(FLOOR_ROW, ...[from, to].map((position) => low + ((high - low) * position) / 16));
+    const uv = { uv: [isMirrored ? 16 - to : from, top], uv_size: [to - from, -top], material_instance: `side_${isNorthOrSouth ? "north_south" : "west_east"}` };
+    return isNorthOrSouth
+      ? cube([from, toModel(0), at], [to, toModel(top), at], face, uv)
+      : cube([at, toModel(0), from], [at, toModel(top), to], face, uv);
+  });
 }
 
 function buildClearBones({ corners, isAboveWater }, way) {
@@ -453,15 +497,17 @@ export const makeGeometry = (identifier, bones) => ({
   bones,
 });
 
+const PLAIN_WEDGES = Object.keys(WEDGES).map((end) => `wedge_${end}`);
+
 /** The materials of a block, for whether it is turned sideways. */
-export function makeMaterials(way, textures) {
+export function makeMaterials(way, textures, { prefix = "shear_clear_", renderMethod = "blend", slants = PLAIN_WEDGES } = {}) {
   const { isOne, materials: ownMaterials } = TOPS[way];
-  const material = (texture, isDimmedByGame = true) => ({ texture: `shear_clear_${texture}`, render_method: "blend", ambient_occlusion: 0, face_dimming: isDimmedByGame });
+  const material = (texture, isDimmedByGame = true) => ({ texture: `${prefix}${texture}`, render_method: renderMethod, ambient_occlusion: 0, face_dimming: isDimmedByGame });
   /** Sides have their brightness in the picture, so it has to change places when the block is turned. */
   return (isTurnedSideways) => {
     const [northSouth, westEast] = isTurnedSideways ? ["dark", "light"] : ["light", "dark"];
     const sides = Object.entries({ north_south: northSouth, west_east: westEast }).flatMap(([direction, shade]) =>
-      ["side", ...Object.keys(WEDGES).map((end) => `wedge_${end}`)].map((name) => [`${name}_${direction}`, material(`${isOne ? "one_" : ""}${name}_${shade}`, false)]));
+      ["side", ...slants].map((name) => [`${name}_${direction}`, material(`${isOne ? "one_" : ""}${name}_${shade}`, false)]));
     const tops = textures.filter(({ name }) => ownMaterials.test(name)).map(({ name }) => [name, material(name)]);
     return { "*": material(isOne ? "one_still" : "still"), ...Object.fromEntries([...tops, ...sides]) };
   };

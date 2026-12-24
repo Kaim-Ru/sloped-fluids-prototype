@@ -1,0 +1,11 @@
+{
+  "id": "shear:fluid",
+  "name": { "en_US": "Sheared Fluid", "ja_JP": "斜めの液体(試作)" },
+  "bucketName": { "en_US": "Bucket of Sheared Fluid", "ja_JP": "斜めの液体入りバケツ" },
+  "flow": { "ticks": 5, "range": 7, "isRenewable": true, "push": 1 },
+  "ticksPerFrame": 2,
+  "fog": { "color": "#256087", "start": 0.4, "end": 15 },
+  "light": 0,
+  "extinguishesFire": true,
+  "reactions": ["water"]
+}

@@ -1,11 +1,11 @@
-// What the fluid knows about the blocks around it, in arrays of 16x16x16 cells ("sections").
+// What a fluid knows about the blocks around it, in arrays of 16x16x16 cells ("sections").
 // The number of a cell is its section * 4096 + y * 256 + z * 16 + x. Calls into the game and
 // lookups in maps are slow, plain arrays are not, so nearly everything here avoids the former.
 import { BlockVolume, LiquidType } from "@minecraft/server";
 import { forgetDistances, isDrop, isPassable } from "./drops.js";
 import { FALLING_STEPS, SOURCE_STEPS } from "./heights.js";
-import { isReactive } from "./reactions.js";
-import { FLUID, readPlacement, getLevel } from "./surface.js";
+import { getReactiveTypes } from "./reactions.js";
+import { readPlacement, getLevel } from "./surface.js";
 
 /**
  * Levels as in vanilla: 0 is a source and 1 to 7 is flowing. With the fluid above it, a cell
@@ -44,25 +44,6 @@ const LINK_STEPS = [240, -15, -240, 15, -3840, 3840];
 /** 20 bits for x and z each and 9 for the height fit into a safe integer. */
 export const toKey = (x, y, z) => ((x & 0xfffff) * 0x100000 + (z & 0xfffff)) * 512 + (y + 64);
 
-/**
- * Block types that always stop the fluid. Whole squares of these can be found at once. With
- * blocks of addons it can depend on the state.
- */
-const blockingTypes = new Set();
-
-/** What a block other than the fluid is. */
-export function classify(block) {
-  if (block.isAir) return OPEN;
-  if (isReactive(block.typeId)) return REACTIVE;
-  if (block.isLiquid) return BLOCKED;
-  if (!block.isLiquidBlocking(LiquidType.Water)) return OPEN;
-  const { typeId } = block;
-  if (!blockingTypes.has(typeId) && (typeId.startsWith("minecraft:") || Object.keys(block.permutation.getAllStates()).length === 0)) {
-    blockingTypes.add(typeId);
-  }
-  return BLOCKED;
-}
-
 const grow = (Type, old, length) => {
   const array = new Type(length);
   if (old) array.set(old);
@@ -70,8 +51,17 @@ const grow = (Type, old, length) => {
 };
 
 export class Grid {
-  constructor(dimension) {
+  /** `settings` are those in `fluids.js`. */
+  constructor(dimension, settings) {
     this.dimension = dimension;
+    this.settings = settings;
+    this.type = settings.id;
+    this.reactiveTypes = getReactiveTypes(settings.id);
+    /**
+     * Block types that always stop the fluid. Whole squares of these can be found at once. With
+     * blocks of addons it can depend on the state.
+     */
+    this.blockingTypes = new Set();
     this.heightRange = dimension.heightRange;
     /**
      * The real level of blocks that show another one, by position. If this is lost on a
@@ -214,6 +204,19 @@ export class Grid {
     return (id & 3840) !== 0 ? id - 256 : this.#cross(id, DOWN);
   }
 
+  /** What a block other than the fluid is. */
+  classify(block) {
+    if (block.isAir) return OPEN;
+    const { typeId } = block;
+    if (this.reactiveTypes.has(typeId)) return REACTIVE;
+    if (block.isLiquid) return BLOCKED;
+    if (!block.isLiquidBlocking(LiquidType.Water)) return OPEN;
+    if (!this.blockingTypes.has(typeId) && (typeId.startsWith("minecraft:") || Object.keys(block.permutation.getAllStates()).length === 0)) {
+      this.blockingTypes.add(typeId);
+    }
+    return BLOCKED;
+  }
+
   /** What a cell is: a level, or one of the values for cells without the fluid. */
   get(id) {
     const level = this.fluid[id];
@@ -273,7 +276,7 @@ export class Grid {
       this.terrain[id] = UNLOADED;
       return UNLOADED;
     }
-    if (block.typeId === FLUID) {
+    if (block.typeId === this.type) {
       const placement = readPlacement(block.permutation);
       const real = this.realLevels.get(this.getKey(id));
       this.placement[id] = placement;
@@ -281,9 +284,9 @@ export class Grid {
       this.#put(id, real?.placement === placement ? real.level : getLevel(placement));
       return this.fluid[id];
     }
-    const terrain = classify(block);
+    const terrain = this.classify(block);
     this.terrain[id] = terrain;
-    if (block.isAir || blockingTypes.has(block.typeId)) this.#readSquares(id, terrain);
+    if (block.isAir || this.blockingTypes.has(block.typeId)) this.#readSquares(id, terrain);
     return terrain;
   }
 
@@ -307,17 +310,17 @@ export class Grid {
   }
 
   #readBlockedSquare(square, corner, size) {
-    if (this.dimension.containsBlock(square, { excludeTypes: [...blockingTypes] })) return false;
+    if (this.dimension.containsBlock(square, { excludeTypes: [...this.blockingTypes] })) return false;
     this.#fillTerrain(corner, size, BLOCKED);
     return true;
   }
 
   #readOpenSquare(square, corner, size) {
-    if (this.dimension.containsBlock(square, { excludeTypes: [AIR, FLUID] })) return false;
+    if (this.dimension.containsBlock(square, { excludeTypes: [AIR, this.type] })) return false;
     // Fluid that was there before may not be known yet. Later on, every change to it is reported.
     const unknown = [];
     if (!this.#isScanned(corner, size)) {
-      for (const { x, z } of this.dimension.getBlocks(square, { includeTypes: [FLUID] }).getBlockLocationIterator()) {
+      for (const { x, z } of this.dimension.getBlocks(square, { includeTypes: [this.type] }).getBlockLocationIterator()) {
         const id = corner + (z - square.from.z) * 16 + (x - square.from.x);
         // Fluid that is about to vanish still has its block, and a placement
         if (this.fluid[id] < 0 && this.placement[id] === NO_PLACEMENT) unknown.push(id);

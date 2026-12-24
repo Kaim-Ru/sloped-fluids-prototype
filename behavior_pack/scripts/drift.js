@@ -33,7 +33,10 @@ const kinds = new Map(Object.entries(KINDS));
 function getKind(entity) {
   const { typeId } = entity;
   if (!kinds.has(typeId)) {
-    const isMob = entity.hasComponent(EntityComponentTypes.Health) && entity.hasComponent(EntityComponentTypes.Movement);
+    // What hides the view in a fluid has to stay where it is, see `veil.js`. The game gives it
+    // health and movement as well
+    const isVeil = entity.matches({ families: ["shear_veil"] });
+    const isMob = !isVeil && entity.hasComponent(EntityComponentTypes.Health) && entity.hasComponent(EntityComponentTypes.Movement);
     const sinks = entity.matches({ families: ["undead"] });
     kinds.set(typeId, isMob ? (sinks ? "sinking" : "floating") : undefined);
   }
@@ -65,7 +68,7 @@ function moveItem(item, { depth, flow }) {
 function moveEntity(entity, dimension, kind) {
   const fluid = findFluid(dimension, entity.location);
   if (!fluid) return false;
-  entity.extinguishFire();
+  if (fluid.settings.extinguishesFire) entity.extinguishFire();
   if (kind === "item") moveItem(entity, fluid);
   else moveMob(entity, fluid, kind);
   return true;

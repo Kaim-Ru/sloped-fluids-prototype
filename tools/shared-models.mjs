@@ -8,7 +8,7 @@
 // - Steepness from more stretching: the game allows 30 pixels after that and also counts
 //   what is hidden, which leaves 354 instead of 362 models.
 import { COVERED, FALLING_STEPS, toSteadyPixels } from "../behavior_pack/scripts/heights.js";
-import { makeBlock, makeGeometry, makeMaterials, sideAboveWater, topFaces, toRotation, toShapeCondition } from "./clear-sample.mjs";
+import { floorRow, makeBlock, makeGeometry, makeMaterials, sideAboveWater, topFaces, toRotation, toShapeCondition } from "./clear-sample.mjs";
 import { cube, STRETCH } from "./shape.mjs";
 
 /** The way of the samples that the top is made in. */
@@ -67,28 +67,33 @@ const getEnds = ([nw, ne, se, sw]) => ({ north: [nw, ne], south: [sw, se], west:
 /** The lowest corner is in the middle of the model, where scaling does not move it. */
 const toModelHeight = (height, lowest) => 8 + (height - toSteadyPixels(lowest)) / STRETCH;
 
-function makeBones({ form, isCovered, heights }) {
+function makeBones({ form, isCovered, heights }, { getSlant, isOpaque }) {
   const getHeights = (lowest) => form.map((rise) => toSteadyPixels(rise + lowest));
   const topHeights = getHeights(0).map((height) => height - toSteadyPixels(0) + 8);
+  const makeSide = (side, [low, high], base) => [
+    ...sideAboveWater(side, low, high, base, getSlant),
+    // Seen through, two faces in one place would be darker
+    ...(isOpaque && low !== high ? floorRow(side, low, high, base) : []),
+  ];
   const lowerParts = heights.flatMap((lowest) => {
     const y = toModelHeight(BOTTOM_HEIGHT, lowest);
     const ends = getEnds(getHeights(lowest));
     return [
-      ...SIDES.map((side) => ({ name: toBone(side, lowest), cubes: sideAboveWater(side, ...ends[side], toSteadyPixels(lowest)) })),
+      ...SIDES.map((side) => ({ name: toBone(side, lowest), cubes: makeSide(side, ends[side], toSteadyPixels(lowest)) })),
       { name: toBone("bottom", lowest), cubes: [cube([0, y, 0], [16, y, 16], "down", { uv: [0, 0], uv_size: [16, 16] })] },
     ];
   });
   return [...(isCovered ? [] : [{ name: "top", cubes: topFaces(TOP, form, topHeights).map(addUnderside) }]), ...lowerParts];
 }
 
-/** The models for some shapes, and the component that shows each of them. */
-export function shareModels(name, shapes) {
+/** The models for some shapes, and the component that shows each of them. For `getSlant`, see `sideAboveWater`. */
+export function shareModels(name, shapes, { getSlant, isOpaque = false } = {}) {
   const looks = shapes.map(({ corners }) => takeApart(corners));
   const forms = groupByForm(looks);
   const keys = [...forms.keys()];
   const toIdentifier = (key) => `geometry.shear_${name}_${keys.indexOf(key)}`;
   return {
-    geometries: [...forms].map(([key, form]) => makeGeometry(toIdentifier(key), makeBones(form))),
+    geometries: [...forms].map(([key, form]) => makeGeometry(toIdentifier(key), makeBones(form, { getSlant, isOpaque }))),
     components: looks.map(({ key, lowest }) => {
       const hidden = forms.get(key).heights.filter((height) => height !== lowest);
       return {
@@ -112,8 +117,8 @@ export const placeAt = (lowest, turn) => ({
 });
 
 /** The top has full brightness from both sides; the game would dim the one below. */
-export const makeSharedMaterials = (textures) => (isTurnedSideways) =>
-  Object.fromEntries(Object.entries(makeMaterials(TOP, textures)(isTurnedSideways)).map(([name, material]) => [name, { ...material, face_dimming: false }]));
+export const makeSharedMaterials = (textures, look) => (isTurnedSideways) =>
+  Object.fromEntries(Object.entries(makeMaterials(TOP, textures, look)(isTurnedSideways)).map(([name, material]) => [name, { ...material, face_dimming: false }]));
 
 export const turnMaterials = (materials) => ({
   condition: "q.block_state('shear:turn') == 1 || q.block_state('shear:turn') == 3",

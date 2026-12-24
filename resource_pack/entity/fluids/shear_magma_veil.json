@@ -1,0 +1,33 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "shear:magma_veil",
+   "materials": {
+    "default": "shear_veil"
+   },
+   "textures": {
+    "default": "textures/entity/fluids/shear_magma_veil"
+   },
+   "geometry": {
+    "default": "geometry.shear.veil"
+   },
+   "animations": {
+    "follow": "animation.shear.veil.follow"
+   },
+   "scripts": {
+    "pre_animation": [
+     "variable.progress = math.min(query.life_time / 5, 1.0);"
+    ],
+    "animate": [
+     "follow"
+    ]
+   },
+   "render_controllers": [
+    {
+     "controller.render.shear_veil": "query.property('shear:visible')"
+    }
+   ]
+  }
+ }
+}

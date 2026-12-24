@@ -241,7 +241,7 @@ function findFluidAround({ dimension, location }) {
 
 function movePlayer(player) {
   const fluid = findFluidAround(player);
-  if (fluid) player.extinguishFire();
+  if (fluid?.settings.extinguishesFire) player.extinguishFire();
   let swimmer = swimmers.get(player.id);
   if (fluid && !isMovedOtherwise(player)) {
     if (!swimmer) swimmers.set(player.id, (swimmer = new Swimmer(player)));

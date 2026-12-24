@@ -1,14 +1,13 @@
 // Decides when cells are updated. Only cells near a change are, so still fluid costs
 // nothing apart from a slow check that picks up what nobody reported.
 import { system, world } from "@minecraft/server";
+import { fluids } from "./fluids.js";
 import { updateCell } from "./flow.js";
 import { Grid, REACTIVE } from "./grid.js";
 import { ChunkQueue, compareChunks } from "./queue.js";
 import { react } from "./reactions.js";
 import { CELLS_PER_CHECK, Shaping } from "./shaping.js";
 
-/** Vanilla water moves on 5 ticks after its chunk was last ticked. */
-const FLOW_DELAY = 5;
 /** Working out a wave stops here and goes on in the next tick. Writing it is not divided. */
 const TIME_LIMIT_MS = 15;
 /** Terrain further away from the fluid than one block is read again after this time. */
@@ -29,7 +28,10 @@ const NOTIFIED = ["west", "east", "south", "north", "above", "below"];
 
 export const statistics = { ticks: 0, updates: 0, writes: 0, milliseconds: 0, longest: 0 };
 
+/** One fluid in one dimension. */
 class Flow {
+  /** The fluid moves on so many ticks after its chunk was last ticked. */
+  #delay;
   /** By chunk, and the same ones by section to find them faster. */
   #queues = new Map();
   #queueOfSection = [];
@@ -57,8 +59,9 @@ class Flow {
   #emptiedAt = 0;
   #checkedAt = 0;
 
-  constructor(dimension) {
-    this.grid = new Grid(dimension);
+  constructor(dimension, settings) {
+    this.#delay = settings.ticks;
+    this.grid = new Grid(dimension, settings);
     this.shaping = new Shaping(this.grid);
     this.change = this.change.bind(this);
   }
@@ -106,7 +109,7 @@ class Flow {
   }
 
   /** A chunk that has not had its turn in this tick still counts from the one before. */
-  #getFlowTick = (queue) => this.#waveTick + FLOW_DELAY - (compareChunks(queue, this.#queue) > 0 ? 1 : 0);
+  #getFlowTick = (queue) => this.#waveTick + this.#delay - (compareChunks(queue, this.#queue) > 0 ? 1 : 0);
 
   change(id, cell) {
     const { grid, shaping } = this;
@@ -190,7 +193,7 @@ class Flow {
     this.#touched = [];
     for (let index = 0; index < touched.length; index += 2) {
       const id = touched[index];
-      const tick = Math.max(touched[index + 1] + FLOW_DELAY, grid.now + 1);
+      const tick = Math.max(touched[index + 1] + this.#delay, grid.now + 1);
       shaping.reshapeAround(id);
       shaping.reshapeAround(grid.below(id));
       this.#scheduleAround(id, () => tick);
@@ -247,8 +250,8 @@ class Flow {
       for (const method of NOTIFIED) {
         const neighbor = grid[method](id);
         const other = grid.get(neighbor);
-        if (cell >= 0 && other === REACTIVE) react(grid.readBlock(id), grid.readBlock(neighbor));
-        else if (cell === REACTIVE && other >= 0) react(grid.readBlock(neighbor), grid.readBlock(id));
+        if (cell >= 0 && other === REACTIVE) react(grid.type, grid.readBlock(id), grid.readBlock(neighbor));
+        else if (cell === REACTIVE && other >= 0) react(grid.type, grid.readBlock(neighbor), grid.readBlock(id));
       }
     }
   }
@@ -301,7 +304,7 @@ class Flow {
     const { grid } = this;
     const pause = grid.now - this.#lastWork;
     // After a pause, somebody may have built something before letting the fluid flow
-    const isNewStart = this.#touched.length > 0 && pause > FLOW_DELAY;
+    const isNewStart = this.#touched.length > 0 && pause > this.#delay;
     const isIdle = pause > IDLE_TICKS && !this.#isWaiting;
     const isTooLarge = grid.sectionCount > MOST_SECTIONS && grid.now - this.#emptiedAt > IDLE_TICKS;
     if (grid.sectionCount > 0 && (isNewStart || isIdle || isTooLarge) && !this.shaping.hasWork) {
@@ -330,45 +333,44 @@ class Flow {
   }
 }
 
-/** By dimension. The game always hands out the same object for one, and reading its name is slow. */
+/** By dimension and fluid. The game always hands out the same object for a dimension, and reading its name is slow. */
 const flows = new Map();
+const getAllFlows = () => [...flows.values()].flatMap((byFluid) => [...byFluid.values()]);
 
-function getFlow(dimension) {
-  let flow = flows.get(dimension);
-  if (!flow) {
-    flow = new Flow(dimension);
-    flows.set(dimension, flow);
-  }
+function getFlow(dimension, fluidId) {
+  let byFluid = flows.get(dimension);
+  if (!byFluid) flows.set(dimension, (byFluid = new Map()));
+  let flow = byFluid.get(fluidId);
+  if (!flow) byFluid.set(fluidId, (flow = new Flow(dimension, fluids.get(fluidId))));
   return flow;
 }
 
 /** Checks the level and the shape of a cell. */
-const checkCell = (dimension, { x, y, z }) => getFlow(dimension).check(x, y, z);
-export const checkNowAndThen = (dimension, { x, y, z }) => getFlow(dimension).checkNowAndThen(x, y, z);
+const checkCell = (dimension, fluidId, { x, y, z }) => getFlow(dimension, fluidId).check(x, y, z);
+export const checkNowAndThen = (dimension, fluidId, { x, y, z }) => getFlow(dimension, fluidId).checkNowAndThen(x, y, z);
 
 /** The fluid itself was placed or taken away. */
-export function reportChange(dimension, { x, y, z }, isPlaced) {
-  const flow = getFlow(dimension);
+export function reportChange(dimension, fluidId, { x, y, z }, isPlaced) {
+  const flow = getFlow(dimension, fluidId);
   const id = flow.grid.find(x, y, z);
   if (!flow.isJustWritten(id) || flow.grid.fluid[id] >= 0 !== isPlaced) flow.report(id);
 }
 
-export function reportNeighborChanges(event) {
+export function reportNeighborChanges(event, fluidId) {
   const { x, y, z } = event.block.location;
-  getFlow(event.dimension).reportNeighbors(x, y, z, event.getChanges());
+  getFlow(event.dimension, fluidId).reportNeighbors(x, y, z, event.getChanges());
 }
 
 /** Fluid next to a change hears about it, but what is a little further away is only remembered. */
 export function forgetBlock(dimension, { x, y, z }) {
-  const flow = flows.get(dimension);
-  if (flow && flow.grid.sectionCount > 0) flow.grid.forget(flow.grid.find(x, y, z));
+  for (const { grid } of flows.get(dimension)?.values() ?? []) {
+    if (grid.sectionCount > 0) grid.forget(grid.find(x, y, z));
+  }
 }
 
 system.runInterval(() => {
   const start = Date.now();
-  for (const flow of flows.values()) {
-    flow.run(start + TIME_LIMIT_MS);
-  }
+  for (const flow of getAllFlows()) flow.run(start + TIME_LIMIT_MS);
   const elapsed = Date.now() - start;
   statistics.ticks++;
   statistics.milliseconds += elapsed;
@@ -378,10 +380,10 @@ system.runInterval(() => {
 // What is still flowing when the world is closed goes on after it has been opened again
 const UNFINISHED = "shear:unfinished";
 /** Dynamic properties hold up to 32767 bytes. */
-const POSITIONS_PER_PROPERTY = 600;
+const POSITIONS_PER_PROPERTY = 300;
 
 system.beforeEvents.shutdown.subscribe(() => {
-  const unfinished = [...flows].flatMap(([dimension, flow]) => flow.getUnfinished().map((position) => [dimension.id, ...position]));
+  const unfinished = getAllFlows().flatMap((flow) => flow.getUnfinished().map((position) => [flow.grid.type, flow.grid.dimension.id, ...position]));
   for (let part = 0; part * POSITIONS_PER_PROPERTY < unfinished.length; part++) {
     const start = part * POSITIONS_PER_PROPERTY;
     world.setDynamicProperty(`${UNFINISHED}${part}`, JSON.stringify(unfinished.slice(start, start + POSITIONS_PER_PROPERTY)));
@@ -390,8 +392,9 @@ system.beforeEvents.shutdown.subscribe(() => {
 
 world.afterEvents.worldLoad.subscribe(() => {
   for (const name of world.getDynamicPropertyIds().filter((id) => id.startsWith(UNFINISHED))) {
-    for (const [dimension, x, y, z] of JSON.parse(world.getDynamicProperty(name))) {
-      checkCell(world.getDimension(dimension), { x, y, z });
+    for (const [fluidId, dimension, x, y, z] of JSON.parse(world.getDynamicProperty(name))) {
+      // The pack may have had other fluids then
+      if (fluids.has(fluidId)) checkCell(world.getDimension(dimension), fluidId, { x, y, z });
     }
     world.setDynamicProperty(name, undefined);
   }

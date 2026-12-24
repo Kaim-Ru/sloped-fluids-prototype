@@ -1,0 +1,19 @@
+{
+ "materials": {
+  "version": "1.0.0",
+  "shear_veil:entity": {
+   "depthFunc": "Always",
+   "+states": [
+    "Blending",
+    "DisableCulling",
+    "DisableDepthWrite"
+   ],
+   "+defines": [
+    "USE_UV_ANIM"
+   ],
+   "-defines": [
+    "FANCY"
+   ]
+  }
+ }
+}

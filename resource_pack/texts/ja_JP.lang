@@ -1,1 +1,4 @@
+tile.shear:magma.name=マグマ
+item.shear:magma_bucket.name=マグマ入りバケツ
 tile.shear:fluid.name=斜めの液体(試作)
+item.shear:fluid_bucket.name=斜めの液体入りバケツ

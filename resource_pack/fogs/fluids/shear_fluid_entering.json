@@ -2,19 +2,19 @@
  "format_version": "1.16.100",
  "minecraft:fog_settings": {
   "description": {
-   "identifier": "shear:leaving_fluid"
+   "identifier": "shear:fluid_entering"
   },
   "distance": {
    "air": {
-    "fog_color": "#256087",
-    "fog_start": 1500,
-    "fog_end": 1500,
+    "fog_color": "#000000",
+    "fog_start": -5000,
+    "fog_end": 15,
     "render_distance_type": "fixed"
    },
    "weather": {
-    "fog_color": "#256087",
-    "fog_start": 1500,
-    "fog_end": 1500,
+    "fog_color": "#000000",
+    "fog_start": -5000,
+    "fog_end": 15,
     "render_distance_type": "fixed"
    }
   }
