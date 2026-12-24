@@ -1,7 +1,7 @@
 // node tools/generate.mjs
 // Writes the models, the culling rules and the shape table that all fluids share, and the block,
 // the textures, the fogs and the bucket of every fluid in fluids/.
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { findClearShapes, getClearTextures, makeClearBlock, makeClearGeometry, toShapeKey } from "./clear-sample.mjs";
 import { LANGUAGES, readFluids } from "./fluids.mjs";
@@ -268,6 +268,14 @@ function makeFogs({ id, fog: { color, start, end } }) {
   });
 }
 
+/** A kind of sound for blocks, like "stone", that is never heard. */
+const SILENT = "shear_silent";
+const SILENT_SOUNDS = {
+  events: Object.fromEntries(["default", "step", "jump", "land", "fall", "hit", "break", "place"].map((event) => [event, ""])),
+  volume: 0,
+  pitch: 1,
+};
+
 /** What the scripts have to know about a fluid. */
 const toScriptSettings = ({ id, bucket, flow, extinguishesFire, reactions }) => ({ id, bucket, ...flow, extinguishesFire, reactions });
 
@@ -307,6 +315,16 @@ for (const fluid of fluids) {
   for (const { name, data } of makeFogs(fluid)) write(`resource_pack/fogs/fluids/${key}_${name}.json`, data);
 }
 for (const [path, data] of Object.entries(SHARED_VEIL)) write(path, data);
+// Nobody hears steps in a fluid
+write("resource_pack/blocks.json", { format_version: [1, 1, 0], ...Object.fromEntries(fluids.map(({ id }) => [id, { sound: SILENT }])) }, 2);
+write("resource_pack/sounds.json", { block_sounds: { [SILENT]: SILENT_SOUNDS }, interactive_sounds: { block_sounds: { [SILENT]: SILENT_SOUNDS } } }, 2);
+// The dust of running, from the game. It takes the fluids for air, so the dust has to end in them
+for (const name of ["block_destruct", "block_slide"]) {
+  const path = `resource_pack/particles/${name}.json`;
+  const particle = JSON.parse(readFileSync(join(ROOT, path), "utf8"));
+  particle.particle_effect.components["minecraft:particle_expire_if_in_blocks"] = fluids.map(({ id }) => id);
+  write(path, particle, 2);
+}
 write("behavior_pack/scripts/fluid-settings.js", `// Written by tools/generate.mjs from the files in fluids/\nexport const FLUID_SETTINGS = ${JSON.stringify(fluids.map(toScriptSettings), null, 2)};\n`);
 write("behavior_pack/loot_tables/empty.json", { pools: [] });
 write("behavior_pack/scripts/shapes.js", `// Written by tools/generate.mjs: the corners, the levels and the number of the first of them\nexport const SHAPES = [\n${shapes.map((shape) => JSON.stringify([shape.corners, shape.levels, shape.firstLook])).join(",\n")}\n];\n`);

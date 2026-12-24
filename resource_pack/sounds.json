@@ -1,0 +1,36 @@
+{
+  "block_sounds": {
+    "shear_silent": {
+      "events": {
+        "default": "",
+        "step": "",
+        "jump": "",
+        "land": "",
+        "fall": "",
+        "hit": "",
+        "break": "",
+        "place": ""
+      },
+      "volume": 0,
+      "pitch": 1
+    }
+  },
+  "interactive_sounds": {
+    "block_sounds": {
+      "shear_silent": {
+        "events": {
+          "default": "",
+          "step": "",
+          "jump": "",
+          "land": "",
+          "fall": "",
+          "hit": "",
+          "break": "",
+          "place": ""
+        },
+        "volume": 0,
+        "pitch": 1
+      }
+    }
+  }
+}
