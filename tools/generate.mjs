@@ -235,14 +235,26 @@ write("resource_pack/block_culling/clear_sample.json", makeCulling(CLEAR_CULLING
 for (const { identifier, rules } of makeSharedCullings()) {
   write(`resource_pack/block_culling/${identifier.replace("shear:", "")}.json`, makeCulling(identifier, rules));
 }
-// Vanilla's fog in the water of plains. The block counts as air, so it is the fog of air
-write("resource_pack/fogs/inside_fluid.json", {
-  format_version: "1.16.100",
-  "minecraft:fog_settings": {
-    description: { identifier: "shear:inside_fluid" },
-    distance: { air: { fog_start: 0, fog_end: 60, fog_color: "#44AFF5", render_distance_type: "fixed" } },
-  },
-});
+// The colour is that of vanilla's water in plains at 55% brightness, and the fog is thicker. The block counts
+// as air, so it is the fog of air. The game brings that in slowly, so there are extreme fogs
+// to put on for a moment, see scripts/fog.js. The game does not accept a fog_end below 0
+const fogs = {
+  inside_fluid: { fog_start: 0.4, fog_end: 15 },
+  // Black, as the colour of the sky fades just as slowly and would dazzle
+  entering_fluid: { fog_start: -5000, fog_end: 15, fog_color: "#000000" },
+  leaving_fluid: { fog_start: 1500, fog_end: 1500 },
+  leaving_fluid_soon: { fog_start: 6000, fog_end: 6000 },
+};
+for (const [name, settings] of Object.entries(fogs)) {
+  const fog = { fog_color: "#256087", ...settings, render_distance_type: "fixed" };
+  write(`resource_pack/fogs/${name}.json`, {
+    format_version: "1.16.100",
+    "minecraft:fog_settings": {
+      description: { identifier: `shear:${name}` },
+      distance: { air: fog, weather: fog },
+    },
+  });
+}
 write("resource_pack/textures/terrain_texture.json", { resource_pack_name: "shear", texture_name: "atlas.terrain", texture_data: Object.fromEntries(textures.map(({ file }) => [file, { textures: `textures/blocks/${file}` }])) });
 write("resource_pack/textures/flipbook_textures.json", textures.filter(({ frames }) => frames > 1).map(({ file }) => ({ flipbook_texture: `textures/blocks/${file}`, atlas_tile: file, ticks_per_frame: TICKS_PER_FRAME })));
 write("resource_pack/texts/en_US.lang", `tile.${BLOCK}.name=Sheared Fluid\n`);

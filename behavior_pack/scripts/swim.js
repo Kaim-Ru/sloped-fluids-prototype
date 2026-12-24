@@ -1,71 +1,132 @@
 // Moves players in the fluid. The game treats the block as air.
 //
-// Up and down is mostly done with effects, which a player's own device works out by itself. A
-// push from a script makes the picture shake, the more the further it is from what the device
-// expects. With slow falling, the small push that keeps the sinking speed even is close to that.
+// Up and down is done with effects only, which a player's own device works out by itself. Pushes
+// that kept the sinking speed even made the picture shake, however small.
 // Sideways the player moves as in air, which is faster than in water. Slowing them down would need
 // a push on every tick that the device does not expect. Only the current is added.
-import { ButtonState, EntityComponentTypes, InputButton, InputPermissionCategory, system, world } from "@minecraft/server";
-import { findFluid, getBlock } from "./inside.js";
+import {
+  ButtonState,
+  EntityComponentTypes,
+  InputButton,
+  InputPermissionCategory,
+  system,
+  world,
+} from "@minecraft/server";
+import { findFluid } from "./inside.js";
 import { updateFog } from "./fog.js";
 
 /** What the current adds to the speed on every tick. Afloat this leads to the 0.069 of water. */
 const CURRENT = { onGround: 0.01, afloat: 0.0062 };
 
-/** The speeds of water, in blocks per tick. */
-const SINKING = -0.025;
-const SNEAKING = -0.185;
-/** In water, this part of the speed is left after a tick. */
-const WATER_KEPT = 0.8;
+/** With levitation, `kept` of a speed is left, and `level` is added for each level from 1 on. */
+const LEVITATION = { kept: 0.784, level: 0.0098 };
+const levitate = (speed, level) =>
+  speed * LEVITATION.kept + LEVITATION.level * (level + 1);
+
+/** Off for a test: brakes again and again while sinking, which keeps the speed low but uneven. */
+const KEEPS_BRAKING = false;
+
+/**
+ * Slow falling gets faster and faster. Whoever sinks faster than this, in blocks per tick, gets
+ * levitation for a tick, which leaves 0.784 of the speed. Water leaves 0.8. On average this makes
+ * 0.031 and 0.185, and water has 0.025 and 0.185. It also brakes whoever dives in.
+ */
+const SINKING = -0.03;
+const SNEAKING = -0.205;
+const BRAKE = 0;
+/** The level of levitation that turns one speed into another. */
+const getLevel = (speed, wanted) =>
+  Math.max(
+    0,
+    Math.round((wanted - speed * LEVITATION.kept) / LEVITATION.level) - 1,
+  );
 
 /** On slabs and stairs up to this height, the feet are not in the fluid, but the player is. */
 const STEP_HEIGHT = 0.6;
 
-/** Levels of levitation: 0.136 blocks per tick, and water has 0.135. */
+/** A level of levitation. It moves like the jump button in water, by 0.136 blocks per tick. */
 const RISE = 2;
-/** Close to the surface, so that nobody shoots out of it: 0.091 blocks per tick. */
-const SURFACE = 1;
-const SURFACE_DEPTH = 1;
 
-/** Whoever falls in faster than this is braked once: 0.784 of the speed is left after a tick, in water 0.8. */
-const DIVING = -0.15;
-const BRAKE = 0;
+/**
+ * Effects this short are given again on every tick. The game shows no icon for them.
+ *
+ * Their time does not run with the ticks of the server, but with the inputs it gets from the
+ * player's device. Depending on how the two clocks lie, an input can come just too late for a tick,
+ * and two are worked off in a later one. The second would be without the effect, and the picture
+ * would shake. An effect that is still there from the last tick shows that an input is late, so
+ * then it is given for one more.
+ */
+const EFFECT_TICKS = { usual: 1, inputIsLate: 2 };
 
-/** Effects this short are given again on every tick. The game shows no icon for them. */
-const EFFECT_TICKS = 1;
-
-/** Deeper than this, the jump button swims up instead of jumping. */
+/**
+ * The game only counts a player as in water when the feet are deeper than this. Higher up they fall
+ * as in air, so whoever holds the jump button bobs up and down at the surface.
+ */
 const SWIM_DEPTH = 0.4;
 
-/** Swimming against a shore jumps out of the water. */
-const SHORE_LEAP = 0.42;
-const SHORE_REACH = 0.5;
-const LEAP_TICKS = 10;
-
-/** What the game does in air, per tick. */
-const GRAVITY = 0.08;
-const SLOW_GRAVITY = 0.01;
-const VERTICAL_KEPT = 0.98;
-const LEVITATION = { kept: 0.784, level: 0.0098 };
+/**
+ * Water throws up whoever swims against a wall, as soon as there is no water this far above the
+ * feet. This is what gets them ashore. The speed is 0.3, and the jump button adds 0.04.
+ */
+const CLIMB = { speed: 0.34, room: 0.6 };
+/** From the middle of a player to the sides, and how far from a wall still counts as touching. */
+const HALF_WIDTH = 0.3;
+const TOUCH = 0.05;
+/** Above the feet. The second one finds shores that only have an upper half. */
+const TOUCHING_HEIGHTS = [0.1, 0.6];
 
 /** The direction that the player presses, seen from above, with a length of 1 at most. */
 function getStroke(player) {
   const { x: left, y: ahead } = player.inputInfo.getMovementVector();
   if (left === 0 && ahead === 0) return undefined;
   const yaw = (player.getRotation().y * Math.PI) / 180;
-  return { x: left * Math.cos(yaw) - ahead * Math.sin(yaw), z: left * Math.sin(yaw) + ahead * Math.cos(yaw) };
+  return {
+    x: left * Math.cos(yaw) - ahead * Math.sin(yaw),
+    z: left * Math.sin(yaw) + ahead * Math.cos(yaw),
+  };
 }
 
-const isJumping = (player) => player.isJumping || player.inputInfo.getButtonState(InputButton.Jump) === ButtonState.Pressed;
+const isJumping = (player) =>
+  player.isJumping ||
+  player.inputInfo.getButtonState(InputButton.Jump) === ButtonState.Pressed;
 
-/** Whether the player swims against something that is low enough to climb on. */
-function isAtShore(player) {
+/** How far it is from a point to something solid in this direction, along x or z. */
+function getDistanceToWall(dimension, from, direction) {
+  const options = { maxDistance: 1, includePassableBlocks: false };
+  const hit = dimension.getBlockFromRay(from, direction, options);
+  if (!hit) return Infinity;
+  const axis = direction.x === 0 ? "z" : "x";
+  // The far side of a full block is given as 0 instead of 1
+  const face = hit.faceLocation[axis] || (direction[axis] < 0 ? 1 : 0);
+  return Math.abs(hit.block[axis] + face - from[axis]);
+}
+
+/** Whether the player swims against something solid. */
+function isAgainstWall(player) {
   const stroke = getStroke(player);
   if (!stroke) return false;
-  const { x, y, z } = player.location;
-  const reach = SHORE_REACH / Math.hypot(stroke.x, stroke.z);
-  const isSolid = (height) => getBlock(player.dimension, { x: x + stroke.x * reach, y: y + height, z: z + stroke.z * reach })?.isSolid ?? false;
-  return isSolid(0) && !isSolid(1) && !isSolid(2);
+  const { dimension, location } = player;
+  const touches = (direction, side, height) => {
+    const from = {
+      x: location.x + direction.z * side,
+      y: location.y + height,
+      z: location.z + direction.x * side,
+    };
+    return (
+      getDistanceToWall(dimension, from, direction) < HALF_WIDTH + TOUCH
+    );
+  };
+  const directions = [
+    { x: Math.sign(stroke.x), y: 0, z: 0 },
+    { x: 0, y: 0, z: Math.sign(stroke.z) },
+  ].filter(({ x, z }) => x !== 0 || z !== 0);
+  const edge = HALF_WIDTH - 0.01;
+  return directions.some((direction) =>
+    TOUCHING_HEIGHTS.some(
+      (height) =>
+        touches(direction, -edge, height) || touches(direction, edge, height),
+    ),
+  );
 }
 
 /** Set on players whose jump button is off, as that lasts longer than the scripts. */
@@ -76,31 +137,40 @@ function allowJumping(player, isAllowed) {
   const { inputPermissions } = player;
   const isOff = player.getDynamicProperty(JUMP_IS_OFF) === true;
   // Something else may have turned it off
-  if (isOff !== isAllowed || (!isOff && !inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Jump))) return;
-  inputPermissions.setPermissionCategory(InputPermissionCategory.Jump, isAllowed);
+  if (
+    isOff !== isAllowed ||
+    (!isOff &&
+      !inputPermissions.isPermissionCategoryEnabled(
+        InputPermissionCategory.Jump,
+      ))
+  )
+    return;
+  inputPermissions.setPermissionCategory(
+    InputPermissionCategory.Jump,
+    isAllowed,
+  );
   player.setDynamicProperty(JUMP_IS_OFF, isAllowed ? undefined : true);
-}
-
-/** The vertical speed that the game has worked out for the next tick. */
-function getNextSpeed(speed, levitation) {
-  if (levitation !== undefined) return speed * LEVITATION.kept + LEVITATION.level * (levitation + 1);
-  return (speed - (speed < 0 ? SLOW_GRAVITY : GRAVITY)) * VERTICAL_KEPT;
 }
 
 /** A player from entering the fluid to leaving it. */
 class Swimmer {
-  /** The level of levitation that was given on the last tick. */
+  /** The level of levitation that was given on the last tick, if any. */
   #levitation;
-  #leaptAt = -LEAP_TICKS;
-  #insideAt = 0;
-  #isBraking = false;
+  /** Until the speed from outside is gone. */
+  #isDiving = true;
 
   constructor(player) {
     this.player = player;
   }
 
   #giveEffects(levitation) {
-    const give = (effect, amplifier) => this.player.addEffect(effect, EFFECT_TICKS, { amplifier, showParticles: false });
+    const { player } = this;
+    // A potion lasts longer than what is given here
+    const left = player.getEffect("slow_falling")?.duration ?? 0;
+    const isInputLate = left > 0 && left <= EFFECT_TICKS.inputIsLate;
+    const ticks = isInputLate ? EFFECT_TICKS.inputIsLate : EFFECT_TICKS.usual;
+    const give = (effect, amplifier) =>
+      player.addEffect(effect, ticks, { amplifier, showParticles: false });
     give("slow_falling", 0);
     if (levitation !== undefined) give("levitation", levitation);
     this.#levitation = levitation;
@@ -108,57 +178,66 @@ class Swimmer {
 
   move({ depth, flow }) {
     const { player } = this;
-    const hasJustEntered = this.#insideAt !== system.currentTick - 1;
-    this.#insideAt = system.currentTick;
-    const speed = player.getVelocity();
-    this.#isBraking = (hasJustEntered || this.#isBraking) && speed.y < DIVING;
-    if (system.currentTick - this.#leaptAt < LEAP_TICKS) return;
-    const swimsUp = depth > SWIM_DEPTH && isJumping(player);
-    if (swimsUp && depth < SURFACE_DEPTH && isAtShore(player)) {
-      this.#leaptAt = system.currentTick;
-      this.#levitation = undefined;
-      player.applyKnockback({ x: 0, z: 0 }, SHORE_LEAP);
-      return;
-    }
+    const isSwimming = depth > SWIM_DEPTH;
     // Above the floor it does no harm, and whoever may fly starts by pressing it twice
-    allowJumping(player, depth <= SWIM_DEPTH || !player.isOnGround);
-    const isSinking = !swimsUp && !this.#isBraking && !player.isOnGround && speed.y <= 0;
-    this.#push(speed, flow, isSinking ? this.#getSinkingSpeed(speed) : undefined);
-    const rising = depth < SURFACE_DEPTH ? SURFACE : RISE;
-    const braking = this.#isBraking ? BRAKE : undefined;
-    this.#giveEffects(swimsUp ? rising : braking);
+    allowJumping(player, !isSwimming || !player.isOnGround);
+    this.#drift(flow);
+    if (isSwimming) {
+      this.#giveEffects(this.#chooseLevitation(depth));
+    } else {
+      this.#levitation = undefined;
+      this.#isDiving = true;
+    }
   }
 
-  /** Gets faster and slower like in water. */
-  #getSinkingSpeed(speed) {
-    const target = this.player.isSneaking ? SNEAKING : SINKING;
-    return speed.y * WATER_KEPT + target * (1 - WATER_KEPT);
+  #chooseLevitation(depth) {
+    const { player } = this;
+    const { y: known } = player.getVelocity();
+    // What was given on the last tick does not show in the speed yet
+    const speed =
+      this.#levitation === undefined ? known : levitate(known, this.#levitation);
+    if (depth < CLIMB.room + speed && isAgainstWall(player)) {
+      return getLevel(speed, CLIMB.speed);
+    }
+    if (isJumping(player)) {
+      this.#isDiving = false;
+      return RISE;
+    }
+    const fastest = player.isSneaking ? SNEAKING : SINKING;
+    const isTooFast = !player.isOnGround && speed < fastest;
+    this.#isDiving &&= isTooFast;
+    return isTooFast && (this.#isDiving || KEEPS_BRAKING) ? BRAKE : undefined;
   }
 
-  /** Adds only what is missing, so that the device's own idea of the speed stays right. */
-  #push(speed, flow, vertical) {
+  #drift(flow) {
+    if (flow.x === 0 && flow.z === 0) return;
     const current = this.player.isOnGround ? CURRENT.onGround : CURRENT.afloat;
-    const next = getNextSpeed(speed.y, this.#levitation);
-    const push = { x: flow.x * current, y: vertical === undefined ? 0 : vertical - next, z: flow.z * current };
-    if (push.x !== 0 || push.y !== 0 || push.z !== 0) this.player.applyImpulse(push);
+    this.player.applyImpulse({
+      x: flow.x * current,
+      y: 0,
+      z: flow.z * current,
+    });
   }
 
-  /** Returns whether there is nothing left to remember about this player. */
   leave() {
-    this.#levitation = undefined;
     allowJumping(this.player, true);
-    return system.currentTick - this.#leaptAt >= LEAP_TICKS;
   }
 }
 
 const swimmers = new Map();
-const isMovedOtherwise = (player) => player.isFlying || player.isGliding || player.hasComponent(EntityComponentTypes.Riding);
+const isMovedOtherwise = (player) =>
+  player.isFlying ||
+  player.isGliding ||
+  player.hasComponent(EntityComponentTypes.Riding);
 
 /** The fluid at the feet, or above the slab or stair that they stand on. */
 function findFluidAround({ dimension, location }) {
   const fluid = findFluid(dimension, location);
   if (fluid) return fluid;
-  const above = findFluid(dimension, { ...location, y: location.y + STEP_HEIGHT });
+  const above = findFluid(dimension, {
+    ...location,
+    y: location.y + STEP_HEIGHT,
+  });
   return above && { ...above, depth: above.depth + STEP_HEIGHT };
 }
 
@@ -168,7 +247,8 @@ function movePlayer(player) {
   if (fluid) {
     if (!swimmer) swimmers.set(player.id, (swimmer = new Swimmer(player)));
     swimmer.move(fluid);
-  } else if (swimmer?.leave()) {
+  } else if (swimmer) {
+    swimmer.leave();
     swimmers.delete(player.id);
   }
 }
@@ -176,11 +256,13 @@ function movePlayer(player) {
 system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
     movePlayer(player);
-    updateFog(player, findFluid(player.dimension, player.getHeadLocation()) !== undefined);
+    updateFog(player);
   }
 });
 
-world.afterEvents.playerLeave.subscribe(({ playerId }) => swimmers.delete(playerId));
+world.afterEvents.playerLeave.subscribe(({ playerId }) =>
+  swimmers.delete(playerId),
+);
 world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => {
   if (initialSpawn) allowJumping(player, true);
 });
