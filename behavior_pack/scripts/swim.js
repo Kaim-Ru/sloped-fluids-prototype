@@ -1,7 +1,7 @@
 // Moves players in the fluid, and puts out their fire. The game treats the block as air.
 //
-// Up and down is done with effects only, which a player's own device works out by itself. Pushes
-// that kept the sinking speed even made the picture shake, however small.
+// Up and down is done with effects, which a player's own device works out by itself. Pushes that
+// kept the sinking speed even made the picture shake, however small. Only getting ashore is a push.
 // Sideways the player moves as in air, which is faster than in water. Slowing them down would need
 // a push on every tick that the device does not expect. Only the current is added.
 import {
@@ -13,6 +13,7 @@ import {
   world,
 } from "@minecraft/server";
 import { findFluid } from "./inside.js";
+import { updateEffectIcons } from "./effect-icons.js";
 import { updateBody } from "./effects.js";
 import { updateFog } from "./fog.js";
 
@@ -33,12 +34,6 @@ const levitate = (speed, level) =>
 const SINKING = -0.03;
 const SNEAKING = -0.205;
 const BRAKE = 0;
-/** The level of levitation that turns one speed into another. */
-const getLevel = (speed, wanted) =>
-  Math.max(
-    0,
-    Math.round((wanted - speed * LEVITATION.kept) / LEVITATION.level) - 1,
-  );
 
 /** On slabs and stairs up to this height, the feet are not in the fluid, but the player is. */
 const STEP_HEIGHT = 0.6;
@@ -56,6 +51,7 @@ const RISE = 2;
  * then it is given for one more.
  */
 const EFFECT_TICKS = { usual: 1, inputIsLate: 2 };
+const EFFECTS = ["slow_falling", "levitation"];
 
 /**
  * The game only counts a player as in water when the feet are deeper than this. Higher up they fall
@@ -66,8 +62,12 @@ const SWIM_DEPTH = 0.4;
 /**
  * Water throws up whoever swims against a wall, as soon as there is no water this far above the
  * feet. This is what gets them ashore. The speed is 0.3, and the jump button adds 0.04.
+ *
+ * Here it is a single push. Water does it on every tick, but the speed that the server knows can be
+ * some ticks old. Then each tick would add to what the last ones have done already, which threw
+ * players up by several blocks. `pause` is longer than any such delay, in ticks.
  */
-const CLIMB = { speed: 0.34, room: 0.6 };
+const CLIMB = { speed: 0.34, room: 0.6, pause: 10 };
 /** From the middle of a player to the sides, and how far from a wall still counts as touching. */
 const HALF_WIDTH = 0.3;
 const TOUCH = 0.05;
@@ -157,6 +157,7 @@ class Swimmer {
   #levitation;
   /** Until the speed from outside is gone. */
   #isDiving = true;
+  #climbedAt = -Infinity;
 
   constructor(player) {
     this.player = player;
@@ -182,22 +183,20 @@ class Swimmer {
     allowJumping(player, !isSwimming || !player.isOnGround);
     this.#drift(flow);
     if (isSwimming) {
-      this.#giveEffects(this.#chooseLevitation(depth));
+      this.#climb(depth);
+      this.#giveEffects(this.#chooseLevitation());
     } else {
       this.#levitation = undefined;
       this.#isDiving = true;
     }
   }
 
-  #chooseLevitation(depth) {
+  #chooseLevitation() {
     const { player } = this;
     const { y: known } = player.getVelocity();
     // What was given on the last tick does not show in the speed yet
     const speed =
       this.#levitation === undefined ? known : levitate(known, this.#levitation);
-    if (depth < CLIMB.room + speed && isAgainstWall(player)) {
-      return getLevel(speed, CLIMB.speed);
-    }
     if (isJumping(player)) {
       this.#isDiving = false;
       return RISE;
@@ -206,6 +205,16 @@ class Swimmer {
     const isTooFast = !player.isOnGround && speed < fastest;
     this.#isDiving &&= isTooFast;
     return this.#isDiving ? BRAKE : undefined;
+  }
+
+  #climb(depth) {
+    const { player } = this;
+    // After a dive, the speed that is known may be far off
+    if (this.#isDiving || system.currentTick - this.#climbedAt < CLIMB.pause) return;
+    const speed = player.getVelocity().y;
+    if (speed >= CLIMB.speed || depth >= CLIMB.room + speed || !isAgainstWall(player)) return;
+    player.applyImpulse({ x: 0, y: CLIMB.speed - speed, z: 0 });
+    this.#climbedAt = system.currentTick;
   }
 
   #drift(flow) {
@@ -258,6 +267,7 @@ system.runInterval(() => {
     const fluid = findFluidAround(player);
     movePlayer(player, fluid);
     updateFog(player, fluid);
+    updateEffectIcons(player, swimmers.has(player.id), EFFECTS, EFFECT_TICKS.inputIsLate);
   }
 });
 

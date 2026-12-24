@@ -659,6 +659,9 @@
   "shear_nether_portal_one_floor_light": {
    "textures": "textures/fluids/shear_nether_portal/shear_nether_portal_one_floor_light"
   },
+  "shear_nether_portal_one_thin_floor_light": {
+   "textures": "textures/fluids/shear_nether_portal/shear_nether_portal_one_thin_floor_light"
+  },
   "shear_nether_portal_one_side_dark": {
    "textures": "textures/fluids/shear_nether_portal/shear_nether_portal_one_side_dark"
   },
@@ -712,6 +715,9 @@
   },
   "shear_nether_portal_one_floor_dark": {
    "textures": "textures/fluids/shear_nether_portal/shear_nether_portal_one_floor_dark"
+  },
+  "shear_nether_portal_one_thin_floor_dark": {
+   "textures": "textures/fluids/shear_nether_portal/shear_nether_portal_one_thin_floor_dark"
   },
   "shear_nether_portal_drawn64_to_east": {
    "textures": "textures/fluids/shear_nether_portal/shear_nether_portal_drawn64_to_east"
@@ -827,6 +833,9 @@
   "shear_fluid_one_floor_light": {
    "textures": "textures/fluids/shear_fluid/shear_fluid_one_floor_light"
   },
+  "shear_fluid_one_thin_floor_light": {
+   "textures": "textures/fluids/shear_fluid/shear_fluid_one_thin_floor_light"
+  },
   "shear_fluid_one_side_dark": {
    "textures": "textures/fluids/shear_fluid/shear_fluid_one_side_dark"
   },
@@ -880,6 +889,9 @@
   },
   "shear_fluid_one_floor_dark": {
    "textures": "textures/fluids/shear_fluid/shear_fluid_one_floor_dark"
+  },
+  "shear_fluid_one_thin_floor_dark": {
+   "textures": "textures/fluids/shear_fluid/shear_fluid_one_thin_floor_dark"
   },
   "shear_fluid_drawn64_to_east": {
    "textures": "textures/fluids/shear_fluid/shear_fluid_drawn64_to_east"

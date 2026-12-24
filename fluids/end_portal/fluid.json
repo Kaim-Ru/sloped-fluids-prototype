@@ -17,5 +17,10 @@
     "insideAtTimes": { "sound": "respawn_anchor.ambient", "volume": 0.5, "pitch": [0.4, 0.6], "seconds": 10 },
     "surroundings": [{ "at": "surface", "oneIn": 60, "particles": ["wisp"] }],
     "motes": { "color": "#74fefd", "count": 120, "size": 0.03 }
-  }
+  },
+  "reactions": [
+    { "touching": ["minecraft:water", "minecraft:flowing_water", "shear:fluid"], "at": ["beside", "above", "below"], "otherBecomes": "minecraft:packed_ice", "sound": "random.glass" },
+    { "touching": ["minecraft:lava", "minecraft:flowing_lava", "shear:magma"], "at": ["beside", "above", "below"], "otherBecomes": "minecraft:obsidian", "sound": "random.fizz" },
+    { "touching": ["minecraft:grass_block", "minecraft:sand"], "at": ["beside", "below"], "otherBecomes": "minecraft:end_stone" }
+  ]
 }

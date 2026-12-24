@@ -8,7 +8,47 @@ export const FLUID_SETTINGS = [
     "isRenewable": false,
     "push": 0.4,
     "extinguishesFire": false,
-    "reactions": [],
+    "reactions": [
+      {
+        "touching": [
+          "minecraft:water",
+          "minecraft:flowing_water",
+          "shear:fluid"
+        ],
+        "at": [
+          "beside",
+          "above",
+          "below"
+        ],
+        "otherBecomes": "minecraft:packed_ice",
+        "sound": "random.glass"
+      },
+      {
+        "touching": [
+          "minecraft:lava",
+          "minecraft:flowing_lava",
+          "shear:magma"
+        ],
+        "at": [
+          "beside",
+          "above",
+          "below"
+        ],
+        "otherBecomes": "minecraft:obsidian",
+        "sound": "random.fizz"
+      },
+      {
+        "touching": [
+          "minecraft:grass_block",
+          "minecraft:sand"
+        ],
+        "at": [
+          "beside",
+          "below"
+        ],
+        "otherBecomes": "minecraft:end_stone"
+      }
+    ],
     "effects": {
       "enter": {
         "sound": "block.end_portal_frame.fill",
@@ -226,7 +266,62 @@ export const FLUID_SETTINGS = [
     "isRenewable": false,
     "push": 0.7,
     "extinguishesFire": false,
-    "reactions": [],
+    "reactions": [
+      {
+        "touching": [
+          "minecraft:water",
+          "minecraft:flowing_water",
+          "shear:fluid"
+        ],
+        "at": [
+          "beside",
+          "above",
+          "below"
+        ],
+        "otherBecomes": "minecraft:crying_obsidian",
+        "sound": "random.fizz"
+      },
+      {
+        "touching": [
+          "minecraft:lava",
+          "minecraft:flowing_lava",
+          "shear:magma"
+        ],
+        "at": [
+          "beside",
+          "above",
+          "below"
+        ],
+        "otherBecomes": "minecraft:magma",
+        "sound": "random.fizz"
+      },
+      {
+        "touching": "shear:end_portal",
+        "at": [
+          "beside",
+          "above",
+          "below"
+        ],
+        "otherBecomes": "minecraft:purpur_block",
+        "sound": "mob.endermen.portal"
+      },
+      {
+        "touching": "minecraft:grass_block",
+        "at": [
+          "beside",
+          "below"
+        ],
+        "otherBecomes": "minecraft:netherrack"
+      },
+      {
+        "touching": "minecraft:sand",
+        "at": [
+          "beside",
+          "below"
+        ],
+        "otherBecomes": "minecraft:soul_sand"
+      }
+    ],
     "effects": {
       "enter": {
         "sound": "mob.endermen.portal",

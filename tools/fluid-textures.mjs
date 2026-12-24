@@ -3,7 +3,7 @@
 //
 // Inside here, what flows moves towards the top of the picture. The files show it as on a
 // waterfall, so they are turned upside down.
-import { BRIGHTNESS, COARSE_FOLD_FADE, FLOOR_ROW, dim, fadeAlpha, getFoldPart, paintDrawn, withFolds, wrap } from "./clear-sample.mjs";
+import { BRIGHTNESS, COARSE_FOLD_FADE, FLOOR_ROW, dim, fadeAlpha, getFoldPart, getLean, paintDrawn, withFolds, wrap } from "./clear-sample.mjs";
 import { readPng } from "./png.mjs";
 import { DIAGONAL_PIXELS } from "./shape.mjs";
 import { SOURCE_STEPS, toSteadyPixels } from "../behavior_pack/scripts/heights.js";
@@ -14,12 +14,9 @@ const DIAGONAL_PERIOD = DIAGONAL_PIXELS / 2;
 const PICTURE_SIZE = 16;
 
 /**
- * A slanted side is a band along the edge of the surface with a triangle below it, both sheared.
- * Their picture is drawn the other way round, so that the pattern stays upright and goes on in
- * the cells next to it and below. That takes one picture for every steepness. The band ends where
- * the picture starts, and from there the triangle goes on at its other end. Together they are
- * never higher than the picture. Where they would share a row of pixels, the triangle gets it,
- * and the band is squeezed by a quarter of a pixel.
+ * A slanted side is one sheared face as high as its higher end. Its picture is drawn the other way
+ * round, so that the pattern stays upright and goes on in the cells next to it and below. That
+ * takes one picture for every steepness. The lowest row is where the face ends below the floor.
  *
  * The finer a moving picture, the closer it has to be to move at all: with 64 pixels it stops
  * after 4 to 5 blocks.
@@ -31,12 +28,10 @@ const ENDS = ["right", "left"];
 const toSlantName = (rise, end) => `slant${rise}_${end}`;
 export const SLANT_NAMES = RISES.flatMap((rise) => ENDS.map((end) => toSlantName(rise, end)));
 
-/** The pictures of a slanted side, for its higher end and how many pixels higher that is. */
-export function getFlowingSlant(end, height) {
-  const name = toSlantName(Math.round(height / STEP_PIXELS), end);
-  const wedgeRows = Math.ceil((height * SLANT_SIZE) / PICTURE_SIZE);
-  const longestBand = PICTURE_SIZE - (wedgeRows * PICTURE_SIZE) / SLANT_SIZE;
-  return { band: name, longestBand, wedge: { uv: [0, PICTURE_SIZE], uv_size: [PICTURE_SIZE, -height], name } };
+/** The picture of a slanted side, for its higher end and how high both ends are in pixels. */
+export function getFlowingSlant(end, bottom, top) {
+  const name = toSlantName(Math.round((top - bottom) / STEP_PIXELS), end);
+  return { parts: [{ from: 0, to: top, uv: [0, top], uv_size: [PICTURE_SIZE, -top], name }] };
 }
 
 /**
@@ -46,14 +41,17 @@ export function getFlowingSlant(end, height) {
  * row of its own. Only these few pixels are so fine that they stop moving after 2 blocks.
  */
 const FLOOR_SIZE = 128;
-const FLOOR_NAME = "floor";
-export const CLEAR_SLANT_NAMES = [...SLANT_NAMES, FLOOR_NAME];
+const THINNEST = toSteadyPixels(0);
+/** Where the fluid is thinnest at the lower end, its surface runs through the row and ends it. */
+const FLOOR_NAMES = { floor: false, thin_floor: true };
+export const CLEAR_SLANT_NAMES = [...SLANT_NAMES, ...Object.keys(FLOOR_NAMES)];
 
 /** Like `getFlowingSlant`, for what can be seen through. */
-export function getClearSlant(end, height) {
-  const slant = getFlowingSlant(end, height);
-  const row = SLANT_NAMES.indexOf(slant.band) * FLOOR_ROW;
-  return { ...slant, floor: { uv: [0, row + FLOOR_ROW], uv_size: [PICTURE_SIZE, -FLOOR_ROW], name: FLOOR_NAME } };
+export function getClearSlant(end, bottom, top) {
+  const slant = getFlowingSlant(end, bottom, top);
+  const row = SLANT_NAMES.indexOf(slant.parts[0].name) * FLOOR_ROW;
+  const name = bottom < FLOOR_ROW ? "thin_floor" : "floor";
+  return { ...slant, floor: { uv: [0, row + FLOOR_ROW], uv_size: [PICTURE_SIZE, -FLOOR_ROW], name } };
 }
 
 /** A picture has a size, a number of frames and `getColor(x, y, frame)`. It repeats on all sides. */
@@ -157,39 +155,51 @@ const dimColor = ([red, green, blue, alpha], brightness) => [...dim([red, green,
 const getRise = (rise, end, across) => (rise * STEP_PIXELS * (end === "right" ? across : PICTURE_SIZE - across)) / PICTURE_SIZE;
 const fromSlant = (position) => (position / SLANT_SIZE) * PICTURE_SIZE;
 
-/** How high the lowest corner of a pixel in the triangle lies above the floor of the cell. */
-const getLowestCorner = (rise, end, x, y) =>
-  fromSlant(y) - PICTURE_SIZE + Math.min(...[x, x + 1].map((position) => getRise(rise, end, fromSlant(position))));
+/**
+ * How far a place of the picture is moved towards the higher end. A picture is for any height, so
+ * this takes the middle one. That is wrong by 0.03 pixels at most.
+ */
+function getPictureLean(rise, up) {
+  const height = rise * STEP_PIXELS;
+  return getLean((PICTURE_SIZE + height) / 2 - up, height);
+}
+
+/** How high a place of the picture lies above the floor of the cell. */
+function getHeight(rise, end, across, up) {
+  const height = rise * STEP_PIXELS;
+  return up - height + getRise(rise, end, across) + (getPictureLean(rise, up) * height) / PICTURE_SIZE;
+}
+const getLowestCorner = (rise, end, x, y) => Math.min(...[x, x + 1].map((position) => getHeight(rise, end, fromSlant(position), fromSlant(y))));
 
 /**
- * Pixels of the triangle that reach below the floor are left out. For what can be seen through,
- * `paintFloor` fills the rest. Something opaque has a whole row of pixels behind it instead, see
- * `floorRow`. Whatever lies on that row has its colour, or the two would flicker.
+ * Pixels that reach below the floor are left out. For what can be seen through, `paintFloor`
+ * fills the rest. Something opaque has a whole row of pixels behind it instead, see `floorRow`.
+ * Whatever lies on that row has its colour, or the two would flicker.
  */
 const paintSlant = ({ size, getColor }, rise, end, brightness, isWhole) => {
-  const height = rise * STEP_PIXELS;
   const toPicture = (position) => Math.floor((position * size) / PICTURE_SIZE);
   return (x, y, frame) => {
-    const isInWedge = PICTURE_SIZE - fromSlant(y + 1) < height;
-    // Above the floor of the cell. The band goes on where the picture starts again
-    const lowest = getLowestCorner(rise, end, x, y) + (isInWedge ? 0 : PICTURE_SIZE);
-    const middle = fromSlant(y + 0.5) + getRise(rise, end, fromSlant(x + 0.5)) - (isInWedge ? PICTURE_SIZE : 0);
-    const isOnFloorRow = isWhole && lowest >= 0 && lowest < FLOOR_ROW;
+    const lowest = getLowestCorner(rise, end, x, y);
+    const middle = getHeight(rise, end, fromSlant(x + 0.5), fromSlant(y + 0.5));
+    const isOnFloorRow = isWhole && lowest < FLOOR_ROW;
     const [red, green, blue, alpha] = getColor(toPicture(fromSlant(x + 0.5)), isOnFloorRow ? 0 : toPicture(middle), frame);
-    return [...dim([red, green, blue], brightness), isInWedge && lowest < 0 ? 0 : alpha];
+    return [...dim([red, green, blue], brightness), lowest < 0 ? 0 : alpha];
   };
 };
 
 /** Where in a pixel to look, to find out how much of it is open. */
 const PLACES = [0.125, 0.375, 0.625, 0.875];
 
-/** The rows of `getClearSlant`: what is below the surface, but not covered by the triangle. */
-function paintFloor({ size, getColor }, brightness) {
+/** The rows of `getClearSlant`: what is below the surface, but not covered by the slant. */
+function paintFloor({ size, getColor }, brightness, isThin) {
   const toBlock = (position) => (position / FLOOR_SIZE) * PICTURE_SIZE;
   const isOpen = (rise, end, across, height) => {
-    const depth = getRise(rise, end, across) - height;
-    const [x, y] = [across, PICTURE_SIZE - depth].map((position) => Math.floor((position * SLANT_SIZE) / PICTURE_SIZE));
-    return depth > 0 && getLowestCorner(rise, end, x, y) < 0;
+    const surface = getRise(rise, end, across) + THINNEST;
+    if (isThin && height > surface) return false;
+    // The place of the picture that is seen there
+    const up = height + rise * STEP_PIXELS - getRise(rise, end, across);
+    const x = Math.floor(((across + getPictureLean(rise, up) * (end === "right" ? -1 : 1)) * SLANT_SIZE) / PICTURE_SIZE);
+    return x < 0 || x >= SLANT_SIZE || getLowestCorner(rise, end, x, Math.floor((up * SLANT_SIZE) / PICTURE_SIZE)) < 0;
   };
   const slants = RISES.flatMap((rise) => ENDS.map((end) => [rise, end]));
   return (x, y, frame) => {
@@ -222,7 +232,8 @@ export function makeFluidTextures({ still, flow, diagonal }) {
         frames: straight.frames,
         size: SLANT_SIZE,
       }))),
-      ...(isWhole ? [] : [{ name: `one_${FLOOR_NAME}_${shade}`, paint: paintFloor(straight, brightness), frames: straight.frames, size: FLOOR_SIZE }]),
+      ...(isWhole ? [] : Object.entries(FLOOR_NAMES).map(([name, isThin]) => (
+        { name: `one_${name}_${shade}`, paint: paintFloor(straight, brightness, isThin), frames: straight.frames, size: FLOOR_SIZE }))),
     ]),
     ...["east", "west"].flatMap((side) => {
       const paint = paintDrawn(side === "east", DRAWN_SIZE, getTurnedColor);

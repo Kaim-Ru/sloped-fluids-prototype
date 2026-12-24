@@ -348,6 +348,12 @@
      "ambient_occlusion": 0,
      "face_dimming": false
     },
+    "thin_floor_north_south": {
+     "texture": "shear_nether_portal_one_thin_floor_light",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": false
+    },
     "side_west_east": {
      "texture": "shear_nether_portal_one_side_dark",
      "render_method": "blend",
@@ -452,6 +458,12 @@
     },
     "floor_west_east": {
      "texture": "shear_nether_portal_one_floor_dark",
+     "render_method": "blend",
+     "ambient_occlusion": 0,
+     "face_dimming": false
+    },
+    "thin_floor_west_east": {
+     "texture": "shear_nether_portal_one_thin_floor_dark",
      "render_method": "blend",
      "ambient_occlusion": 0,
      "face_dimming": false
@@ -23011,6 +23023,12 @@
        "ambient_occlusion": 0,
        "face_dimming": false
       },
+      "thin_floor_north_south": {
+       "texture": "shear_nether_portal_one_thin_floor_dark",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
       "side_west_east": {
        "texture": "shear_nether_portal_one_side_light",
        "render_method": "blend",
@@ -23115,6 +23133,12 @@
       },
       "floor_west_east": {
        "texture": "shear_nether_portal_one_floor_light",
+       "render_method": "blend",
+       "ambient_occlusion": 0,
+       "face_dimming": false
+      },
+      "thin_floor_west_east": {
+       "texture": "shear_nether_portal_one_thin_floor_light",
        "render_method": "blend",
        "ambient_occlusion": 0,
        "face_dimming": false

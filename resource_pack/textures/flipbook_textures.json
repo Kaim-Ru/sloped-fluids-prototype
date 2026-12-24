@@ -945,6 +945,11 @@
   "ticks_per_frame": 3
  },
  {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_thin_floor_light",
+  "atlas_tile": "shear_nether_portal_one_thin_floor_light",
+  "ticks_per_frame": 3
+ },
+ {
   "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_side_dark",
   "atlas_tile": "shear_nether_portal_one_side_dark",
   "ticks_per_frame": 3
@@ -1032,6 +1037,11 @@
  {
   "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_floor_dark",
   "atlas_tile": "shear_nether_portal_one_floor_dark",
+  "ticks_per_frame": 3
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_nether_portal/shear_nether_portal_one_thin_floor_dark",
+  "atlas_tile": "shear_nether_portal_one_thin_floor_dark",
   "ticks_per_frame": 3
  },
  {
@@ -1225,6 +1235,11 @@
   "ticks_per_frame": 2
  },
  {
+  "flipbook_texture": "textures/fluids/shear_fluid/shear_fluid_one_thin_floor_light",
+  "atlas_tile": "shear_fluid_one_thin_floor_light",
+  "ticks_per_frame": 2
+ },
+ {
   "flipbook_texture": "textures/fluids/shear_fluid/shear_fluid_one_side_dark",
   "atlas_tile": "shear_fluid_one_side_dark",
   "ticks_per_frame": 2
@@ -1312,6 +1327,11 @@
  {
   "flipbook_texture": "textures/fluids/shear_fluid/shear_fluid_one_floor_dark",
   "atlas_tile": "shear_fluid_one_floor_dark",
+  "ticks_per_frame": 2
+ },
+ {
+  "flipbook_texture": "textures/fluids/shear_fluid/shear_fluid_one_thin_floor_dark",
+  "atlas_tile": "shear_fluid_one_thin_floor_dark",
   "ticks_per_frame": 2
  },
  {
